@@ -50,7 +50,7 @@
 
 | 분류 | 기술 |
 |------|------|
-| AI |  |
+| AI | Deep Learning, Pytorch |
 | Backend | Spring Boot |
 | Frontend | Next.js |
 | DevOps | GitHub Actions, Docker, AWS |
