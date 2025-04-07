@@ -1,6 +1,6 @@
 # Looper Frontend Wiki
 
-### [서비스 바로가기](여기에_서비스_URL_삽입)
+### [리포지토리 바로가기](여기에_서비스_URL_삽입)
 [Frontend Repository](https://github.com/100-hours-a-week/11-ellu-fe)
 
 <br />
