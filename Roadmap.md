@@ -1,4 +1,4 @@
-# Looper Roadmap
+# 루퍼(Looper) Roadmap
 
 ## Looper 주요 개발 일정
 
