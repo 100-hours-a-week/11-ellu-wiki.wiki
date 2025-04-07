@@ -1,6 +1,6 @@
 # 프로젝트 이름 Backend Wiki
 
-### [리포지토리 바로가기
+### 리포지토리 바로가기
 [Backend Repository](https://github.com/100-hours-a-week/11-ellu-be)
 
 <br />
