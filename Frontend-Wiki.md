@@ -1,7 +1,7 @@
 # Looper Frontend Wiki
 
 ### [서비스 바로가기](여기에_서비스_URL_삽입)
-[Frontend Repository](여기에_프론트엔드_레포_URL_삽입)
+[Frontend Repository](https://github.com/100-hours-a-week/11-ellu-fe)
 
 <br />
 
@@ -20,7 +20,7 @@
 ## 개발 일정
 | 기간 | 주요 작업 |
 |------|-------------|
-| MM/DD ~ | 작업 내용 |
+| 04/07 ~ 04/10 | 화면 설계서 및 기능 정의서 |
 
 <br />
 
