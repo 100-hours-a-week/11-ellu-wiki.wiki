@@ -109,6 +109,9 @@
 ## API 명세서
 - [Google Sheet](https://docs.google.com/spreadsheets/d/1tD02BrIi5v7JpTq7oWNwFMDM1Tlr5KG1xWk3RQWLUSo/edit?gid=1878554884#gid=1878554884)
 
+<br>
+## 피그마
+- [Figma Link](https://www.figma.com/design/s4iOKDnLN5UKj9aUduhECf/Figma---11%EC%A1%B0?node-id=2273-540548&p=f&t=oaxEaLv9IpDG1Ar3-0)
 <br><br>
 
 ## 하위 위키 보기
