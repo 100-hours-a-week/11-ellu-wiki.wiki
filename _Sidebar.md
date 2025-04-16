@@ -1,0 +1,32 @@
+# 🖥️ Frontend
+<ul>
+  <li><a href="https://github.com/100-hours-a-week/11-ellu-fe/wiki/(%EC%84%A4%EA%B3%841)--FE-%EA%B8%B0%EC%88%A0%EC%8A%A4%ED%83%9D-%EC%84%A0%EC%A0%95%EA%B3%BC-%EC%9D%B4%EC%9C%A0">기술 스택 및 선정 이유</a></li>  
+  <li><a href="https://github.com/100-hours-a-week/11-ellu-fe/wiki/(%EC%84%A4%EA%B3%842)-%EC%9C%A0%EC%A0%80-%ED%94%8C%EB%A1%9C%EC%9A%B0-%EC%B0%A8%ED%8A%B8">유저 플로우 차트</a></li>
+</ul>
+
+
+# 🌱 Backend
+<ul>
+  <li><a href="https://github.com/100-hours-a-week/11-ellu-be/wiki/API-%EC%84%A4%EA%B3%84">API 설계</a></li>
+  <li><a href="https://github.com/100-hours-a-week/11-ellu-be/wiki/ERD-%EC%84%A4%EA%B3%84">ERD 설계</a></li>
+  <li><a href="https://github.com/100-hours-a-week/11-ellu-be/wiki/%EA%B8%B0%EC%88%A0-%EA%B2%80%ED%86%A0-%EB%B0%8F-%EC%84%A0%EC%A0%95">기술 검토 및 선정</a></li>
+</ul>
+
+
+# 🤖 AI
+<ul>
+  <li><a href=""></a></li>
+  <li><a href=""></a></li>
+</ul>
+
+
+# ☁️ Cloud
+<ul>
+  <li><a href=""></a></li>
+  <li><a href=""></a></li>
+</ul>
+
+
+
+
+
