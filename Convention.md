@@ -338,3 +338,7 @@ git pull origin develop
 ### Backend [SpringBoot]
 
 ### AI [FastAPI]
+
+
+---
+🎯 이 문서는 지속 업데이트될 예정입니다. 새로운 컨벤션이나 정책이 추가될 경우 반드시 이 문서도 함께 수정해주세요!
