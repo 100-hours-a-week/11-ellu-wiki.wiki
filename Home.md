@@ -1,7 +1,7 @@
 # Looper
 
 ### 프로젝트 기간: 2025.3.31 ~ <br>
-### [서비스 바로가기](www.looper.ai.kr)
+### [서비스 바로가기](http://looper.my)
 
 <br>
 
