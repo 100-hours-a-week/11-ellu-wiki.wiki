@@ -190,3 +190,151 @@ Gitmoji 참고:
   → 이력 추적에 명확하고, 브랜치별 작업 히스토리를 보존 가능
 
 ---
+
+# 📗 GitHub 협업 GuideBook
+
+> 실제 파트별로 Github를 어떻게 사용해야 하는지 순서대로 정리해놓은 문서입니다.
+
+## 1단계: Issue 생성
+
+1. Repo > Issues > New issue 클릭
+2. 나오는 템플릿 중에서 **적절한 것 선택**
+    - `✨ Feature`: 새로운 기능
+    - `🐛 Fix`: 버그
+    - `♻️ Refactor`: 코드 구조 개선
+    - `🛠 Maintenance`: 설정, 문서 등
+3. 이슈 내용 작성
+
+<img width="961" alt="스크린샷 2025-04-16 오후 3 59 36" src="https://github.com/user-attachments/assets/6b99d53f-472c-4b14-882e-459770323d69" />
+
+4. 우측 사이드바 설정 (혹은 하단)
+    - **Assignees**
+        - 본인이 작업할 경우 본인 할당
+        - 다른 팀원에게 부탁하는 경우 해당 팀원 할당
+    - **Labels**: 템플릿에 맞게 `feat`, `fix` 등 체크
+5. **Submit new issue**
+
+<br>
+
+## 2단계: 브랜치 생성
+
+1. 생성된 Issue 페이지의 우측에서 ‘Create a branch’ 선택
+<img width="1512" alt="스크린샷 2025-04-16 오후 4 00 06" src="https://github.com/user-attachments/assets/b5c30cbd-e670-454e-b256-b5f95faa6dc1" />
+
+2. 브랜치 네이밍 규칙에 따라 브랜치명 작성
+    - **⚠️ Branch Source가 ‘develop’인지 다시 한 번 확인**
+3. ‘Create branch’
+
+<img width="697" alt="스크린샷 2025-04-16 오후 4 00 18" src="https://github.com/user-attachments/assets/1d831f48-78d2-42f7-9160-0f6245f609ed" />
+
+4. Checkout in your local repository
+    - 아래 코드 복사
+
+<img width="1131" alt="스크린샷 2025-04-16 오후 4 00 32" src="https://github.com/user-attachments/assets/78a7e983-9d69-4fa7-9280-fd225883ea31" />
+
+<br>
+
+## 3단계: 본인 로컬 IDE 터미널에서 브랜치 이동
+
+- **⚠️ branch를 파기 전 develop인지 확인합니다.**
+- **⚠️ branch를 파기 전 develop에서 pull을 땡겨옵니다.**
+    - 타 팀원이 merge한 것을 최신화하기 위함입니다.
+    - pull 안하면 분기 꼬여서 나중에 힘들어집니다…
+
+```bash
+# 1. 최신 develop 받아오기
+git checkout develop
+git pull origin develop
+
+# 2. 방금 만든 브랜치로 이동
+git fetch origin
+git checkout feature/#2-login-api
+
+# 3. 확인
+git branch  # 현재 브랜치가 feature/#2-login-api인지 확인
+```
+
+- **⚠️ 브랜치 변경 후 작업 전 IDE UI 상으로나 ‘git branch’를 통해 브랜치가 잘 변경됐는지 확인해주세요.**
+
+<br>
+
+## 4단계: 작업 후 Commit & Push
+
+1. 자잘한 기능 단위로 커밋을 나눠서 작성
+2. 원격 브랜치로 Push
+
+```bash
+# 변경된 파일 스테이징
+git add {file}
+
+# 커밋 메시지 작성
+git commit -m "✨ feat: 로그인 API 구현 (#2)"
+
+# 원격 브랜치로 푸시 [브랜치 주의]
+git push origin feature/#2-login-api
+```
+
+- **⚠️  Commit 메시지에 꼭 이슈 번호 붙여주세요**
+- **⚠️ `.gitignore`에 반드시 불필요한 파일과 민감한 정보가 포함된 파일을 등록합니다.**
+    - 예: 로그 파일(`*.log`), IDE 설정 파일(`.vscode/`, `.idea/`), 빌드 결과물(`dist/`, `build/`) 등
+    - `.env`, `.application.yml` 등 **민감 정보** 파일도 반드시 제외
+- **⚠️ main이나 develop에 직접 push 하지 않도록 주의하세요!**
+    - 본인 브랜치에 push 후 → pr → merge의 과정을 거쳐야 합니다.
+
+<br>
+
+## 5단계: PR(Pull Request) 생성
+
+1. GitHub에서 "Compare & pull request" 버튼 클릭
+
+<img width="925" alt="스크린샷 2025-04-16 오후 4 00 58" src="https://github.com/user-attachments/assets/30a31211-18f1-4c82-bd05-46cb55964f10" />
+
+2. PR 템플릿에 맞게 작성
+    - **⚠️  PR 제목이 곧 메인 화면에 보이는 최종 commit이 되므로, 꼭 규칙에 준수해서 작성해주세요.**
+3. 사이드바 설정
+    - Reviewers: 같은 파트 팀원 지정
+    - **Labels**: `feat`, `fix` 등 선택
+    - **Assignees**: 본인
+
+<img width="1930" alt="스크린샷 2025-04-16 오후 4 01 59" src="https://github.com/user-attachments/assets/51d09ee4-8ed3-4ba3-9f34-5bebf0e920ec" />
+
+<br>
+
+## 6단계: PR 확인 & Merge
+
+1. 1명의 팀원이 리뷰 → `Approve` 줄 때까지 대기
+2. **No conflicts with base branch** (초록불) 확인
+3. `Merge pull request` 클릭
+
+<img width="1759" alt="스크린샷 2025-04-16 오후 4 02 12" src="https://github.com/user-attachments/assets/a051379a-3be8-4a95-acad-586a7df246ba" />
+
+4. **Confirm merge** 클릭
+    - **⚠️  클릭 전 Title 확인**
+    - **⚠️ 제목은 최종 Commit으로 남음 → 중요!! 한 번더 확인**
+
+<img width="922" alt="스크린샷 2025-04-16 오후 4 02 25" src="https://github.com/user-attachments/assets/6d0356f3-d9d9-47ba-86e4-99a71c38ac87" />
+
+- **⚠️ PR이 Merge된 후에는 해당 브랜치를 반드시 삭제한다.**
+    - 브랜치를 정리하지 않으면 불필요한 브랜치가 쌓여 협업 시 혼란을 줄 수 있습니다.
+    - Merge 완료 후 GitHub에서 제공하는 `Delete branch` 버튼을 클릭해 브랜치를 정리한다.
+
+<img width="1453" alt="스크린샷 2025-04-16 오후 4 02 37" src="https://github.com/user-attachments/assets/e2de3e14-7896-4047-93b9-88357574ae05" />
+
+<br>
+
+## 7단계: 로컬 브랜치 develop 동기화
+
+- **⚠️ PR이 Merge된 후, 반드시 본인의 로컬에서도 develop 브랜치를 최신 상태로 동기화해야 합니다!!**
+
+```bash
+git checkout develop
+git pull origin develop
+```
+
+## 수동 빅뱅 배포 (CI/CD 연동 전)
+
+### Frontend [Next.js]
+
+### Backend [SpringBoot]
+
+### AI [FastAPI]
