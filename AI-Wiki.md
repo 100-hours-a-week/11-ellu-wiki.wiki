@@ -26,8 +26,6 @@
 
 
 ## API 명세
-<h1 data-start="155" data-end="175" class="">📌 API 명세 및 구조 설명서</h1>
-<hr data-start="177" data-end="180" class="">
 <h2 data-start="182" data-end="201" class="">1. 엔드포인트 목록 및 기능</h2>
 <h3 data-start="203" data-end="226" class="">🔹 <code data-start="210" data-end="226">POST /ai/notes</code></h3>
 <ul data-start="228" data-end="467">
