@@ -145,7 +145,7 @@ Prompt 구조 수정 혹은 LLM 교체 시, 다른 기능에 영향 없이 독�
 </li>
 </ul>
 <hr data-start="1815" data-end="1818" class="">
-<h2 data-start="1820" data-end="1828" class="">📝 요약</h2>
+<h2 data-start="1820" data-end="1828" class="">요약</h2>
 <ul data-start="1830" data-end="1998">
 <li data-start="1830" data-end="1916" class="">
 <p data-start="1832" data-end="1872" class="">두 개의 FastAPI를 중심으로 핵심 AI 기능을 <strong data-start="1861" data-end="1872">기능별로 분리</strong></p>
