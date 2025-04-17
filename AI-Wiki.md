@@ -22,7 +22,8 @@
 <br />
 
 ## 모델 아키텍처
-> 모델 구조 다이어그램 또는 설명 작성
+![Looper (1)](https://github.com/user-attachments/assets/8743ce82-aaea-469a-b870-10ac483921bf)
+
 
 
 ## API 명세
