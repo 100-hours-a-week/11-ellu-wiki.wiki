@@ -26,6 +26,227 @@
 
 
 ### API 명세
+<h1 data-start="155" data-end="175" class="">📌 API 명세 및 구조 설명서</h1>
+<hr data-start="177" data-end="180" class="">
+<h2 data-start="182" data-end="201" class="">1. 엔드포인트 목록 및 기능</h2>
+<h3 data-start="203" data-end="226" class="">🔹 <code data-start="210" data-end="226">POST /ai/notes</code></h3>
+<ul data-start="228" data-end="467">
+<li data-start="228" data-end="322" class="">
+<p data-start="230" data-end="322" class=""><strong data-start="230" data-end="239">기능 설명</strong><br data-start="239" data-end="242">
+사용자가 업로드한 <strong data-start="254" data-end="261">회의록</strong>과 <strong data-start="263" data-end="273">사용자 정보</strong>를 바탕으로 LLM 모델이 회의 내용을 분석하고, 주요 <strong data-start="304" data-end="314">키워드 목록</strong>을 생성합니다.</p>
+</li>
+<li data-start="324" data-end="467" class="">
+<p data-start="326" data-end="335" class=""><strong data-start="326" data-end="335">세부 내용</strong></p>
+<ul data-start="338" data-end="467">
+<li data-start="338" data-end="376" class="">
+<p data-start="340" data-end="376" class=""><strong data-start="340" data-end="348">입력 값</strong>: 회의록 텍스트, 닉네임, 포지션, 프로젝트 ID</p>
+</li>
+<li data-start="379" data-end="417" class="">
+<p data-start="381" data-end="417" class=""><strong data-start="381" data-end="389">출력 값</strong>: 추출된 <code data-start="395" data-end="405">keywords</code>와 <code data-start="407" data-end="417">position</code></p>
+</li>
+<li data-start="420" data-end="440" class="">
+<p data-start="422" data-end="440" class=""><strong data-start="422" data-end="430">성공 시</strong>: <code data-start="432" data-end="440">200 OK</code></p>
+</li>
+<li data-start="443" data-end="467" class="">
+<p data-start="445" data-end="467" class=""><strong data-start="445" data-end="453">오류 시</strong>: <code data-start="455" data-end="460">400</code>, <code data-start="462" data-end="467">500</code></p>
+</li>
+</ul>
+</li>
+</ul>
+<hr data-start="469" data-end="472" class="">
+<h3 data-start="474" data-end="503" class="">🔹 <code data-start="481" data-end="503">POST /ai/notes/tasks</code></h3>
+<ul data-start="505" data-end="741">
+<li data-start="505" data-end="589" class="">
+<p data-start="507" data-end="589" class=""><strong data-start="507" data-end="516">기능 설명</strong><br data-start="516" data-end="519">
+이전 단계에서 생성된 <strong data-start="533" data-end="540">키워드</strong>와 <strong data-start="542" data-end="549">포지션</strong>을 기반으로, 해당 키워드에 대한 <strong data-start="568" data-end="581">상세 태스크 목록</strong>을 생성합니다.</p>
+</li>
+<li data-start="591" data-end="741" class="">
+<p data-start="593" data-end="602" class=""><strong data-start="593" data-end="602">세부 내용</strong></p>
+<ul data-start="605" data-end="741">
+<li data-start="605" data-end="639" class="">
+<p data-start="607" data-end="639" class=""><strong data-start="607" data-end="615">입력 값</strong>: <code data-start="617" data-end="627">keywords</code>, <code data-start="629" data-end="639">position</code></p>
+</li>
+<li data-start="642" data-end="691" class="">
+<p data-start="644" data-end="691" class=""><strong data-start="644" data-end="652">출력 값</strong>: <code data-start="654" data-end="666">task_title</code>, <code data-start="668" data-end="676">detail</code>로 구성된 상세 태스크 목록</p>
+</li>
+<li data-start="694" data-end="714" class="">
+<p data-start="696" data-end="714" class=""><strong data-start="696" data-end="704">성공 시</strong>: <code data-start="706" data-end="714">200 OK</code></p>
+</li>
+<li data-start="717" data-end="741" class="">
+<p data-start="719" data-end="741" class=""><strong data-start="719" data-end="727">오류 시</strong>: <code data-start="729" data-end="734">400</code>, <code data-start="736" data-end="741">500</code></p>
+</li>
+</ul>
+</li>
+</ul>
+<hr data-start="743" data-end="746" class="">
+<h2 data-start="748" data-end="772" class="">2. API 입력 및 출력 형식 명세서</h2>
+<h3 data-start="774" data-end="796" class="">✅ <code data-start="780" data-end="796">POST /ai/notes</code></h3>
+<p data-start="798" data-end="814" class=""><strong data-start="798" data-end="814">Request Body</strong></p>
+<pre class="overflow-visible!" data-start="815" data-end="920"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none rounded-t-[5px]">json</div><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-sidebar-surface-primary text-token-text-secondary dark:bg-token-main-surface-secondary flex items-center rounded-sm px-2 font-sans text-xs"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none px-4 py-1" aria-label="복사"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>복사</button></span><span class="" data-state="closed"><button class="flex items-center gap-1 px-4 py-1 select-none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path d="M2.5 5.5C4.3 5.2 5.2 4 5.5 2.5C5.8 4 6.7 5.2 8.5 5.5C6.7 5.8 5.8 7 5.5 8.5C5.2 7 4.3 5.8 2.5 5.5Z" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5.66282 16.5231L5.18413 19.3952C5.12203 19.7678 5.09098 19.9541 5.14876 20.0888C5.19933 20.2067 5.29328 20.3007 5.41118 20.3512C5.54589 20.409 5.73218 20.378 6.10476 20.3159L8.97693 19.8372C9.72813 19.712 10.1037 19.6494 10.4542 19.521C10.7652 19.407 11.0608 19.2549 11.3343 19.068C11.6425 18.8575 11.9118 18.5882 12.4503 18.0497L20 10.5C21.3807 9.11929 21.3807 6.88071 20 5.5C18.6193 4.11929 16.3807 4.11929 15 5.5L7.45026 13.0497C6.91175 13.5882 6.6425 13.8575 6.43197 14.1657C6.24513 14.4392 6.09299 14.7348 5.97903 15.0458C5.85062 15.3963 5.78802 15.7719 5.66282 16.5231Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14.5 7L18.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>편집</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-json"><span><span><span class="hljs-punctuation">{</span></span><span>
+  </span><span><span class="hljs-attr">"meeting_note"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-string">"회의록 내용..."</span></span><span><span class="hljs-punctuation">,</span></span><span>
+  </span><span><span class="hljs-attr">"nickname"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-string">"닉네임"</span></span><span><span class="hljs-punctuation">,</span></span><span>
+  </span><span><span class="hljs-attr">"project_id"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-number">1</span></span><span><span class="hljs-punctuation">,</span></span><span>
+  </span><span><span class="hljs-attr">"position"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-string">"BE"</span></span><span>
+</span><span><span class="hljs-punctuation">}</span></span><span>
+</span></span></code></div></div></pre>
+<div class="group pointer-events-none relative flex justify-center *:pointer-events-auto"><span class="pointer-events-none absolute start-full top-4 z-10 hidden h-full w-fit ps-2 md:block" data-state="closed"><button class="hover:bg-token-main-surface-secondary text-token-text-secondary pointer-events-auto rounded-lg px-1 py-1 opacity-0 transition-opacity duration-200 group-focus-within:opacity-100 group-hover:opacity-100"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-md-heavy"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg></button></span><div class="tableContainer horzScrollShadows relative">
+필드명 | 타입 | 필수 여부 | 설명
+-- | -- | -- | --
+meeting_note | string | ✅ 필수 | 회의록 전체 텍스트
+nickname | string | ✅ 필수 | 유저 닉네임 또는 임시 식별자
+project_id | int | ✅ 필수 | 프로젝트 식별자
+position | string | ✅ 필수 | 유저의 포지션
+
+</div></div>
+<p data-start="1990" data-end="2011" class=""><strong data-start="1990" data-end="2011">Response (200 OK)</strong></p>
+<pre class="overflow-visible!" data-start="2012" data-end="2341"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none rounded-t-[5px]">json</div><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-sidebar-surface-primary text-token-text-secondary dark:bg-token-main-surface-secondary flex items-center rounded-sm px-2 font-sans text-xs"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none px-4 py-1" aria-label="복사"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>복사</button></span><span class="" data-state="closed"><button class="flex items-center gap-1 px-4 py-1 select-none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path d="M2.5 5.5C4.3 5.2 5.2 4 5.5 2.5C5.8 4 6.7 5.2 8.5 5.5C6.7 5.8 5.8 7 5.5 8.5C5.2 7 4.3 5.8 2.5 5.5Z" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5.66282 16.5231L5.18413 19.3952C5.12203 19.7678 5.09098 19.9541 5.14876 20.0888C5.19933 20.2067 5.29328 20.3007 5.41118 20.3512C5.54589 20.409 5.73218 20.378 6.10476 20.3159L8.97693 19.8372C9.72813 19.712 10.1037 19.6494 10.4542 19.521C10.7652 19.407 11.0608 19.2549 11.3343 19.068C11.6425 18.8575 11.9118 18.5882 12.4503 18.0497L20 10.5C21.3807 9.11929 21.3807 6.88071 20 5.5C18.6193 4.11929 16.3807 4.11929 15 5.5L7.45026 13.0497C6.91175 13.5882 6.6425 13.8575 6.43197 14.1657C6.24513 14.4392 6.09299 14.7348 5.97903 15.0458C5.85062 15.3963 5.78802 15.7719 5.66282 16.5231Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14.5 7L18.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>편집</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-json"><span><span><span class="hljs-punctuation">{</span></span><span>
+  </span><span><span class="hljs-attr">"message"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-string">"detailed_tasks_created"</span></span><span><span class="hljs-punctuation">,</span></span><span>
+  </span><span><span class="hljs-attr">"data"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-punctuation">[</span></span><span>
+    </span><span><span class="hljs-punctuation">{</span></span><span>
+      </span><span><span class="hljs-attr">"task_title"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-string">"API 문서 작성"</span></span><span><span class="hljs-punctuation">,</span></span><span>
+      </span><span><span class="hljs-attr">"detail"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-punctuation">[</span></span><span>
+        </span><span><span class="hljs-string">"API 엔드포인트 설계"</span></span><span><span class="hljs-punctuation">,</span></span><span>
+        </span><span><span class="hljs-string">"Swagger 문서 작성"</span></span><span><span class="hljs-punctuation">,</span></span><span>
+        </span><span><span class="hljs-string">"예시 응답 추가"</span></span><span>
+      </span><span><span class="hljs-punctuation">]</span></span><span>
+    </span><span><span class="hljs-punctuation">}</span></span><span><span class="hljs-punctuation">,</span></span><span>
+    </span><span><span class="hljs-punctuation">{</span></span><span>
+      </span><span><span class="hljs-attr">"task_title"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-string">"시스템 테스트"</span></span><span><span class="hljs-punctuation">,</span></span><span>
+      </span><span><span class="hljs-attr">"detail"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-punctuation">[</span></span><span>
+        </span><span><span class="hljs-string">"백엔드 테스트 케이스 작성"</span></span><span><span class="hljs-punctuation">,</span></span><span>
+        </span><span><span class="hljs-string">"통합 테스트 자동화 구성"</span></span><span>
+      </span><span><span class="hljs-punctuation">]</span></span><span>
+    </span><span><span class="hljs-punctuation">}</span></span><span>
+  </span><span><span class="hljs-punctuation">]</span></span><span>
+</span><span><span class="hljs-punctuation">}</span></span><span>
+</span></span></code></div></div></pre>
+<p data-start="2343" data-end="2352" class=""><strong data-start="2343" data-end="2352">오류 예시</strong></p>
+<pre class="overflow-visible!" data-start="2353" data-end="2487"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none rounded-t-[5px]">json</div><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-sidebar-surface-primary text-token-text-secondary dark:bg-token-main-surface-secondary flex items-center rounded-sm px-2 font-sans text-xs"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none px-4 py-1" aria-label="복사"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>복사</button></span><span class="" data-state="closed"><button class="flex items-center gap-1 px-4 py-1 select-none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path d="M2.5 5.5C4.3 5.2 5.2 4 5.5 2.5C5.8 4 6.7 5.2 8.5 5.5C6.7 5.8 5.8 7 5.5 8.5C5.2 7 4.3 5.8 2.5 5.5Z" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5.66282 16.5231L5.18413 19.3952C5.12203 19.7678 5.09098 19.9541 5.14876 20.0888C5.19933 20.2067 5.29328 20.3007 5.41118 20.3512C5.54589 20.409 5.73218 20.378 6.10476 20.3159L8.97693 19.8372C9.72813 19.712 10.1037 19.6494 10.4542 19.521C10.7652 19.407 11.0608 19.2549 11.3343 19.068C11.6425 18.8575 11.9118 18.5882 12.4503 18.0497L20 10.5C21.3807 9.11929 21.3807 6.88071 20 5.5C18.6193 4.11929 16.3807 4.11929 15 5.5L7.45026 13.0497C6.91175 13.5882 6.6425 13.8575 6.43197 14.1657C6.24513 14.4392 6.09299 14.7348 5.97903 15.0458C5.85062 15.3963 5.78802 15.7719 5.66282 16.5231Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14.5 7L18.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>편집</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-json"><span><span><span class="hljs-comment">// 400</span></span><span>
+</span><span><span class="hljs-punctuation">{</span></span><span>
+  </span><span><span class="hljs-attr">"message"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-string">"invalid_request"</span></span><span><span class="hljs-punctuation">,</span></span><span>
+  </span><span><span class="hljs-attr">"data"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-literal"><span class="hljs-keyword">null</span></span></span><span>
+</span><span><span class="hljs-punctuation">}</span></span><span>
+
+</span><span><span class="hljs-comment">// 500</span></span><span>
+</span><span><span class="hljs-punctuation">{</span></span><span>
+  </span><span><span class="hljs-attr">"message"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-string">"internal_server_error"</span></span><span><span class="hljs-punctuation">,</span></span><span>
+  </span><span><span class="hljs-attr">"data"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-literal"><span class="hljs-keyword">null</span></span></span><span>
+</span><span><span class="hljs-punctuation">}</span></span><span>
+</span></span></code></div></div></pre>
+<hr data-start="2489" data-end="2492" class="">
+<h2 data-start="2494" data-end="2513" class="">3. 전체 구조 및 연동 흐름</h2>
+<h3 data-start="2515" data-end="2528" class="">🔄 전체 플로우</h3>
+<ol data-start="2530" data-end="2721">
+<li data-start="2530" data-end="2565" class="">
+<p data-start="2533" data-end="2565" class="">사용자가 프론트에서 회의록 업로드 (<code data-start="2553" data-end="2564">/ai/notes</code>)</p>
+</li>
+<li data-start="2566" data-end="2601" class="">
+<p data-start="2569" data-end="2601" class="">백엔드 → 모델 API: 회의록 전달 및 키워드 추출 요청</p>
+</li>
+<li data-start="2602" data-end="2616" class="">
+<p data-start="2605" data-end="2616" class="">키워드 수신 후 저장</p>
+</li>
+<li data-start="2617" data-end="2673" class="">
+<p data-start="2620" data-end="2673" class="">백엔드 → 모델 API: 키워드를 바탕으로 상세 태스크 요청 (<code data-start="2655" data-end="2672">/ai/notes/tasks</code>)</p>
+</li>
+<li data-start="2674" data-end="2694" class="">
+<p data-start="2677" data-end="2694" class="">상세 태스크 결과 수신 및 저장</p>
+</li>
+<li data-start="2695" data-end="2721" class="">
+<p data-start="2698" data-end="2721" class="">프론트엔드에서 캘린더/태스크로 시각화 제공</p>
+</li>
+</ol>
+<hr data-start="2723" data-end="2726" class="">
+<h3 data-start="2728" data-end="2750" class="">🔧 다이어그램 (Mermaid)</h3>
+<pre class="overflow-visible!" data-start="2752" data-end="2974"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none rounded-t-[5px]">mermaid</div><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-sidebar-surface-primary text-token-text-secondary dark:bg-token-main-surface-secondary flex items-center rounded-sm px-2 font-sans text-xs"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none px-4 py-1" aria-label="복사"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>복사</button></span><span class="" data-state="closed"><button class="flex items-center gap-1 px-4 py-1 select-none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path d="M2.5 5.5C4.3 5.2 5.2 4 5.5 2.5C5.8 4 6.7 5.2 8.5 5.5C6.7 5.8 5.8 7 5.5 8.5C5.2 7 4.3 5.8 2.5 5.5Z" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5.66282 16.5231L5.18413 19.3952C5.12203 19.7678 5.09098 19.9541 5.14876 20.0888C5.19933 20.2067 5.29328 20.3007 5.41118 20.3512C5.54589 20.409 5.73218 20.378 6.10476 20.3159L8.97693 19.8372C9.72813 19.712 10.1037 19.6494 10.4542 19.521C10.7652 19.407 11.0608 19.2549 11.3343 19.068C11.6425 18.8575 11.9118 18.5882 12.4503 18.0497L20 10.5C21.3807 9.11929 21.3807 6.88071 20 5.5C18.6193 4.11929 16.3807 4.11929 15 5.5L7.45026 13.0497C6.91175 13.5882 6.6425 13.8575 6.43197 14.1657C6.24513 14.4392 6.09299 14.7348 5.97903 15.0458C5.85062 15.3963 5.78802 15.7719 5.66282 16.5231Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14.5 7L18.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>편집</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-mermaid"><span>graph TD
+    A["Frontend"] --&gt; |"회의록 수신"| B["Backend"]
+    B --&gt; |"회의록 전달"| D["LLM"]
+    D --&gt; |"키워드 추출\nPOST /ai/notes"| B
+    B --&gt; |"키워드 전달"| E["Langchain"]
+    E --&gt; |"상세 태스크 추출\nPOST /ai/notes/tasks"| B
+</span></code></div></div></pre>
+<hr data-start="2976" data-end="2979" class="">
+<h3 data-start="2981" data-end="2992" class="">✅ 기대 효과</h3>
+<ul data-start="2994" data-end="3139">
+<li data-start="2994" data-end="3067" class="">
+<p data-start="2996" data-end="3012" class=""><strong data-start="2996" data-end="3012">확장성 / 유연성 확보</strong></p>
+<ul data-start="3015" data-end="3067">
+<li data-start="3015" data-end="3041" class="">
+<p data-start="3017" data-end="3041" class="">LLM 모델만 업데이트하면 새로운 분석 가능</p>
+</li>
+<li data-start="3044" data-end="3067" class="">
+<p data-start="3046" data-end="3067" class="">마이크로서비스 기반이라 장애 격리 가능</p>
+</li>
+</ul>
+</li>
+<li data-start="3068" data-end="3139" class="">
+<p data-start="3070" data-end="3087" class=""><strong data-start="3070" data-end="3087">역할 분리 및 협업 효율</strong></p>
+<ul data-start="3090" data-end="3139">
+<li data-start="3090" data-end="3114" class="">
+<p data-start="3092" data-end="3114" class="">백엔드 ↔ AI 팀 간 명확한 인터페이스</p>
+</li>
+<li data-start="3117" data-end="3139" class="">
+<p data-start="3119" data-end="3139" class="">API 기반 통신으로 책임 구분 가능</p>
+</li>
+</ul>
+</li>
+</ul>
+<hr data-start="3141" data-end="3144" class="">
+<h2 data-start="3146" data-end="3161" class="">4. API 호출 예시</h2>
+<h3 data-start="3163" data-end="3187" class="">🔹 <code data-start="3170" data-end="3181">/ai/notes</code> 호출 예시</h3>
+<p data-start="3189" data-end="3200" class=""><strong data-start="3189" data-end="3200">Request</strong></p>
+<pre class="overflow-visible!" data-start="3201" data-end="3410"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none rounded-t-[5px]">http</div><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-sidebar-surface-primary text-token-text-secondary dark:bg-token-main-surface-secondary flex items-center rounded-sm px-2 font-sans text-xs"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none px-4 py-1" aria-label="복사"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>복사</button></span><span class="" data-state="closed"><button class="flex items-center gap-1 px-4 py-1 select-none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path d="M2.5 5.5C4.3 5.2 5.2 4 5.5 2.5C5.8 4 6.7 5.2 8.5 5.5C6.7 5.8 5.8 7 5.5 8.5C5.2 7 4.3 5.8 2.5 5.5Z" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5.66282 16.5231L5.18413 19.3952C5.12203 19.7678 5.09098 19.9541 5.14876 20.0888C5.19933 20.2067 5.29328 20.3007 5.41118 20.3512C5.54589 20.409 5.73218 20.378 6.10476 20.3159L8.97693 19.8372C9.72813 19.712 10.1037 19.6494 10.4542 19.521C10.7652 19.407 11.0608 19.2549 11.3343 19.068C11.6425 18.8575 11.9118 18.5882 12.4503 18.0497L20 10.5C21.3807 9.11929 21.3807 6.88071 20 5.5C18.6193 4.11929 16.3807 4.11929 15 5.5L7.45026 13.0497C6.91175 13.5882 6.6425 13.8575 6.43197 14.1657C6.24513 14.4392 6.09299 14.7348 5.97903 15.0458C5.85062 15.3963 5.78802 15.7719 5.66282 16.5231Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14.5 7L18.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>편집</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-http"><span>POST /ai/notes HTTP/1.1
+Content-Type: application/json
+
+{
+  "meeting_note": "user1: 백엔드 API 문서 작성 및 검토, 시스템 테스트, user2: LLM 모델 서칭...",
+  "nickname": "user1",
+  "project_id": 1,
+  "position": "BE"
+}
+</span></code></div></div></pre>
+<p data-start="3412" data-end="3424" class=""><strong data-start="3412" data-end="3424">Response</strong></p>
+<pre class="overflow-visible!" data-start="3425" data-end="3563"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none rounded-t-[5px]">json</div><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-sidebar-surface-primary text-token-text-secondary dark:bg-token-main-surface-secondary flex items-center rounded-sm px-2 font-sans text-xs"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none px-4 py-1" aria-label="복사"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>복사</button></span><span class="" data-state="closed"><button class="flex items-center gap-1 px-4 py-1 select-none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path d="M2.5 5.5C4.3 5.2 5.2 4 5.5 2.5C5.8 4 6.7 5.2 8.5 5.5C6.7 5.8 5.8 7 5.5 8.5C5.2 7 4.3 5.8 2.5 5.5Z" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5.66282 16.5231L5.18413 19.3952C5.12203 19.7678 5.09098 19.9541 5.14876 20.0888C5.19933 20.2067 5.29328 20.3007 5.41118 20.3512C5.54589 20.409 5.73218 20.378 6.10476 20.3159L8.97693 19.8372C9.72813 19.712 10.1037 19.6494 10.4542 19.521C10.7652 19.407 11.0608 19.2549 11.3343 19.068C11.6425 18.8575 11.9118 18.5882 12.4503 18.0497L20 10.5C21.3807 9.11929 21.3807 6.88071 20 5.5C18.6193 4.11929 16.3807 4.11929 15 5.5L7.45026 13.0497C6.91175 13.5882 6.6425 13.8575 6.43197 14.1657C6.24513 14.4392 6.09299 14.7348 5.97903 15.0458C5.85062 15.3963 5.78802 15.7719 5.66282 16.5231Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14.5 7L18.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>편집</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-json"><span><span><span class="hljs-punctuation">{</span></span><span>
+  </span><span><span class="hljs-attr">"message"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-string">"recommendations_created"</span></span><span><span class="hljs-punctuation">,</span></span><span>
+  </span><span><span class="hljs-attr">"data"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-punctuation">{</span></span><span>
+    </span><span><span class="hljs-attr">"keywords"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-punctuation">[</span></span><span><span class="hljs-string">"API 문서 작성 및 검토"</span></span><span><span class="hljs-punctuation">,</span></span><span> </span><span><span class="hljs-string">"시스템 테스트"</span></span><span><span class="hljs-punctuation">]</span></span><span><span class="hljs-punctuation">,</span></span><span>
+    </span><span><span class="hljs-attr">"domains"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-string">"BE"</span></span><span>
+  </span><span><span class="hljs-punctuation">}</span></span><span>
+</span><span><span class="hljs-punctuation">}</span></span><span>
+</span></span></code></div></div></pre>
+<hr data-start="3565" data-end="3568" class="">
+<h3 data-start="3570" data-end="3600" class="">🔹 <code data-start="3577" data-end="3594">/ai/notes/tasks</code> 호출 예시</h3>
+<p data-start="3602" data-end="3613" class=""><strong data-start="3602" data-end="3613">Request</strong></p>
+<pre class="overflow-visible!" data-start="3614" data-end="3755"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none rounded-t-[5px]">http</div><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-sidebar-surface-primary text-token-text-secondary dark:bg-token-main-surface-secondary flex items-center rounded-sm px-2 font-sans text-xs"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none px-4 py-1" aria-label="복사"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>복사</button></span><span class="" data-state="closed"><button class="flex items-center gap-1 px-4 py-1 select-none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path d="M2.5 5.5C4.3 5.2 5.2 4 5.5 2.5C5.8 4 6.7 5.2 8.5 5.5C6.7 5.8 5.8 7 5.5 8.5C5.2 7 4.3 5.8 2.5 5.5Z" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5.66282 16.5231L5.18413 19.3952C5.12203 19.7678 5.09098 19.9541 5.14876 20.0888C5.19933 20.2067 5.29328 20.3007 5.41118 20.3512C5.54589 20.409 5.73218 20.378 6.10476 20.3159L8.97693 19.8372C9.72813 19.712 10.1037 19.6494 10.4542 19.521C10.7652 19.407 11.0608 19.2549 11.3343 19.068C11.6425 18.8575 11.9118 18.5882 12.4503 18.0497L20 10.5C21.3807 9.11929 21.3807 6.88071 20 5.5C18.6193 4.11929 16.3807 4.11929 15 5.5L7.45026 13.0497C6.91175 13.5882 6.6425 13.8575 6.43197 14.1657C6.24513 14.4392 6.09299 14.7348 5.97903 15.0458C5.85062 15.3963 5.78802 15.7719 5.66282 16.5231Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14.5 7L18.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>편집</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-http"><span>POST /ai/notes/tasks HTTP/1.1
+Content-Type: application/json
+
+{
+  "keywords": ["API 문서 작성 및 검토", "시스템 테스트"],
+  "position": "BE"
+}
+</span></code></div></div></pre>
+<p data-start="3757" data-end="3769" class=""><strong data-start="3757" data-end="3769">Response</strong></p>
+<pre class="overflow-visible!" data-start="3770" data-end="4110"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none rounded-t-[5px]">json</div><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-sidebar-surface-primary text-token-text-secondary dark:bg-token-main-surface-secondary flex items-center rounded-sm px-2 font-sans text-xs"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none px-4 py-1" aria-label="복사"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>복사</button></span><span class="" data-state="closed"><button class="flex items-center gap-1 px-4 py-1 select-none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path d="M2.5 5.5C4.3 5.2 5.2 4 5.5 2.5C5.8 4 6.7 5.2 8.5 5.5C6.7 5.8 5.8 7 5.5 8.5C5.2 7 4.3 5.8 2.5 5.5Z" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5.66282 16.5231L5.18413 19.3952C5.12203 19.7678 5.09098 19.9541 5.14876 20.0888C5.19933 20.2067 5.29328 20.3007 5.41118 20.3512C5.54589 20.409 5.73218 20.378 6.10476 20.3159L8.97693 19.8372C9.72813 19.712 10.1037 19.6494 10.4542 19.521C10.7652 19.407 11.0608 19.2549 11.3343 19.068C11.6425 18.8575 11.9118 18.5882 12.4503 18.0497L20 10.5C21.3807 9.11929 21.3807 6.88071 20 5.5C18.6193 4.11929 16.3807 4.11929 15 5.5L7.45026 13.0497C6.91175 13.5882 6.6425 13.8575 6.43197 14.1657C6.24513 14.4392 6.09299 14.7348 5.97903 15.0458C5.85062 15.3963 5.78802 15.7719 5.66282 16.5231Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14.5 7L18.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>편집</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-json"><span><span><span class="hljs-punctuation">{</span></span><span>
+  </span><span><span class="hljs-attr">"message"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-string">"detailed_tasks_created"</span></span><span><span class="hljs-punctuation">,</span></span><span>
+  </span><span><span class="hljs-attr">"data"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-punctuation">[</span></span><span>
+    </span><span><span class="hljs-punctuation">{</span></span><span>
+      </span><span><span class="hljs-attr">"task_title"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-string">"API 문서 작성 및 검토"</span></span><span><span class="hljs-punctuation">,</span></span><span>
+      </span><span><span class="hljs-attr">"detail"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-punctuation">[</span></span><span>
+        </span><span><span class="hljs-string">"API 엔드포인트 설계"</span></span><span><span class="hljs-punctuation">,</span></span><span>
+        </span><span><span class="hljs-string">"Swagger 문서 작성"</span></span><span><span class="hljs-punctuation">,</span></span><span>
+        </span><span><span class="hljs-string">"예시 응답 추가"</span></span><span>
+      </span><span><span class="hljs-punctuation">]</span></span><span>
+    </span><span><span class="hljs-punctuation">}</span></span><span><span class="hljs-punctuation">,</span></span><span>
+    </span><span><span class="hljs-punctuation">{</span></span><span>
+      </span><span><span class="hljs-attr">"task_title"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-string">"시스템 테스트 일정 계획"</span></span><span><span class="hljs-punctuation">,</span></span><span>
+      </span><span><span class="hljs-attr">"detail"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-punctuation">[</span></span><span>
+        </span><span><span class="hljs-string">"백엔드 테스트 케이스 작성"</span></span><span><span class="hljs-punctuation">,</span></span><span>
+        </span><span><span class="hljs-string">"통합 테스트 자동화 구성"</span></span><span>
+      </span><span><span class="hljs-punctuation">]</span></span><span>
+    </span><span><span class="hljs-punctuation">}</span></span><span>
+  </span><span><span class="hljs-punctuation">]</span></span><span>
+</span><span><span class="hljs-punctuation">}</span></span><span>
+</span></span></code></div></div></pre>
 
 
 
