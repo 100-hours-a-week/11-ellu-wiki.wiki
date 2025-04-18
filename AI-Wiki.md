@@ -472,7 +472,6 @@ flowchart TD
 
 # 3. 서비스 아키텍처 모듈화
 ![Looper (1)](https://github.com/user-attachments/assets/8743ce82-aaea-469a-b870-10ac483921bf)
-<hr data-start="157" data-end="160" class="">
 ## 각 모듈 설명
 ### 1. FastAPI – Task 추출 모듈 (LLM 기반)
 <ul data-start="237" data-end="446">
