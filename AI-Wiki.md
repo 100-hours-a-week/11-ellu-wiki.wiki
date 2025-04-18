@@ -1,15 +1,5 @@
-# 프로젝트 이름 AI Wiki
-### 서비스 바로가기
-[AI Repository](https://github.com/100-hours-a-week/11-ellu-ai)
-<br />
-## 목차
-> - [1. 모델 API 설계](https://github.com/100-hours-a-week/11-ellu-wiki/wiki/AI-Wiki/#1-api-%EB%AA%85%EC%84%B8)
-> - [2. 모델 추론 성능 최적화](https://github.com/100-hours-a-week/11-ellu-wiki/wiki/AI-Wiki/#2-%EB%AA%A8%EB%8D%B8-%EC%B6%94%EB%A1%A0-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94-%EB%B3%B4%EA%B3%A0%EC%84%9C)
-> - [3. 서비스 아키텍쳐 모듈화](https://github.com/100-hours-a-week/11-ellu-wiki/wiki/AI-Wiki/#3-%EB%AA%A8%EB%8D%B8-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98)
-<br />
-
-## 1. 모델 API 설계
-<h2 data-start="182" data-end="201" class="">1. 엔드포인트 목록 및 기능</h2>
+# 1. 모델 API 설계
+## 1. 엔드포인트 목록 및 기능
 <h3 data-start="203" data-end="226" class=""><code data-start="210" data-end="226">POST /ai/notes</code></h3>
 <ul data-start="228" data-end="467">
 <li data-start="228" data-end="322" class="">
