@@ -3,9 +3,9 @@
 [AI Repository](https://github.com/100-hours-a-week/11-ellu-ai)
 <br />
 ## 목차
-> - [1. API 명세](https://github.com/100-hours-a-week/11-ellu-wiki/wiki/AI-Wiki/_edit#1-api-%EB%AA%85%EC%84%B8)
-> - [2. 모델 추론 성능 최적화 보고서](https://github.com/100-hours-a-week/11-ellu-wiki/wiki/AI-Wiki/_edit#2-%EB%AA%A8%EB%8D%B8-%EC%B6%94%EB%A1%A0-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94-%EB%B3%B4%EA%B3%A0%EC%84%9C)
-> - [3. 모델 아키텍처](https://github.com/100-hours-a-week/11-ellu-wiki/wiki/AI-Wiki/_edit#3-%EB%AA%A8%EB%8D%B8-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98)
+> - [1. API 명세](https://github.com/100-hours-a-week/11-ellu-wiki/wiki/AI-Wiki/#1-api-%EB%AA%85%EC%84%B8)
+> - [2. 모델 추론 성능 최적화 보고서](https://github.com/100-hours-a-week/11-ellu-wiki/wiki/AI-Wiki/#2-%EB%AA%A8%EB%8D%B8-%EC%B6%94%EB%A1%A0-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94-%EB%B3%B4%EA%B3%A0%EC%84%9C)
+> - [3. 모델 아키텍처](https://github.com/100-hours-a-week/11-ellu-wiki/wiki/AI-Wiki/#3-%EB%AA%A8%EB%8D%B8-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98)
 <br />
 
 ## 1. API 명세
