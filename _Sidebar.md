@@ -23,7 +23,7 @@
 
 # ☁️ Cloud
 <ul>
-  <li><a href=""></a></li>
+  <li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/Cloud-Wiki#2-ci-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%B6%95-%EC%84%A4%EA%B3%84"> CI 파이프라인 설계</a></li>
   <li><a href=""></a></li>
 </ul>
 
