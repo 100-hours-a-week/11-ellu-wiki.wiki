@@ -470,11 +470,11 @@ flowchart TD
     N -->|미흡| P[다른 전략 재검토]
 ```
 
-## 3. 서비스 아키텍처 모듈화
+# 3. 서비스 아키텍처 모듈화
 ![Looper (1)](https://github.com/user-attachments/assets/8743ce82-aaea-469a-b870-10ac483921bf)
 <hr data-start="157" data-end="160" class="">
-<h2 data-start="184" data-end="197" class="">각 모듈 설명</h2>
-<h3 data-start="199" data-end="235" class="">1. FastAPI – Task 추출 모듈 (LLM 기반)</h3>
+## 각 모듈 설명
+### 1. FastAPI – Task 추출 모듈 (LLM 기반)
 <ul data-start="237" data-end="446">
 <li data-start="237" data-end="273" class="">
 <p data-start="239" data-end="273" class=""><strong data-start="239" data-end="245">책임</strong>: 회의록에서 주요 키워드 및 역할별 할 일을 추출</p>
@@ -503,7 +503,7 @@ flowchart TD
 </li>
 </ul>
 <hr data-start="448" data-end="451" class="">
-<h3 data-start="453" data-end="505" class="">2. FastAPI – 맞춤형 ToDo 생성 모듈 (LangChain + RAG 기반)</h3>
+### 2. FastAPI – 맞춤형 ToDo 생성 모듈 (LangChain + RAG 기반)
 <ul data-start="507" data-end="743">
 <li data-start="507" data-end="543" class="">
 <p data-start="509" data-end="543" class=""><strong data-start="509" data-end="515">책임</strong>: 추출된 Task에 대해 역할별 맞춤형 작업 제안</p>
@@ -532,7 +532,7 @@ flowchart TD
 </li>
 </ul>
 <hr data-start="745" data-end="748" class="">
-<h3 data-start="750" data-end="780" class="">3. Embedding → VDB (벡터 DB)</h3>
+### 3. Embedding → VDB (벡터 DB)
 <ul data-start="782" data-end="1005">
 <li data-start="782" data-end="823" class="">
 <p data-start="784" data-end="823" class=""><strong data-start="784" data-end="790">책임</strong>: Wiki 입력 기반 문서를 벡터화하여 검색 가능하게 처리</p>
@@ -613,9 +613,3 @@ Prompt 구조 수정 혹은 LLM 교체 시, 다른 기능에 영향 없이 독�
 <li data-start="1953" data-end="1998" class="">
 <p data-start="1955" data-end="1998" class="">명확한 경계 설정으로 <strong data-start="1967" data-end="1976">협업 효율</strong> 및 <strong data-start="1979" data-end="1990">서비스 확장성</strong>을 동시에 확보</p></li></ul>
 
-
-## 2. 모델 버전 관리
-> MLflow, DVC 등을 통한 모델 버전 관리 방법 설명
-<br />
-
-## 코드 품질 관리 도구
