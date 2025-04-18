@@ -15,9 +15,9 @@
 
 # 🤖 AI
 <ul>
-  <li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/AI-Wiki#1-api-%EB%AA%85%EC%84%B8">모델 API 설계</a></li>
-  <li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/AI-Wiki#2-%EB%AA%A8%EB%8D%B8-%EC%B6%94%EB%A1%A0-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94-%EB%B3%B4%EA%B3%A0%EC%84%9C">모델 추론 성능 최적화</a></li>
-  <li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/AI-Wiki#3-%EB%AA%A8%EB%8D%B8-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98">서비스 아키텍쳐 모듈화</a></li>
+  <li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/AI-Wiki#1-%EB%AA%A8%EB%8D%B8-api-%EC%84%A4%EA%B3%84">모델 API 설계</a></li>
+  <li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/AI-Wiki#2-%EB%AA%A8%EB%8D%B8-%EC%B6%94%EB%A1%A0-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94">모델 추론 성능 최적화</a></li>
+  <li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/AI-Wiki#3-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%AA%A8%EB%93%88%ED%99%94">서비스 아키텍쳐 모듈화</a></li>
 </ul>
 
 
