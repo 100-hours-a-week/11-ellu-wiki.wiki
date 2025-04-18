@@ -501,7 +501,7 @@ flowchart TD
 </ul>
 </li>
 </ul>
-<hr data-start="448" data-end="451" class="">
+
 ### 2. FastAPI – 맞춤형 ToDo 생성 모듈 (LangChain + RAG 기반)
 <ul data-start="507" data-end="743">
 <li data-start="507" data-end="543" class="">
@@ -530,7 +530,7 @@ flowchart TD
 </ul>
 </li>
 </ul>
-<hr data-start="745" data-end="748" class="">
+
 ### 3. Embedding → VDB (벡터 DB)
 <ul data-start="782" data-end="1005">
 <li data-start="782" data-end="823" class="">
@@ -559,7 +559,6 @@ flowchart TD
 </ul>
 </li>
 </ul>
-<hr data-start="1007" data-end="1010" class="">
 
 ## 모듈 간 인터페이스 설계
 
