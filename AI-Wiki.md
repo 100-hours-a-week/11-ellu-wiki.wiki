@@ -3,9 +3,9 @@
 [AI Repository](https://github.com/100-hours-a-week/11-ellu-ai)
 <br />
 ## 목차
-> - [1. API 명세](#1.-API-명세)
-> - [2. 모델 추론 성능 최적화 보고서](#2.-모델-추론-성능-최적화-보고서)
-> - [3. 모델 아키텍처](#모델-아키텍처)
+> - [1. API 명세](https://github.com/100-hours-a-week/11-ellu-wiki/wiki/AI-Wiki/_edit#1-api-%EB%AA%85%EC%84%B8)
+> - [2. 모델 추론 성능 최적화 보고서](https://github.com/100-hours-a-week/11-ellu-wiki/wiki/AI-Wiki/_edit#2-%EB%AA%A8%EB%8D%B8-%EC%B6%94%EB%A1%A0-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94-%EB%B3%B4%EA%B3%A0%EC%84%9C)
+> - [3. 모델 아키텍처](https://github.com/100-hours-a-week/11-ellu-wiki/wiki/AI-Wiki/_edit#3-%EB%AA%A8%EB%8D%B8-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98)
 <br />
 
 ## 1. API 명세
@@ -60,17 +60,21 @@
 </li>
 </ul>
 <hr data-start="743" data-end="746" class="">
-<h2 data-start="748" data-end="772" class="">2. API 입력 및 출력 형식 명세서</h2>
-<h3 data-start="774" data-end="796" class=""><code data-start="780" data-end="796">POST /ai/notes</code></h3>
-<p data-start="798" data-end="814" class=""><strong data-start="798" data-end="814">Request Body</strong></p>
-<pre class="overflow-visible!" data-start="815" data-end="920"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none rounded-t-[5px]">json</div><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-sidebar-surface-primary text-token-text-secondary dark:bg-token-main-surface-secondary flex items-center rounded-sm px-2 font-sans text-xs"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none px-4 py-1" aria-label="복사"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>복사</button></span><span class="" data-state="closed"><button class="flex items-center gap-1 px-4 py-1 select-none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path d="M2.5 5.5C4.3 5.2 5.2 4 5.5 2.5C5.8 4 6.7 5.2 8.5 5.5C6.7 5.8 5.8 7 5.5 8.5C5.2 7 4.3 5.8 2.5 5.5Z" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5.66282 16.5231L5.18413 19.3952C5.12203 19.7678 5.09098 19.9541 5.14876 20.0888C5.19933 20.2067 5.29328 20.3007 5.41118 20.3512C5.54589 20.409 5.73218 20.378 6.10476 20.3159L8.97693 19.8372C9.72813 19.712 10.1037 19.6494 10.4542 19.521C10.7652 19.407 11.0608 19.2549 11.3343 19.068C11.6425 18.8575 11.9118 18.5882 12.4503 18.0497L20 10.5C21.3807 9.11929 21.3807 6.88071 20 5.5C18.6193 4.11929 16.3807 4.11929 15 5.5L7.45026 13.0497C6.91175 13.5882 6.6425 13.8575 6.43197 14.1657C6.24513 14.4392 6.09299 14.7348 5.97903 15.0458C5.85062 15.3963 5.78802 15.7719 5.66282 16.5231Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14.5 7L18.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>편집</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-json"><span><span><span class="hljs-punctuation">{</span></span><span>
-  </span><span><span class="hljs-attr">"meeting_note"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-string">"회의록 내용..."</span></span><span><span class="hljs-punctuation">,</span></span><span>
-  </span><span><span class="hljs-attr">"nickname"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-string">"닉네임"</span></span><span><span class="hljs-punctuation">,</span></span><span>
-  </span><span><span class="hljs-attr">"project_id"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-number">1</span></span><span><span class="hljs-punctuation">,</span></span><span>
-  </span><span><span class="hljs-attr">"position"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-string">"BE"</span></span><span>
-</span><span><span class="hljs-punctuation">}</span></span><span>
-</span></span></code></div></div></pre>
-<div class="group pointer-events-none relative flex justify-center *:pointer-events-auto"><span class="pointer-events-none absolute start-full top-4 z-10 hidden h-full w-fit ps-2 md:block" data-state="closed"><button class="hover:bg-token-main-surface-secondary text-token-text-secondary pointer-events-auto rounded-lg px-1 py-1 opacity-0 transition-opacity duration-200 group-focus-within:opacity-100 group-hover:opacity-100"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-md-heavy"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg></button></span><div class="tableContainer horzScrollShadows relative">
+
+## 2. API 입력 및 출력 형식 명세서
+
+### 1)  `POST /ai/notes`
+
+### Request Body
+
+```json
+{
+  "meeting_note": "회의록 내용...",
+  "nickname": "닉네임",
+  "project_id": 1,
+  "position": "BE"
+}
+```
 
 | 필드명 | 타입 | 필수 여부 | 설명 |
 | --- | --- | --- | --- |
@@ -79,42 +83,107 @@
 | project_id | int | 필수 | 프로젝트나 문서를 식별하기 위한 ID |
 | position | string | 필수 | 유저의 포지션 |
 
-</div></div>
-<p data-start="1990" data-end="2011" class=""><strong data-start="1990" data-end="2011">Response (200 OK)</strong></p>
-<pre class="overflow-visible!" data-start="2012" data-end="2341"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none rounded-t-[5px]">json</div><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-sidebar-surface-primary text-token-text-secondary dark:bg-token-main-surface-secondary flex items-center rounded-sm px-2 font-sans text-xs"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none px-4 py-1" aria-label="복사"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>복사</button></span><span class="" data-state="closed"><button class="flex items-center gap-1 px-4 py-1 select-none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path d="M2.5 5.5C4.3 5.2 5.2 4 5.5 2.5C5.8 4 6.7 5.2 8.5 5.5C6.7 5.8 5.8 7 5.5 8.5C5.2 7 4.3 5.8 2.5 5.5Z" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5.66282 16.5231L5.18413 19.3952C5.12203 19.7678 5.09098 19.9541 5.14876 20.0888C5.19933 20.2067 5.29328 20.3007 5.41118 20.3512C5.54589 20.409 5.73218 20.378 6.10476 20.3159L8.97693 19.8372C9.72813 19.712 10.1037 19.6494 10.4542 19.521C10.7652 19.407 11.0608 19.2549 11.3343 19.068C11.6425 18.8575 11.9118 18.5882 12.4503 18.0497L20 10.5C21.3807 9.11929 21.3807 6.88071 20 5.5C18.6193 4.11929 16.3807 4.11929 15 5.5L7.45026 13.0497C6.91175 13.5882 6.6425 13.8575 6.43197 14.1657C6.24513 14.4392 6.09299 14.7348 5.97903 15.0458C5.85062 15.3963 5.78802 15.7719 5.66282 16.5231Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14.5 7L18.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>편집</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-json"><span><span><span class="hljs-punctuation">{</span></span><span>
-  </span><span><span class="hljs-attr">"message"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-string">"detailed_tasks_created"</span></span><span><span class="hljs-punctuation">,</span></span><span>
-  </span><span><span class="hljs-attr">"data"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-punctuation">[</span></span><span>
-    </span><span><span class="hljs-punctuation">{</span></span><span>
-      </span><span><span class="hljs-attr">"task_title"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-string">"API 문서 작성"</span></span><span><span class="hljs-punctuation">,</span></span><span>
-      </span><span><span class="hljs-attr">"detail"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-punctuation">[</span></span><span>
-        </span><span><span class="hljs-string">"API 엔드포인트 설계"</span></span><span><span class="hljs-punctuation">,</span></span><span>
-        </span><span><span class="hljs-string">"Swagger 문서 작성"</span></span><span><span class="hljs-punctuation">,</span></span><span>
-        </span><span><span class="hljs-string">"예시 응답 추가"</span></span><span>
-      </span><span><span class="hljs-punctuation">]</span></span><span>
-    </span><span><span class="hljs-punctuation">}</span></span><span><span class="hljs-punctuation">,</span></span><span>
-    </span><span><span class="hljs-punctuation">{</span></span><span>
-      </span><span><span class="hljs-attr">"task_title"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-string">"시스템 테스트"</span></span><span><span class="hljs-punctuation">,</span></span><span>
-      </span><span><span class="hljs-attr">"detail"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-punctuation">[</span></span><span>
-        </span><span><span class="hljs-string">"백엔드 테스트 케이스 작성"</span></span><span><span class="hljs-punctuation">,</span></span><span>
-        </span><span><span class="hljs-string">"통합 테스트 자동화 구성"</span></span><span>
-      </span><span><span class="hljs-punctuation">]</span></span><span>
-    </span><span><span class="hljs-punctuation">}</span></span><span>
-  </span><span><span class="hljs-punctuation">]</span></span><span>
-</span><span><span class="hljs-punctuation">}</span></span><span>
-</span></span></code></div></div></pre>
-<p data-start="2343" data-end="2352" class=""><strong data-start="2343" data-end="2352">오류 예시</strong></p>
-<pre class="overflow-visible!" data-start="2353" data-end="2487"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none rounded-t-[5px]">json</div><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-sidebar-surface-primary text-token-text-secondary dark:bg-token-main-surface-secondary flex items-center rounded-sm px-2 font-sans text-xs"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none px-4 py-1" aria-label="복사"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>복사</button></span><span class="" data-state="closed"><button class="flex items-center gap-1 px-4 py-1 select-none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path d="M2.5 5.5C4.3 5.2 5.2 4 5.5 2.5C5.8 4 6.7 5.2 8.5 5.5C6.7 5.8 5.8 7 5.5 8.5C5.2 7 4.3 5.8 2.5 5.5Z" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5.66282 16.5231L5.18413 19.3952C5.12203 19.7678 5.09098 19.9541 5.14876 20.0888C5.19933 20.2067 5.29328 20.3007 5.41118 20.3512C5.54589 20.409 5.73218 20.378 6.10476 20.3159L8.97693 19.8372C9.72813 19.712 10.1037 19.6494 10.4542 19.521C10.7652 19.407 11.0608 19.2549 11.3343 19.068C11.6425 18.8575 11.9118 18.5882 12.4503 18.0497L20 10.5C21.3807 9.11929 21.3807 6.88071 20 5.5C18.6193 4.11929 16.3807 4.11929 15 5.5L7.45026 13.0497C6.91175 13.5882 6.6425 13.8575 6.43197 14.1657C6.24513 14.4392 6.09299 14.7348 5.97903 15.0458C5.85062 15.3963 5.78802 15.7719 5.66282 16.5231Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14.5 7L18.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>편집</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-json"><span><span><span class="hljs-comment">// 400</span></span><span>
-</span><span><span class="hljs-punctuation">{</span></span><span>
-  </span><span><span class="hljs-attr">"message"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-string">"invalid_request"</span></span><span><span class="hljs-punctuation">,</span></span><span>
-  </span><span><span class="hljs-attr">"data"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-literal"><span class="hljs-keyword">null</span></span></span><span>
-</span><span><span class="hljs-punctuation">}</span></span><span>
+### Response (성공, 200 예시)
 
-</span><span><span class="hljs-comment">// 500</span></span><span>
-</span><span><span class="hljs-punctuation">{</span></span><span>
-  </span><span><span class="hljs-attr">"message"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-string">"internal_server_error"</span></span><span><span class="hljs-punctuation">,</span></span><span>
-  </span><span><span class="hljs-attr">"data"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-literal"><span class="hljs-keyword">null</span></span></span><span>
-</span><span><span class="hljs-punctuation">}</span></span><span>
-</span></span></code></div></div></pre>
+```json
+{
+  "message": "recommendations_created",
+  "keywords": ["API 문서 작성", "시스템 테스트"],
+  "position": "BE"
+}
+```
+
+| 필드명 | 타입 | 설명 |
+| --- | --- | --- |
+| message | string | 응답 메시지 |
+| keywords | array | 모델이 추출한 주요 키워드 배열 |
+| position | array | 유저의 포지션 |
+
+- **400 응답 예시**
+
+```json
+{
+  "message": "invalid_request",
+  "data": null
+}
+```
+
+- **500 응답 예시**
+
+```json
+{
+  "message": "internal_server_error",
+  "data": null
+}
+```
+
+---
+
+### 2)  `POST /ai/notes/tasks`
+
+### Request Body
+
+```json
+{
+  "keywords": ["API 문서 작성", "시스템 테스트"],
+  "position": "BE"
+}
+```
+
+| 필드명 | 타입 | 필수 여부 | 설명 |
+| --- | --- | --- | --- |
+| keywords | array | 필수 | 추출된 키워드 목록 (이전 `/ai/notes` 단계에서 받은 키워드) |
+| position | array | 필수 | 유저의 포지션 |
+
+### Response (성공, 200 예시)
+
+```json
+{
+  "message": "detailed_tasks_created",
+  "data": [
+    {
+      "task_title": "API 문서 작성",
+      "detail": [
+        "API 엔드포인트 설계",
+        "Swagger 문서 작성",
+        "예시 응답 추가"
+      ]
+    },
+    {
+      "task_title": "시스템 테스트",
+      "detail": [
+        "백엔드 테스트 케이스 작성",
+        "통합 테스트 자동화 구성"
+      ]
+    }
+  ]
+}
+```
+
+| 필드명 | 타입 | 설명 |
+| --- | --- | --- |
+| message | string | 응답 메시지  |
+| data | array | 생성된 상세 태스크 목록 |
+| data[x].task_title | string | 태스크 제목 |
+| data[x].detail | array | 구체적으로 진행해야 할 세부 작업 리스트 |
+
+- **400 응답 예시**
+
+```json
+{
+  "message": "invalid_request",
+  "data": null
+}
+```
+
+- **500 응답 예시**
+
+```json
+{
+  "message": "internal_server_error",
+  "data": null
+}
+```
 <hr data-start="2489" data-end="2492" class="">
 <h2 data-start="2494" data-end="2513" class="">3. 전체 구조 및 연동 흐름</h2>
 <h3 data-start="2515" data-end="2528" class="">🔄 전체 플로우</h3>
@@ -165,62 +234,75 @@
 </li>
 </ul>
 <hr data-start="3141" data-end="3144" class="">
-<h2 data-start="3146" data-end="3161" class="">4. API 호출 예시</h2>
-<h3 data-start="3163" data-end="3187" class="">🔹 <code data-start="3170" data-end="3181">/ai/notes</code> 호출 예시</h3>
-<p data-start="3189" data-end="3200" class=""><strong data-start="3189" data-end="3200">Request</strong></p>
-<pre class="overflow-visible!" data-start="3201" data-end="3410"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none rounded-t-[5px]">http</div><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-sidebar-surface-primary text-token-text-secondary dark:bg-token-main-surface-secondary flex items-center rounded-sm px-2 font-sans text-xs"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none px-4 py-1" aria-label="복사"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>복사</button></span><span class="" data-state="closed"><button class="flex items-center gap-1 px-4 py-1 select-none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path d="M2.5 5.5C4.3 5.2 5.2 4 5.5 2.5C5.8 4 6.7 5.2 8.5 5.5C6.7 5.8 5.8 7 5.5 8.5C5.2 7 4.3 5.8 2.5 5.5Z" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5.66282 16.5231L5.18413 19.3952C5.12203 19.7678 5.09098 19.9541 5.14876 20.0888C5.19933 20.2067 5.29328 20.3007 5.41118 20.3512C5.54589 20.409 5.73218 20.378 6.10476 20.3159L8.97693 19.8372C9.72813 19.712 10.1037 19.6494 10.4542 19.521C10.7652 19.407 11.0608 19.2549 11.3343 19.068C11.6425 18.8575 11.9118 18.5882 12.4503 18.0497L20 10.5C21.3807 9.11929 21.3807 6.88071 20 5.5C18.6193 4.11929 16.3807 4.11929 15 5.5L7.45026 13.0497C6.91175 13.5882 6.6425 13.8575 6.43197 14.1657C6.24513 14.4392 6.09299 14.7348 5.97903 15.0458C5.85062 15.3963 5.78802 15.7719 5.66282 16.5231Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14.5 7L18.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>편집</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-http"><span>POST /ai/notes HTTP/1.1
+
+## 4. API 호출 예시와 응답
+
+### 1)  `/ai/notes` 호출 예시
+
+**Request**
+
+```json
+POST /ai/notes HTTP/1.1
 Content-Type: application/json
 
 {
-  "meeting_note": "user1: 백엔드 API 문서 작성 및 검토, 시스템 테스트, user2: LLM 모델 서칭...",
+  "meeting_note": "user1: 백엔드 API 문서 작성 및 검토, 시스템 테스트, user2: LLM 모델 서칭, 성능 비교...",
   "nickname": "user1",
   "project_id": 1,
   "position": "BE"
 }
-</span></code></div></div></pre>
-<p data-start="3412" data-end="3424" class=""><strong data-start="3412" data-end="3424">Response</strong></p>
-<pre class="overflow-visible!" data-start="3425" data-end="3563"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none rounded-t-[5px]">json</div><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-sidebar-surface-primary text-token-text-secondary dark:bg-token-main-surface-secondary flex items-center rounded-sm px-2 font-sans text-xs"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none px-4 py-1" aria-label="복사"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>복사</button></span><span class="" data-state="closed"><button class="flex items-center gap-1 px-4 py-1 select-none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path d="M2.5 5.5C4.3 5.2 5.2 4 5.5 2.5C5.8 4 6.7 5.2 8.5 5.5C6.7 5.8 5.8 7 5.5 8.5C5.2 7 4.3 5.8 2.5 5.5Z" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5.66282 16.5231L5.18413 19.3952C5.12203 19.7678 5.09098 19.9541 5.14876 20.0888C5.19933 20.2067 5.29328 20.3007 5.41118 20.3512C5.54589 20.409 5.73218 20.378 6.10476 20.3159L8.97693 19.8372C9.72813 19.712 10.1037 19.6494 10.4542 19.521C10.7652 19.407 11.0608 19.2549 11.3343 19.068C11.6425 18.8575 11.9118 18.5882 12.4503 18.0497L20 10.5C21.3807 9.11929 21.3807 6.88071 20 5.5C18.6193 4.11929 16.3807 4.11929 15 5.5L7.45026 13.0497C6.91175 13.5882 6.6425 13.8575 6.43197 14.1657C6.24513 14.4392 6.09299 14.7348 5.97903 15.0458C5.85062 15.3963 5.78802 15.7719 5.66282 16.5231Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14.5 7L18.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>편집</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-json"><span><span><span class="hljs-punctuation">{</span></span><span>
-  </span><span><span class="hljs-attr">"message"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-string">"recommendations_created"</span></span><span><span class="hljs-punctuation">,</span></span><span>
-  </span><span><span class="hljs-attr">"data"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-punctuation">{</span></span><span>
-    </span><span><span class="hljs-attr">"keywords"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-punctuation">[</span></span><span><span class="hljs-string">"API 문서 작성 및 검토"</span></span><span><span class="hljs-punctuation">,</span></span><span> </span><span><span class="hljs-string">"시스템 테스트"</span></span><span><span class="hljs-punctuation">]</span></span><span><span class="hljs-punctuation">,</span></span><span>
-    </span><span><span class="hljs-attr">"domains"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-string">"BE"</span></span><span>
-  </span><span><span class="hljs-punctuation">}</span></span><span>
-</span><span><span class="hljs-punctuation">}</span></span><span>
-</span></span></code></div></div></pre>
-<hr data-start="3565" data-end="3568" class="">
-<h3 data-start="3570" data-end="3600" class="">🔹 <code data-start="3577" data-end="3594">/ai/notes/tasks</code> 호출 예시</h3>
-<p data-start="3602" data-end="3613" class=""><strong data-start="3602" data-end="3613">Request</strong></p>
-<pre class="overflow-visible!" data-start="3614" data-end="3755"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none rounded-t-[5px]">http</div><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-sidebar-surface-primary text-token-text-secondary dark:bg-token-main-surface-secondary flex items-center rounded-sm px-2 font-sans text-xs"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none px-4 py-1" aria-label="복사"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>복사</button></span><span class="" data-state="closed"><button class="flex items-center gap-1 px-4 py-1 select-none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path d="M2.5 5.5C4.3 5.2 5.2 4 5.5 2.5C5.8 4 6.7 5.2 8.5 5.5C6.7 5.8 5.8 7 5.5 8.5C5.2 7 4.3 5.8 2.5 5.5Z" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5.66282 16.5231L5.18413 19.3952C5.12203 19.7678 5.09098 19.9541 5.14876 20.0888C5.19933 20.2067 5.29328 20.3007 5.41118 20.3512C5.54589 20.409 5.73218 20.378 6.10476 20.3159L8.97693 19.8372C9.72813 19.712 10.1037 19.6494 10.4542 19.521C10.7652 19.407 11.0608 19.2549 11.3343 19.068C11.6425 18.8575 11.9118 18.5882 12.4503 18.0497L20 10.5C21.3807 9.11929 21.3807 6.88071 20 5.5C18.6193 4.11929 16.3807 4.11929 15 5.5L7.45026 13.0497C6.91175 13.5882 6.6425 13.8575 6.43197 14.1657C6.24513 14.4392 6.09299 14.7348 5.97903 15.0458C5.85062 15.3963 5.78802 15.7719 5.66282 16.5231Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14.5 7L18.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>편집</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-http"><span>POST /ai/notes/tasks HTTP/1.1
+```
+
+**Response (200 OK)**
+
+```json
+{
+  "message": "recommendations_created",
+  "data": {
+    "keywords": ["API 문서 작성 및 검토", "시스템 테스트"],
+    "domains": "BE"
+  }
+}
+```
+
+### 2)  `/ai/notes/tasks` 호출 예시
+
+**Request**
+
+```json
+POST /ai/notes/tasks HTTP/1.1
 Content-Type: application/json
 
 {
   "keywords": ["API 문서 작성 및 검토", "시스템 테스트"],
   "position": "BE"
 }
-</span></code></div></div></pre>
-<p data-start="3757" data-end="3769" class=""><strong data-start="3757" data-end="3769">Response</strong></p>
-<pre class="overflow-visible!" data-start="3770" data-end="4110"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none rounded-t-[5px]">json</div><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-sidebar-surface-primary text-token-text-secondary dark:bg-token-main-surface-secondary flex items-center rounded-sm px-2 font-sans text-xs"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none px-4 py-1" aria-label="복사"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>복사</button></span><span class="" data-state="closed"><button class="flex items-center gap-1 px-4 py-1 select-none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path d="M2.5 5.5C4.3 5.2 5.2 4 5.5 2.5C5.8 4 6.7 5.2 8.5 5.5C6.7 5.8 5.8 7 5.5 8.5C5.2 7 4.3 5.8 2.5 5.5Z" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5.66282 16.5231L5.18413 19.3952C5.12203 19.7678 5.09098 19.9541 5.14876 20.0888C5.19933 20.2067 5.29328 20.3007 5.41118 20.3512C5.54589 20.409 5.73218 20.378 6.10476 20.3159L8.97693 19.8372C9.72813 19.712 10.1037 19.6494 10.4542 19.521C10.7652 19.407 11.0608 19.2549 11.3343 19.068C11.6425 18.8575 11.9118 18.5882 12.4503 18.0497L20 10.5C21.3807 9.11929 21.3807 6.88071 20 5.5C18.6193 4.11929 16.3807 4.11929 15 5.5L7.45026 13.0497C6.91175 13.5882 6.6425 13.8575 6.43197 14.1657C6.24513 14.4392 6.09299 14.7348 5.97903 15.0458C5.85062 15.3963 5.78802 15.7719 5.66282 16.5231Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14.5 7L18.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>편집</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-json"><span><span><span class="hljs-punctuation">{</span></span><span>
-  </span><span><span class="hljs-attr">"message"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-string">"detailed_tasks_created"</span></span><span><span class="hljs-punctuation">,</span></span><span>
-  </span><span><span class="hljs-attr">"data"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-punctuation">[</span></span><span>
-    </span><span><span class="hljs-punctuation">{</span></span><span>
-      </span><span><span class="hljs-attr">"task_title"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-string">"API 문서 작성 및 검토"</span></span><span><span class="hljs-punctuation">,</span></span><span>
-      </span><span><span class="hljs-attr">"detail"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-punctuation">[</span></span><span>
-        </span><span><span class="hljs-string">"API 엔드포인트 설계"</span></span><span><span class="hljs-punctuation">,</span></span><span>
-        </span><span><span class="hljs-string">"Swagger 문서 작성"</span></span><span><span class="hljs-punctuation">,</span></span><span>
-        </span><span><span class="hljs-string">"예시 응답 추가"</span></span><span>
-      </span><span><span class="hljs-punctuation">]</span></span><span>
-    </span><span><span class="hljs-punctuation">}</span></span><span><span class="hljs-punctuation">,</span></span><span>
-    </span><span><span class="hljs-punctuation">{</span></span><span>
-      </span><span><span class="hljs-attr">"task_title"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-string">"시스템 테스트 일정 계획"</span></span><span><span class="hljs-punctuation">,</span></span><span>
-      </span><span><span class="hljs-attr">"detail"</span></span><span><span class="hljs-punctuation">:</span></span><span> </span><span><span class="hljs-punctuation">[</span></span><span>
-        </span><span><span class="hljs-string">"백엔드 테스트 케이스 작성"</span></span><span><span class="hljs-punctuation">,</span></span><span>
-        </span><span><span class="hljs-string">"통합 테스트 자동화 구성"</span></span><span>
-      </span><span><span class="hljs-punctuation">]</span></span><span>
-    </span><span><span class="hljs-punctuation">}</span></span><span>
-  </span><span><span class="hljs-punctuation">]</span></span><span>
-</span><span><span class="hljs-punctuation">}</span></span><span>
-</span></span></code></div></div></pre>
+```
 
+**Response (200 OK)**
+
+```json
+{
+  "message": "detailed_tasks_created",
+  "data": [
+    {
+      "task_title": "API 문서 작성 및 검토",
+      "detail": [
+        "API 엔드포인트 설계",
+        "Swagger 문서 작성",
+        "예시 응답 추가"
+      ]
+    },
+    {
+      "task_title": "시스템 테스트 일정 계획",
+      "detail": [
+        "백엔드 테스트 케이스 작성",
+        "통합 테스트 자동화 구성"
+      ]
+    }
+  ]
+}
+```
 
 
 #  2. 모델 추론 성능 최적화 보고서
