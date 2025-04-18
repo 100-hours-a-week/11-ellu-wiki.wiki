@@ -15,8 +15,9 @@
 
 # 🤖 AI
 <ul>
-  <li><a href=""></a></li>
-  <li><a href=""></a></li>
+  <li><a href=""></a>모델 API 설계</li>
+  <li><a href=""></a>모델 추론 성능 최적화</li>
+  <li><a href=""></a>서비스 아키텍쳐 모듈화</li>
 </ul>
 
 
