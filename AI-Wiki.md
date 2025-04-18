@@ -3,7 +3,7 @@
 [AI Repository](https://github.com/100-hours-a-week/11-ellu-ai)
 <br />
 ## 목차
-> - [1. API 명세](#1.-API-명세)
+> - [1. API 명세](#[1.-API-명세](https://github.com/100-hours-a-week/11-ellu-wiki/wiki/AI-Wiki#1-api-%EB%AA%85%EC%84%B8))
 > - [2. 모델 추론 성능 최적화 보고서](#2.-모델-추론-성능-최적화-보고서)
 > - [3. 모델 아키텍처](#모델-아키텍처)
 <br />
