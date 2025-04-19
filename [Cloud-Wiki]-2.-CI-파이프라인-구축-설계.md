@@ -186,12 +186,12 @@ Google Cloud Platform CLI툴로 GCP에 존재하는 컴퓨팅 자원을 관리�
 ## 4. 브랜치 구조
 
 - **main** ← 운영 배포용 브랜치 (prod)  
-  ├── **staging** ← 테스트/QA용 브랜치  
-  └── **develop** ← 개발 통합 브랜치 (default)  
-　　├── `feature/xxx` ← 기능 개발 브랜치  
-　　├── `fix/xxx` ← 버그 수정 브랜치  
-　　├── `refactor/xxx` ← 리팩토링 브랜치  
-　　└── `chore/xxx` ← 기타 작업 브랜치  
+  ├─ **staging** ← 테스트/QA용 브랜치  
+  └─ **develop** ← 개발 통합 브랜치 (default)  
+　　├─ `feature/xxx` ← 기능 개발 브랜치  
+　　├─ `fix/xxx` ← 버그 수정 브랜치  
+　　├─ `refactor/xxx` ← 리팩토링 브랜치  
+　　└─ `chore/xxx` ← 기타 작업 브랜치  
 
 ---
  **설명**  
