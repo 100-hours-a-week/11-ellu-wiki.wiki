@@ -207,9 +207,9 @@ Google Cloud Platform CLI툴로 GCP에 존재하는 컴퓨팅 자원을 관리�
 
 | 브랜치 | 규칙 |
 | --- | --- |
-| main | ✅ PR 없이 직접 push 금지<br>✅ Force push 금지<br>✅ Merge 시 1인 이상의 Reviewer Approve 필수 |
-| staging | ✅ PR 없이 직접 push 금지<br>✅ QA 리뷰 필수<br>✅ 테스트 통과 필요 |
-| develop | ✅ PR 없이 직접 push 금지<br>✅ 리뷰 필수<br>✅ Merge 시 1인 이상의 Reviewer Approve 필수 |
+| main | PR 없이 직접 push 금지<br>Force push 금지<br>Merge 시 1인 이상의 Reviewer Approve 필수 |
+| staging | PR 없이 직접 push 금지<br>QA 리뷰 필수<br>테스트 통과 필요 |
+| develop | 리뷰 필수<br> Merge 시 1인 이상의 Reviewer Approve 필수 |
 
 ## 6. Github 협업 워크플로우 다이어그램
 
