@@ -201,7 +201,7 @@ main          ← 운영 배포용 브랜치 (prod)
 | develop | ✅ PR 없이 직접 push 금지<br>✅ 리뷰 필수<br>✅ Merge 시 1인 이상의 Reviewer Approve 필수 |
 
 ## Github 협업 워크플로우 다이어그램
-
+``` mermaid
 graph TD
     A[새 작업 시작] --> B[1. 이슈 생성]
     B --> C[템플릿 선택: 기능/버그/리팩토링/유지보수]
@@ -242,8 +242,9 @@ graph TD
     EE --> FF[main에 병합]
     FF --> GG[develop과 staging에 체리픽]
     GG --> R
+```
 
-### Build/Test 스테이지
+## Build/Test 스테이지
 ```yaml
 # 예시 ci.yml
 
@@ -286,7 +287,7 @@ build:
     
 ```
 
-### Package/Publish 스테이지
+## Package/Publish 스테이지
 ```yaml
 # 예시 ci.yml
 name: Package and Publish
