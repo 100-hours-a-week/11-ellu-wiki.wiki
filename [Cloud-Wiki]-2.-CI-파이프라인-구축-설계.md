@@ -99,14 +99,39 @@ Google Cloud Platform CLI툴로 GCP에 존재하는 컴퓨팅 자원을 관리�
 ## 2. 설정 및 필요 변수
 
 ### 필요 환경 변수 및 시크릿 키
-| 환경변수 | AWS (frontend, backend 리포지토리) | GCP (AI 추론 모델 리포지토리) |
-| --- | --- | --- |
-| IMAGE_NAME: 빌드할 이미지 이름 | AWS_ACCESS_KEY_ID: AWS 엑세스 키 ID | GCP_SA_KEY: GCP 서비스 계정 키 |
-| IMAGE_TAG: 이미지 태그 (Git SHA 또는 버전) | AWS_SECRET_ACCESS_KEY: AWS 시크릿 엑세스 키 | GCP_PROJECT_ID: GCP 프로젝트 ID |
-|  | AWS_REGION: AWS 리전 | GCP_REGION: GCP 리전 |
-|  | AWS_REGISTRY: ECR 저장소 이름 | GCP_REGISTRY: Artifact Registry 위치 |
-|  |  | GCP_REPOSITORY: 레포지토리 이름 |
 
+#### 공통 환경 변수
+| 환경변수 | 설명 | 예시 |
+|---------|------|------|
+| `IMAGE_NAME` | 빌드할 이미지 이름 | `frontend-app`, `backend-api` |
+| `IMAGE_TAG` | 이미지 태그 (Git SHA 또는 버전) | `v1.2.3`, `${GITHUB_SHA::7}` |
+| `GITHUB_TOKEN` | GitHub API 및 레지스트리 접근용 토큰 | GitHub Actions에서 자동 제공됨 |
+
+#### AWS (frontend, backend 리포지토리)
+| 변수/시크릿 | 설명 | 비고 |
+|------------|------|------|
+| `AWS_ACCESS_KEY_ID` | AWS 액세스 키 ID | GitHub Secrets에 저장 |
+| `AWS_SECRET_ACCESS_KEY` | AWS 시크릿 액세스 키 | GitHub Secrets에 저장 |
+| `AWS_REGION` | AWS 리전 | `ap-northeast-2` (서울) |
+| `ECR_REPOSITORY` | ECR 저장소 이름 | `frontend-repo`, `backend-repo` |
+| `ECR_REGISTRY` | ECR 레지스트리 URL | `${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com` |
+
+#### GCP (AI 추론 모델 리포지토리)
+| 변수/시크릿 | 설명 | 비고 |
+|------------|------|------|
+| `GCP_SA_KEY` | GCP 서비스 계정 키 (JSON) | GitHub Secrets에 저장 |
+| `GCP_PROJECT_ID` | GCP 프로젝트 ID | `ai-inference-project-123` |
+| `GCP_REGION` | GCP 리전 | `asia-northeast3` (서울) |
+| `GCP_REGISTRY` | Artifact Registry 위치 | `${GCP_REGION}-docker.pkg.dev` |
+| `GCP_REPOSITORY` | Artifact Registry 레포지토리 | `ai-models` |
+| `GCP_SERVICE_NAME` | Cloud Run 서비스 이름 | `inference-api` |
+
+#### 선택적 시크릿 (보안 강화)
+| 시크릿 | 설명 | 필요 시점 |
+|-------|------|----------|
+| `COSIGN_PASSWORD` | Cosign 키 비밀번호 | Cosign 키 기반 서명 사용 시 |
+| `SLACK_WEBHOOK_URL` | Slack 알림용 웹훅 URL | Slack 알림 사용 시 |
+| `DISCORD_WEBHOOK_URL` | Discord 알림용 웹훅 URL | Discord 알림 사용 시 |
 ## 3. Github 협업 워크플로우 표준 개발 프로세스
 
 1. **이슈 생성**
