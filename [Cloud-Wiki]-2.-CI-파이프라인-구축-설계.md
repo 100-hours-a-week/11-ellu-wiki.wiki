@@ -203,13 +203,13 @@ main          ← 운영 배포용 브랜치 (prod)
 ## Github 협업 워크플로우 다이어그램
 ``` mermaid
 graph TD
-    A[새 작업 시작] --> B[1. 이슈 생성]
+    A[새 작업 시작] --> B[1.이슈 생성]
     B --> C[템플릿 선택: 기능/버그/리팩토링/유지보수]
     C --> D[이슈 상세 내용 작성]
-    D --> E[2. 이슈에서 브랜치 생성]
-    E --> F[3. 코드 변경 작업 및 커밋]
+    D --> E[2.이슈에서 브랜치 생성]
+    E --> F[3.코드 변경 작업 및 커밋]
     
-    F --> K[4. develop으로 PR 생성]
+    F --> K[4.develop으로 PR 생성]
     K --> L[PR 템플릿 작성]
     L --> M[리뷰어 지정 & 라벨 설정]
     
@@ -217,22 +217,22 @@ graph TD
     N -->|수정 필요| O[피드백 반영]
     O --> F
     
-    N -->|승인됨| P[5. develop에 PR 병합]
+    N -->|승인됨| P[5.develop에 PR 병합]
     P --> Q[feature 브랜치 삭제]
-    Q --> R[6. 로컬 develop 동기화]
+    Q --> R[6.로컬 develop 동기화]
     
     R --> S{새 작업?}
     S -->|예| B
     S -->|아니오| T[종료]
     
     %% Staging 배포 흐름
-    P --> V[7. develop에서 staging으로 PR]
+    P --> V[7.develop에서 staging으로 PR]
     V --> W[staging 환경 테스트]
     W --> X{테스트 통과?}
-    X -->|통과| Y[8. staging에서 main으로 PR]
+    X -->|통과| Y[8.staging에서 main으로 PR]
     X -->|실패| Z[이슈 생성 및 수정]
     Z --> F
-    Y --> AA[9. 운영 환경 배포]
+    Y --> AA[9.운영 환경 배포]
     
     %% Hotfix 경로
     A --> BB[운영 중 긴급 버그 발생]
