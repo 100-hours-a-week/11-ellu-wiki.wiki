@@ -188,7 +188,7 @@ Google Cloud Platform CLI툴로 GCP에 존재하는 컴퓨팅 자원을 관리�
 ### 긴급 수정(Hotfix) 프로세스
 
 1. **운영 중 긴급 버그 발생**
-   - 이슈 생성 (🐛 Fix 템플릿)
+   - 이슈 생성 (Fix 템플릿)
 
 2. **main에서 hotfix 브랜치 생성**
    - 브랜치 네이밍: `hotfix/<#issue-number>-<description>`
