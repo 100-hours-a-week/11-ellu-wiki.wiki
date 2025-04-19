@@ -3,7 +3,6 @@
 
 ### 서비스 아키텍쳐
 ![](https://github.com/100-hours-a-week/11-ellu-wiki/blob/main/images/architecture_diagram.png)
-![](https://github.com/100-hours-a-week/11-ellu-wiki/blob/main/images/application_diagram.png)
 
 
 ## **2. 배포 절차 설명서**
