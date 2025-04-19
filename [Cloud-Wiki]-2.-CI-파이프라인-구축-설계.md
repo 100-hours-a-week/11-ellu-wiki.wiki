@@ -1,15 +1,16 @@
 
 # CI 파이프라인 구축 설계
+
 >CI 파이프라인을 통해 기존의 수작업 중심 개발/배포 방식을 벗어나, 보다 안전하고 일관된 자동화 개발 흐름을 확보할 수 있음. 특히, 보안 및 배포 무결성 확보 측면에서 취약점 스캐닝은 운영 환경을 보호하는 핵심 요소로 작용 할 수 있고, 테스트 자동화는 코드 품질을 체계적으로 관리할 수 있는 기반을 제공할 수 있을것으로 예상
 
 
 
  
-## CI 도구 및 설계 
+## 1. CI 도구 및 설계 
 
 ![](https://github.com/100-hours-a-week/11-ellu-wiki/blob/main/images/ci_cli.png)
 
-###  1. GitHub
+###  a. GitHub
 Git 기반 분산 버전 관리 시스템을 호스팅하는 곳으로, 소스코드를 안전하게 저장하고 브랜치 전략과 PR, 이슈 등을 통해 효율적인 협업이 가능
 
 ### ✅ 주요 기능 및 장점
@@ -25,7 +26,7 @@ Git 기반 분산 버전 관리 시스템을 호스팅하는 곳으로, 소스�
 | 주요 기능  | Branch, Pull Request, PR Review |
 | 통합       | GitHub Actions, Secrets 등       |
 
-### 2. GitHub Actions
+### b. GitHub Actions
 
   GitHub에 통합된 CI/CD 플랫폼으로, 별도 리소스 없이 다양한 OS의 Runner에서 코드 변경 시 자동으로 테스트·빌드·배포를 수행할 수 있음
 
@@ -42,7 +43,7 @@ Git 기반 분산 버전 관리 시스템을 호스팅하는 곳으로, 소스�
 | 트리거     | Push, PR, Schedule 등               |
 | 비용       | 퍼블릭 리포 무료, 프라이빗 리포 일부 무료      |
 
-### 3. GitHub Secrets
+### c. GitHub Secrets
 
 Github 워크플로우에서 사용하는 민감 정보를 안전하게 저장하고 활용할 수 있는 보안 기능
 
@@ -59,7 +60,7 @@ Github 워크플로우에서 사용하는 민감 정보를 안전하게 저장�
 | 사용 방식  | 워크플로우 내 환경변수로 참조         |
 | 통합       | GitHub Actions에서 직접 사용 가능     |
 
-### 4. Grype (Vulnerability Scanner)
+### d. Grype (Vulnerability Scanner)
 
 컨테이너 이미지와 소스코드의 패키지를 분석하여 **CVE 기반의 보안 취약점**을 탐지하는 도구. 빌드 단계에서 자동으로 스캐닝하고, 심각한 취약점 발견 시 파이프라인을 실패시켜 보안을 강화
 
@@ -76,7 +77,7 @@ Github 워크플로우에서 사용하는 민감 정보를 안전하게 저장�
 | 탐지 기준     | NVD, GitHub Advisory 등 CVE 데이터 기반 |
 | 통합 환경     | GitHub Actions, Jenkins 등과 연동 가능 |
 
-### 5. gcloud CLI
+### e. gcloud CLI
 
 Google Cloud Platform CLI툴로 GCP에 존재하는 컴퓨팅 자원을 관리할 수 있는 도구. **Compute Engine**에 대한 SSH 접속, 배포, 리소스 모니터링 등을 자동화할 수 있음
 
@@ -95,7 +96,7 @@ Google Cloud Platform CLI툴로 GCP에 존재하는 컴퓨팅 자원을 관리�
 ---
 
 
-## 설정 및 스크립트
+## 2. 설정 및 필요 변수
 
 ### 필요 환경 변수 및 시크릿 키
 | 환경변수 | AWS (frontend, backend 리포지토리) | GCP (AI 추론 모델 리포지토리) |
@@ -106,7 +107,7 @@ Google Cloud Platform CLI툴로 GCP에 존재하는 컴퓨팅 자원을 관리�
 |  | AWS_REGISTRY: ECR 저장소 이름 | GCP_REGISTRY: Artifact Registry 위치 |
 |  |  | GCP_REPOSITORY: 레포지토리 이름 |
 
-## Github 협업 워크플로우 표준 개발 프로세스
+## 3. Github 협업 워크플로우 표준 개발 프로세스
 
 1. **이슈 생성**
    - 적절한 템플릿 선택 (기능/버그/리팩토링/유지보수)
@@ -139,7 +140,7 @@ Google Cloud Platform CLI툴로 GCP에 존재하는 컴퓨팅 자원을 관리�
    - `git checkout develop`
    - `git pull origin develop`
 
-## Staging 및 운영 배포 프로세스
+### Staging 및 운영 배포 프로세스
 
 7. **develop에서 staging으로 PR**
    - 개발 완료 및 develop 병합 후 staging 환경으로 배포 준비
@@ -159,7 +160,7 @@ Google Cloud Platform CLI툴로 GCP에 존재하는 컴퓨팅 자원을 관리�
     - main 브랜치 병합 완료 후 자동 또는 수동으로 운영 환경 배포
     - 배포 후 모니터링 및 검증
 
-## 긴급 수정(Hotfix) 프로세스
+### 긴급 수정(Hotfix) 프로세스
 
 1. **운영 중 긴급 버그 발생**
    - 이슈 생성 (🐛 Fix 템플릿)
@@ -182,17 +183,27 @@ Google Cloud Platform CLI툴로 GCP에 존재하는 컴퓨팅 자원을 관리�
 6. **로컬 develop 동기화**
    - 모든 변경사항이 적용된 후 로컬 develop 동기화
 
-## 브랜치 구조
+## 4. 브랜치 구조
 
-main          ← 운영 배포용 브랜치 (prod)
-├── staging   ← 테스트/QA용 브랜치
-└── develop   ← 개발 통합 브랜치 (default)
-    ├── feature/xxx
-    ├── fix/xxx
-    ├── refactor/xxx
-    ├── chore/xxx
+- **main** ← 운영 배포용 브랜치 (prod)  
+  ├── **staging** ← 테스트/QA용 브랜치  
+  └── **develop** ← 개발 통합 브랜치 (default)  
+　　├── `feature/xxx` ← 기능 개발 브랜치  
+　　├── `fix/xxx` ← 버그 수정 브랜치  
+　　├── `refactor/xxx` ← 리팩토링 브랜치  
+　　└── `chore/xxx` ← 기타 작업 브랜치  
 
-## 브랜치 보호 정책
+---
+ **설명**  
+- `main`: 실제 운영 배포를 위한 브랜치 
+- `staging`: 운영 전 최종 테스트 및 QA를 진행하는 브랜치
+- `develop`: 모든 기능 개발 브랜치가 머지되는 기본 브랜치
+- `feature/*`: 새로운 기능 개발 시 사용하는 브랜치
+- `fix/*`: 버그 수정 작업을 위한 브랜치
+- `refactor/*`: 코드 구조 개선 및 리팩토링 작업을 위한 브랜치
+- `chore/*`: 문서 수정, 설정 변경 등 기타 작업용 브랜치  
+
+## 5. 브랜치 보호 정책
 
 | 브랜치 | 규칙 |
 | --- | --- |
@@ -200,7 +211,8 @@ main          ← 운영 배포용 브랜치 (prod)
 | staging | ✅ PR 없이 직접 push 금지<br>✅ QA 리뷰 필수<br>✅ 테스트 통과 필요 |
 | develop | ✅ PR 없이 직접 push 금지<br>✅ 리뷰 필수<br>✅ Merge 시 1인 이상의 Reviewer Approve 필수 |
 
-## Github 협업 워크플로우 다이어그램
+## 6. Github 협업 워크플로우 다이어그램
+
 ``` mermaid
 graph TD
     A[새 작업 시작] --> B[1.이슈 생성]
@@ -243,7 +255,7 @@ graph TD
     FF --> GG[develop과 staging에 체리픽]
     GG --> R
 ```
-## Grype 취약점 관리 정책
+## 7. Grype 취약점 관리 정책
 
 ### 심각도 분류
 
@@ -281,7 +293,9 @@ graph TD
   - 미해결 취약점 추적 관리
 
 
-## Build/Test 스테이지
+## 8. ci.yaml 파일 (예시)
+
+### Build/Test 스테이지
 
 ```yaml
 # 예시 ci.yml
@@ -325,7 +339,7 @@ build:
     
 ```
 
-## Package/Publish 스테이지
+### Package/Publish 스테이지
 ```yaml
 # 예시 ci.yml
 name: Package and Publish
@@ -364,7 +378,7 @@ name: Package and Publish
 ```
 
 
-## CI 도입 예상 효과 및 개선 사항
+## 9. CI 도입 예상 효과 및 개선 사항
 | **항목** | **기대 효과** |
 | --- | --- |
 | **자동화된 빌드/배포** | 휴먼에러 가능성 최소화, 일관된 환경에서 빌드 및 배포 진행 |
