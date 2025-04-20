@@ -1,7 +1,7 @@
 # 3. 서비스 아키텍처 모듈화
 
 
-![Looper (1)](https://github.com/user-attachments/assets/55f6ccbc-0baa-4412-880c-5e22d7ec8d37)
+![Looper_설계_1](https://github.com/user-attachments/assets/25700938-227c-4864-abb0-501546226315)
 
 ## 각 모듈 설명
 ### 1. FastAPI – Task 추출 모듈 (LLM 기반)
