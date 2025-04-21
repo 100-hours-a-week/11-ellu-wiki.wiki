@@ -5,7 +5,7 @@
 <html><head></head><body><h2><strong>테이블 설계에 대한 설명</strong></h2>
 <ul>
 <li>
-<p>원래는 <strong>회원 탈퇴 후 재가입 기능을 고려해, <code inline="">Member</code> 테이블에만 soft delete를 적용</strong>하고, 나머지 테이블은 hard delete로 처리할 계획이었습니다. <code inline="">Member</code>와 연관된 엔티티들은 soft delete된 데이터를 제외할 수 있도록 <strong>JPA의 글로벌 필터와 조건 필터</strong>, <strong>하드 딜리트 시 의존 관계 해제</strong> 등의 처리를 하려고 했었습니다.<br>
+<p>원래는 <strong>회원 탈퇴 후 재가입 기능을 고려해, <code inline="">member</code> 테이블에만 soft delete를 적용</strong>하고, 나머지 테이블은 hard delete로 처리할 계획이었습니다. <code inline="">member</code>와 연관된 엔티티들은 soft delete된 데이터를 제외할 수 있도록 <strong>JPA의 글로벌 필터와 조건 필터</strong>, <strong>하드 딜리트 시 의존 관계 해제</strong> 등의 처리를 하려고 했었습니다.<br>
 하지만 테이블 간 매핑 관계가 복잡해지고, soft/hard delete가 혼재되며 생기는 부작용이 있을 것으로 생각합니다.<br>
 그래서 현재는 <strong>모든 테이블에 soft delete를 일관되게 적용하는 방향</strong>으로 구조를 변경하려고 합니다.</p>
 </li>
@@ -17,7 +17,7 @@
 또한 <code inline="">VARCHAR</code>의 단점을 보완하기 위해 서비스 계층에서 유효성 검사를 통해 처리할 예정입니다.</p>
 </li>
 <li>
-<p><strong>Position 테이블을 생성하지 않고 ProjectMember 테이블에 position 컬럼을 추가하려던 이유</strong><br>
+<p><strong>Position 테이블을 생성하지 않고 project_member 테이블에 position 컬럼을 추가하려던 이유</strong><br>
 기본은 드롭다운으로 선택을 하지만 "직접 입력" 버튼을 통해 새로운 포지션을 추가하도록 하자는 의견이 있었습니다.<br>
 저희 서비스에서는 사용자가 회의록을 업로드하면 프로젝트를 생성할 때 입력한 포지션을 사용해서 회의록으로부터 업무를 추출합니다.<br>
 하지만 사용자가 포지션을 추가하게 하는 것이 꼭 필요한 것인지에 대해서는 고민이 있었습니다.<br>
@@ -99,14 +99,13 @@ deleted_at | TIMESTAMP | NULL | 소프트 삭제 |
  
 <ul>
 <li>설명: 특정 멤버가 특정 프로젝트에 어떤 포지션으로 소속되는지를 나타내는 매핑 테이블.</li>
-<li><strong>기능적 역할</strong>: Member와 Project 간의 다대다(N:M) 관계를 정의하는 연결(매핑) 테이블 (하나의 멤버가 여러 프로젝트 참여 가능), 프로젝트 소속 멤버 관리, 포지션 정보 매핑</li>
+<li><strong>기능적 역할</strong>: member와 project 간의 다대다(N:M) 관계를 정의하는 연결(매핑) 테이블 (하나의 멤버가 여러 프로젝트 참여 가능), 프로젝트 소속 멤버 관리, 포지션 정보 매핑</li>
 <li><strong>설계 이유</strong>
 <ul>
 <li>추후 역할별 권한 분기 가능성 고려</li>
 </ul>
 </li>
-</ul>
-<hr>
+</ul> 
 
 ## 4. plan
 
@@ -125,7 +124,6 @@ deleted_at | TIMESTAMP | NULL | 소프트 삭제 |
 | updated_at    | TIMESTAMP   | NOT NULL                         | 수정일       |
 | deleted_at    | TIMESTAMP   | NULL                             | 삭제일시     |
 
----
 
 ## 5. plan_clone
 
@@ -139,7 +137,6 @@ deleted_at | TIMESTAMP | NULL | 소프트 삭제 |
 | cloner_id       | BIGINT    | FK → member(id)             | 복제한 사용자    |
 | cloned_at       | TIMESTAMP | NOT NULL, DEFAULT CURRENT_TIMESTAMP | 복제 시각 |
 
----
 
 ## 6. plan_comment
 
@@ -154,7 +151,6 @@ deleted_at | TIMESTAMP | NULL | 소프트 삭제 |
 | created_at | TIMESTAMP | NOT NULL             | 작성 시각  |
 | deleted_at | TIMESTAMP | NULL                 | 삭제 시각  |
 
----
 
 ## 7. notification_template
 
@@ -167,7 +163,6 @@ deleted_at | TIMESTAMP | NULL | 소프트 삭제 |
 | template | TEXT      | NOT NULL             | 템플릿 메시지          |
 | created_at | TIMESTAMP | NOT NULL           | 생성 시각              |
 
----
 
 ## 8. notification
 
@@ -187,7 +182,6 @@ deleted_at | TIMESTAMP | NULL | 소프트 삭제 |
 | updated_at     | TIMESTAMP | NOT NULL                      | 수정일                 |
 | deleted_at     | TIMESTAMP | NULL                          | 소프트 삭제            |
 
----
 
 ## 9. schedule
 
@@ -212,7 +206,6 @@ deleted_at | TIMESTAMP | NULL | 소프트 삭제 |
 - BOOLEAN 타입으로 명확한 상태 관리.
 - AI 추천 일정 별도 관리 (AI 챗봇을 통한 장기 일정 생성에 필요).
 
----
 
 ## 10. project_schedule
 
@@ -234,7 +227,6 @@ deleted_at | TIMESTAMP | NULL | 소프트 삭제 |
 
 - `creator_id`를 통해 팀 스케줄 작성자(팀 생성자만 가능)를 나타냄
 
----
 
 ## 11. assignee
 
@@ -251,7 +243,6 @@ deleted_at | TIMESTAMP | NULL | 소프트 삭제 |
 - 협업 가능한 작업 할당 (하나의 작업에 여러 사용자 할당 가능)
 - 추후 상태 등 추가 컬럼 확장 고려 가능
 
----
 
 ## 12. refresh_token
 
@@ -265,7 +256,6 @@ deleted_at | TIMESTAMP | NULL | 소프트 삭제 |
 | token_expires_at | TIMESTAMP | NOT NULL            | 만료 시각    |
 | created_at    | TIMESTAMP   | NOT NULL             | 생성 시각    |
 
----
 
 ## 정규화 적용
 - 정규화를 적용하여 데이터 중복을 최소화하고 관계를 명확하게 표현했습니다.
