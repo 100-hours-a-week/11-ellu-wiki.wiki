@@ -90,6 +90,7 @@ deleted_at | TIMESTAMP | NULL | 소프트 삭제용
 project_id | BIGINT | FK → project(id) | 프로젝트 ID |
 member_id | BIGINT | FK → member(id) | 멤버 ID |
 position | VARCHAR(15) | NOT NULL | 포지션 (드롭다운 선택) |
+role     | VARCHAR(15) | NOT NULL | 프로젝트 생성자(관리자)인지 나타냄 |
 created_at | TIMESTAMP | NOT NULL | 생성일 |
 updated_at | TIMESTAMP | NOT NULL | 수정일 |
 deleted_at | TIMESTAMP | NULL | 소프트 삭제 |
