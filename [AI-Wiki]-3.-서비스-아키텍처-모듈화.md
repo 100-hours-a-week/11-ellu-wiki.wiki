@@ -1,6 +1,6 @@
 # 3. 서비스 아키텍처 모듈화
 
-![Looper_설계_1](https://github.com/user-attachments/assets/d9925a63-a554-4ee7-bf1c-2f1e60e5c869)
+![Looper_설계_3](https://github.com/user-attachments/assets/d72438c3-c614-4c65-b9e2-3e98aa07c373)
 
 <h3>각 모듈 설명</h3>
 <hr>
