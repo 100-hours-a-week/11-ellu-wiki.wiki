@@ -340,7 +340,7 @@ Content-Type: application/json
   "message": "recommendations_created",
   "data": {
     "keywords": ["API 문서 작성 및 검토", "시스템 테스트"],
-    "domains": "BE"
+    "position": "BE"
   }
 }
 ```
