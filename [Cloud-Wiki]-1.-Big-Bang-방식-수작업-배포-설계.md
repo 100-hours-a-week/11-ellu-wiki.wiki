@@ -57,7 +57,7 @@ Looper 프로젝트는 <u>**회의록 기반 일정 생성이라는 목표를 �
 - 성능 한계(응답시간 10초 초과, 동시 요청 병목 등)에 도달하면 `n1-standard-4 + T4 GPU` 구성으로 이전 예정
 - 혹은 사용량이 적고 비용을 더 줄이고자 할 경우, `CloudRun (GPU)` 환경으로 이전하여 모델 추론 서비스는 서버리스 구조로 변경하는 방안도 고려중입니다.
 
-### 👀 GCP Load Balancer 구성
+### GCP Load Balancer 구성
 
 - 종류: HTTP(S) Load Balancer
 - IP 주소: 34.120.156.78 (고정 IP 할당)
