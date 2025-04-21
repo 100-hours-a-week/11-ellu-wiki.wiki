@@ -2,40 +2,51 @@
 
 
 [notion link](https://www.notion.so/ERD-1d8177047bee80bb9679e99594b0027b?pvs=4)
-<html><head></head><body><h2><strong>테이블 설계에 대한 설명</strong></h2>
+### 프로젝트 스케줄에 포지션 정보를 같이 보여줘야 하므로 반정규화로 컬럼을 추가하자는 의견이 나온 맥락
 
-- 원래는 **회원 탈퇴 후 재가입 기능을 고려해, `member` 테이블에만 soft delete를 적용**하고, 나머지 테이블은 hard delete로 처리할 계획이었습니다. `member`와 연관된 엔티티들은 soft delete된 데이터를 제외할 수 있도록 **JPA의 글로벌 필터와 조건 필터**, **하드 딜리트 시 의존 관계 해제** 등의 처리를 하려고 했었습니다. 하지만 테이블 간 매핑 관계가 복잡해지고 테이블 간 매핑이 복잡해지고, soft/hard delete가 혼재되며 생기는 부작용이 있을 것으로 생각합니다. 그래서 현재는 **모든 테이블에 soft delete를 일관되게 적용하는 방향**으로 구조를 변경하려고 합니다. 그런데 모든 테이블에 소프트 딜리트를 적용하면 성능 부하가 발생하지 않을지 궁금합니다.
+`project_schedule`에 배정된 사람들(`assignee`)의 포지션 정보를 함께 보여주고 싶음.
+
+<반정규화 없이 포지션을 가져오는 방법>
+
+`project_schedule` ← `assignee` ← `member` ← `project_member` (포지션은 여기에 있음)
+
+조인으로 해결할 수 있음. 그러나 이는 조인 쿼리가 복잡해지고 스케줄 리스트 조회 등에서 성능이 떨어질 수 있음.
+
+```sql
+SELECT
+    ps.id AS schedule_id,
+    m.id AS member_id,
+    m.nickname,
+    pm.position
+FROM project_schedule ps
+JOIN assignee a ON ps.id = a.project_schedule_id
+JOIN member m ON a.member_id = m.id
+JOIN project_member pm ON pm.project_id = ps.project_id AND pm.member_id = m.id
+WHERE ps.id = ?
+
+```
+
+**테이블 설계에 대한 설명**
+
+- 원래는 **회원 탈퇴 후 재가입 기능을 고려해, `member` 테이블에만 soft delete를 적용**하고, 나머지 테이블은 hard delete로 처리할 계획이었습니다. `member`와 연관된 엔티티들은 soft delete된 데이터를 제외할 수 있도록 **JPA의 글로벌 필터와 조건 필터**, **하드 딜리트 시 의존 관계 해제** 등의 처리를 하려고 했었습니다. 하지만 테이블 간 매핑 관계가 복잡해지고 테이블 간 매핑이 복잡해지고, soft/hard delete가 혼재되며 생기는 부작용이 있을 것으로 생각합니다. 그래서 현재는 **모든 테이블에 soft delete를 일관되게 적용하는 방향**으로 구조를 변경하려고 합니다. 실무에서는 데이터를 활용하려고 convention으로 soft delete처리를 합니다. 또한 soft delete, hard delete가 혼재되어 있을 때는 이해하기 어려울 수도 있습니다.
 - ENUM 대신 VARCHAR로 알림 상태를 관리한 이유
     
-    초기 설계 단계에서는 알림 상태를 `Enum`으로 관리하면 타입 안정성이 보장되고 오타나 잘못된 값이 들어가는 실수를 줄일 수 있어 좋아 보였습니다. 하지만 **유지보수, 확장성, 외부 시스템과의 연동의 측면에서** `VARCHAR` 타입으로 관리하는 것이 더 적절하다고 판단하였습니다. 
+    초기 설계 단계에서는 알림 상태를 `Enum`으로 관리하면 타입 안정성이 보장되고 오타나 잘못된 값이 들어가는 실수를 줄일 수 있어 좋아 보였습니다. 하지만 **유지보수, 확장성, 외부 시스템과의 연동의 측면에서** `VARCHAR` 타입으로 관리하는 것이 더 적절하다고 판단하였습니다. 그리고 orm에서 enum을 사용하기로 하였습니다.
     
-    알림 상태는 추후에 비즈니스 로직과 UX의 변화에 따라 자주 추가/변경될 수 있습니다. Enum은 새로운 상태가 생길 때마다  코드 수정 + 재배포 + 데이터 마이그레이션까지 필요해 업무 속도에 큰 영향을 줍니다. 
+- 프로젝트 멤버의 역할/권한/상태에 따른 처리
     
-    또한 VARCHAR의 단점을 보완하기 위해 서비스계층에서 유효성 검사를 통해 처리할 예정입니다.
+     저희 서비스에서는 프로젝트를 생성한 사람만 프로젝트를 삭제, 프로젝트 수정, 프로젝트 멤버 추가, 삭제, 프로젝트 스케줄 생성이 가능해야 합니다. DB에 role, status 같은 컬럼을 추가하고 이를 기반으로 @PreAuthorize 등을 활용해 서비스 로직에서 권한을 체크하기로 했습니다.
     
-- position 테이블을 생성하지 않고, project_member 테이블에 position이라는 컬럼을 추가하려고 했었습니다. 그런데 기본은 드롭다운으로 선택을 하지만 "직접 입력" 버튼을 통해 새로운 포지션을 추가하도록 하자는 의견이 있었습니다. 저희 서비스에서는 사용자가 회의록을 업로드하면 프로젝트를 생성할 때 입력한 포지션을 사용해서 회의록으로부터 업무를 추출합니다.
-    
-    하지만 사용자가 포지션을 추가하게 하는 것이 꼭 필요한 것인지에 대해서는 고민이 있었습니다. 직접 입력을 허용하면 유연성 확보 (특수한 팀 구조에 대한 대응이 가능함), 사용자 주도 경험이 강화된다는 장점이 있습니다. 하지만 사용자의 오타로 인해 데이터 품질이 저하될 수 있고, 관리 복잡성이 증가(중복/오타 대응 필요)할 수 있다는 단점이 있습니다. 무엇보다 **업무 추출 정확도가 하락**한다는 단점이 있습니다. 저희 목표는 일정한 포지션명을 기준으로 AI 업무 추출 정확도를 높이는 것이므로 자유 입력 없이 드롭다운으로만 제한하기로 했습니다.
-    
-- 프로젝트 멤버의 역할/권한/상태를 나타내는 컬럼을 추가할지에 대한 고려
-    
-     저희 서비스에서는 프로젝트를 생성한 사람만 프로젝트를 삭제, 프로젝트 수정, 프로젝트 멤버 추가, 삭제, 프로젝트 스케줄 생성이 가능해야 합니다. DB에 role, status 같은 컬럼을 추가해서 관리할지, 아니면 @PreAuthorize나 서비스 로직에서 권한을 체크하는 방식으로 할지 고민되었습니다. 현재 저희 서비스에서는 creator_id만 있어도 서비스 로직에서 충분히 처리할 수 있으므로 따로 컬럼을 추가하지 않아도 된다고 생각했습니다.
-<h2><strong>공통 설계 정책</strong></h2>
-<ul>
-<li>
-<p><strong>삭제 정책</strong>: 모든 테이블에 <code inline="">deleted_at</code> 컬럼을 추가하여 <strong>soft delete</strong>를 일관되게 적용합니다.</p>
-</li>
-<li>
-<p><strong>기본키 정책</strong>: 모든 테이블의 기본키는 <code inline="">BIGINT</code> 타입의 <code inline="">id</code>이며, <code inline="">AUTO_INCREMENT</code>가 부여됩니다.</p>
-</li>
-<li>
-<p><strong>타임스탬프</strong>: <code inline="">created_at</code>, <code inline="">updated_at</code>을 통해 생성/수정 이력을 관리하며, <code inline="">updated_at</code>은 <code inline="">ON UPDATE CURRENT_TIMESTAMP</code>를 사용합니다.</p>
-</li>
-<li>
-<p><strong>외래키 관계(FK)</strong>: 명확한 참조 관계를 정의하여 무결성을 확보합니다.</p>
-</li>
-</ul>
-<hr>
+
+---
+
+### 공통 설계 정책
+
+- **삭제 정책**: 모든 테이블에 `deleted_at` 컬럼을 추가하여 **soft delete**를 일관되게 적용합니다.
+- **기본키 정책**: 모든 테이블의 기본키는 `BIGINT` 타입의 `id`이며, `AUTO_INCREMENT`가 부여됩니다.
+- **타임스탬프**: `created_at`, `updated_at`을 통해 생성/수정 이력을 관리하며, `updated_at`은 `ON UPDATE CURRENT_TIMESTAMP`를 사용합니다.
+- **외래키 관계(FK)**: 명확한 참조 관계를 정의하여 무결성을 확보합니다.
+- deleted_at처럼 자주 사용되는 경우 데이터베이스 테이블의 검색 속도를 향상시키기 위해 index를 적용할 것입니다.
 <h2>1. <strong>member</strong></h2>
 <ul>
 <li>
@@ -62,7 +73,7 @@ deleted_at | TIMESTAMP | NULL | 소프트 삭제 시각
 | 컬럼명 | 타입 | 제약조건 | 설명
 | -- | -- | -- | --
 id | BIGINT | PK | 프로젝트 ID
-creator_id | BIGINT | FK → member(id) | 프로젝트 생성자
+member_id | BIGINT | FK → member(id) | 프로젝트 생성자
 title | VARCHAR(15) | NOT NULL | 프로젝트 제목
 color | VARCHAR(15) | NOT NULL | 색상 테마
 created_at | TIMESTAMP | NOT NULL, DEFAULT CURRENT_TIMESTAMP | 생성일
@@ -175,7 +186,7 @@ payload는 JSON 형태로 저장되는 동적 데이터로, 알림 메시지를 
 |-------------|-------------|----------------------------|----------------------|
 | id          | BIGINT      | PK                         | 프로젝트 스케줄 ID   |
 | project_id  | BIGINT      | FK → project(id)           | 소속 프로젝트        |
-| creator_id  | BIGINT      | FK → member(id)            | 작성자               |
+| member_id  | BIGINT      | FK → member(id)            | 작성자               |
 | title       | VARCHAR(255)| NOT NULL                   | 제목                 |
 | description | TEXT        | NULL                       | 상세 내용            |
 | start_time  | TIMESTAMP   | NOT NULL                   | 시작 시각            |
@@ -185,7 +196,7 @@ payload는 JSON 형태로 저장되는 동적 데이터로, 알림 메시지를 
 | updated_at  | TIMESTAMP   | NOT NULL                   | 수정일               |
 | deleted_at  | TIMESTAMP   | NULL                       | 소프트 삭제          |
 
-- `creator_id`를 통해 팀 스케줄 작성자(팀 생성자만 가능)를 나타냄
+- `member_id`를 통해 팀 스케줄 작성자(팀 생성자만 가능)를 나타냄
 
 
 ## 9. assignee
