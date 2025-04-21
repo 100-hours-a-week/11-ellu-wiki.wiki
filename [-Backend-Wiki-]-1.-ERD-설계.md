@@ -3,37 +3,23 @@
 
 [notion link](https://www.notion.so/ERD-1d8177047bee80bb9679e99594b0027b?pvs=4)
 <html><head></head><body><h2><strong>테이블 설계에 대한 설명</strong></h2>
-<ul>
-<li>
-<p>원래는 <strong>회원 탈퇴 후 재가입 기능을 고려해, <code inline="">member</code> 테이블에만 soft delete를 적용</strong>하고, 나머지 테이블은 hard delete로 처리할 계획이었습니다. <code inline="">member</code>와 연관된 엔티티들은 soft delete된 데이터를 제외할 수 있도록 <strong>JPA의 글로벌 필터와 조건 필터</strong>, <strong>하드 딜리트 시 의존 관계 해제</strong> 등의 처리를 하려고 했었습니다.<br>
-하지만 테이블 간 매핑 관계가 복잡해지고, soft/hard delete가 혼재되며 생기는 부작용이 있을 것으로 생각합니다.<br>
-그래서 현재는 <strong>모든 테이블에 soft delete를 일관되게 적용하는 방향</strong>으로 구조를 변경하려고 합니다.</p>
-</li>
-<li>
-<p><strong>ENUM 대신 VARCHAR로 알림 상태를 관리한 이유</strong><br>
-초기 설계 단계에서는 알림 상태를 <code inline="">Enum</code>으로 관리하면 타입 안정성이 보장되고 오타나 잘못된 값이 들어가는 실수를 줄일 수 있어 좋아 보였습니다.<br>
-하지만 <strong>유지보수, 확장성, 외부 시스템과의 연동의 측면에서</strong> <code inline="">VARCHAR</code> 타입으로 관리하는 것이 더 적절하다고 판단하였습니다.<br>
-알림 상태는 추후에 비즈니스 로직과 UX의 변화에 따라 자주 추가/변경될 수 있습니다. Enum은 새로운 상태가 생길 때마다 코드 수정 + 재배포 + 데이터 마이그레이션까지 필요해 업무 속도에 큰 영향을 줍니다.<br>
-또한 <code inline="">VARCHAR</code>의 단점을 보완하기 위해 서비스 계층에서 유효성 검사를 통해 처리할 예정입니다.</p>
-</li>
-<li>
-<p><strong>Position 테이블을 생성하지 않고 project_member 테이블에 position 컬럼을 추가하려던 이유</strong><br>
-기본은 드롭다운으로 선택을 하지만 "직접 입력" 버튼을 통해 새로운 포지션을 추가하도록 하자는 의견이 있었습니다.<br>
-저희 서비스에서는 사용자가 회의록을 업로드하면 프로젝트를 생성할 때 입력한 포지션을 사용해서 회의록으로부터 업무를 추출합니다.<br>
-하지만 사용자가 포지션을 추가하게 하는 것이 꼭 필요한 것인지에 대해서는 고민이 있었습니다.<br>
-직접 입력을 허용하면 유연성 확보(특수한 팀 구조에 대한 대응이 가능함), 사용자 주도 경험이 강화된다는 장점이 있습니다.<br>
-하지만 사용자의 오타로 인해 데이터 품질이 저하될 수 있고, 관리 복잡성이 증가(중복/오타 대응 필요)할 수 있다는 단점이 있습니다.<br>
-무엇보다 <strong>업무 추출 정확도가 하락</strong>한다는 단점이 있습니다.<br>
-저희 목표는 일정한 포지션명을 기준으로 AI 업무 추출 정확도를 높이는 것이므로 자유 입력 없이 드롭다운으로만 제한하기로 했습니다.</p>
-</li>
-<li>
-<p><strong>프로젝트 멤버의 역할/권한/상태를 나타내는 컬럼을 추가할지에 대한 고려</strong><br>
-저희 서비스에서는 프로젝트를 생성한 사람만 프로젝트를 삭제, 프로젝트 수정, 프로젝트 멤버 추가, 삭제, 프로젝트 스케줄 생성이 가능해야 합니다.<br>
-DB에 <code inline="">role</code>, <code inline="">status</code> 같은 컬럼을 추가해서 관리할지, 아니면 <code inline="">@PreAuthorize</code>나 서비스 로직에서 권한을 체크하는 방식으로 할지 고민되었습니다.<br>
-현재 저희 서비스에서는 <code inline="">creator_id</code>만 있어도 서비스 로직에서 충분히 처리할 수 있으므로 따로 컬럼을 추가하지 않아도 된다고 생각했습니다.</p>
-</li>
-</ul>
-<hr>
+
+- 원래는 **회원 탈퇴 후 재가입 기능을 고려해, `member` 테이블에만 soft delete를 적용**하고, 나머지 테이블은 hard delete로 처리할 계획이었습니다. `member`와 연관된 엔티티들은 soft delete된 데이터를 제외할 수 있도록 **JPA의 글로벌 필터와 조건 필터**, **하드 딜리트 시 의존 관계 해제** 등의 처리를 하려고 했었습니다. 하지만 테이블 간 매핑 관계가 복잡해지고 테이블 간 매핑이 복잡해지고, soft/hard delete가 혼재되며 생기는 부작용이 있을 것으로 생각합니다. 그래서 현재는 **모든 테이블에 soft delete를 일관되게 적용하는 방향**으로 구조를 변경하려고 합니다. 그런데 모든 테이블에 소프트 딜리트를 적용하면 성능 부하가 발생하지 않을지 궁금합니다.
+- ENUM 대신 VARCHAR로 알림 상태를 관리한 이유
+    
+    초기 설계 단계에서는 알림 상태를 `Enum`으로 관리하면 타입 안정성이 보장되고 오타나 잘못된 값이 들어가는 실수를 줄일 수 있어 좋아 보였습니다. 하지만 **유지보수, 확장성, 외부 시스템과의 연동의 측면에서** `VARCHAR` 타입으로 관리하는 것이 더 적절하다고 판단하였습니다. 
+    
+    알림 상태는 추후에 비즈니스 로직과 UX의 변화에 따라 자주 추가/변경될 수 있습니다. Enum은 새로운 상태가 생길 때마다  코드 수정 + 재배포 + 데이터 마이그레이션까지 필요해 업무 속도에 큰 영향을 줍니다. 
+    
+    또한 VARCHAR의 단점을 보완하기 위해 서비스계층에서 유효성 검사를 통해 처리할 예정입니다.
+    
+- position 테이블을 생성하지 않고, project_member 테이블에 position이라는 컬럼을 추가하려고 했었습니다. 그런데 기본은 드롭다운으로 선택을 하지만 "직접 입력" 버튼을 통해 새로운 포지션을 추가하도록 하자는 의견이 있었습니다. 저희 서비스에서는 사용자가 회의록을 업로드하면 프로젝트를 생성할 때 입력한 포지션을 사용해서 회의록으로부터 업무를 추출합니다.
+    
+    하지만 사용자가 포지션을 추가하게 하는 것이 꼭 필요한 것인지에 대해서는 고민이 있었습니다. 직접 입력을 허용하면 유연성 확보 (특수한 팀 구조에 대한 대응이 가능함), 사용자 주도 경험이 강화된다는 장점이 있습니다. 하지만 사용자의 오타로 인해 데이터 품질이 저하될 수 있고, 관리 복잡성이 증가(중복/오타 대응 필요)할 수 있다는 단점이 있습니다. 무엇보다 **업무 추출 정확도가 하락**한다는 단점이 있습니다. 저희 목표는 일정한 포지션명을 기준으로 AI 업무 추출 정확도를 높이는 것이므로 자유 입력 없이 드롭다운으로만 제한하기로 했습니다.
+    
+- 프로젝트 멤버의 역할/권한/상태를 나타내는 컬럼을 추가할지에 대한 고려
+    
+     저희 서비스에서는 프로젝트를 생성한 사람만 프로젝트를 삭제, 프로젝트 수정, 프로젝트 멤버 추가, 삭제, 프로젝트 스케줄 생성이 가능해야 합니다. DB에 role, status 같은 컬럼을 추가해서 관리할지, 아니면 @PreAuthorize나 서비스 로직에서 권한을 체크하는 방식으로 할지 고민되었습니다. 현재 저희 서비스에서는 creator_id만 있어도 서비스 로직에서 충분히 처리할 수 있으므로 따로 컬럼을 추가하지 않아도 된다고 생각했습니다.
 <h2><strong>공통 설계 정책</strong></h2>
 <ul>
 <li>
@@ -125,34 +111,7 @@ deleted_at | TIMESTAMP | NULL | 소프트 삭제 |
 | deleted_at    | TIMESTAMP   | NULL                             | 삭제일시     |
 
 
-## 5. plan_clone
-
-**설명**: 플랜 복제 기록 관리
-
-| 컬럼명          | 타입      | 제약조건                    | 설명             |
-|-----------------|-----------|-----------------------------|------------------|
-| id              | BIGINT    | PK                          | 복제 ID          |
-| original_plan_id| BIGINT    | FK → plan(id)               | 원본 플랜        |
-| cloned_plan_id  | BIGINT    | FK → plan(id)               | 복제된 플랜      |
-| cloner_id       | BIGINT    | FK → member(id)             | 복제한 사용자    |
-| cloned_at       | TIMESTAMP | NOT NULL, DEFAULT CURRENT_TIMESTAMP | 복제 시각 |
-
-
-## 6. plan_comment
-
-**설명**: 플랜에 작성된 댓글
-
-| 컬럼명     | 타입      | 제약조건             | 설명       |
-|------------|-----------|----------------------|------------|
-| id         | BIGINT    | PK                   | 댓글 ID    |
-| plan_id    | BIGINT    | FK → plan(id)        | 대상 플랜  |
-| member_id  | BIGINT    | FK → member(id)      | 작성자     |
-| content    | TEXT      | NOT NULL             | 댓글 내용  |
-| created_at | TIMESTAMP | NOT NULL             | 작성 시각  |
-| deleted_at | TIMESTAMP | NULL                 | 삭제 시각  |
-
-
-## 7. notification_template
+## 5. notification_template
 
 **설명**: 알림 메시지 템플릿
 
@@ -164,7 +123,7 @@ deleted_at | TIMESTAMP | NULL | 소프트 삭제 |
 | created_at | TIMESTAMP | NOT NULL           | 생성 시각              |
 
 
-## 8. notification
+## 6. notification
 
 **설명**: 유저 간 알림 메시지 기록 (초대, 일정 추가/변경 등)
 
@@ -176,14 +135,15 @@ deleted_at | TIMESTAMP | NULL | 소프트 삭제 |
 | project_id     | BIGINT    | FK → project(id)              | 관련 프로젝트          |
 | template_id    | BIGINT    | FK → notification_template(id)| 알림 유형              |
 | payload        | JSON      | NULL                          | 커스터마이징 데이터    |
-| is_read        | BOOLEAN   | NOT NULL, DEFAULT false       | 읽음 여부              |
+| is_processed   | BOOLEAN   | NOT NULL, DEFAULT false       | 읽음 여부              |
 | invite_status  | VARCHAR(20)| NOT NULL, DEFAULT 'PENDING'  | 초대 상태              |
 | created_at     | TIMESTAMP | NOT NULL                      | 생성일                 |
 | updated_at     | TIMESTAMP | NOT NULL                      | 수정일                 |
 | deleted_at     | TIMESTAMP | NULL                          | 소프트 삭제            |
 
+payload는 JSON 형태로 저장되는 동적 데이터로, 알림 메시지를 보낼 때 템플릿에 삽입할 값들을 여기에 넣도록 설계했습니다.
 
-## 9. schedule
+## 7. schedule
 
 **설명**: 개인 플랜 하위의 일정 정보
 
@@ -204,10 +164,10 @@ deleted_at | TIMESTAMP | NULL | 소프트 삭제 |
 
 **설계 이유**
 - BOOLEAN 타입으로 명확한 상태 관리.
-- AI 추천 일정 별도 관리 (AI 챗봇을 통한 장기 일정 생성에 필요).
+- is_ai_recommended: AI 추천 일정 별도 관리, 추후 장기 일정 관리를 AI 챗봇으로 생성 시 필요함.
 
 
-## 10. project_schedule
+## 8. project_schedule
 
 **설명**: 프로젝트에 소속된 스케줄 정보
 
@@ -228,7 +188,7 @@ deleted_at | TIMESTAMP | NULL | 소프트 삭제 |
 - `creator_id`를 통해 팀 스케줄 작성자(팀 생성자만 가능)를 나타냄
 
 
-## 11. assignee
+## 9. assignee
 
 **설명**: 프로젝트 스케줄에 배정된 멤버 테이블
 
@@ -244,7 +204,7 @@ deleted_at | TIMESTAMP | NULL | 소프트 삭제 |
 - 추후 상태 등 추가 컬럼 확장 고려 가능
 
 
-## 12. refresh_token
+## 10. refresh_token
 
 **설명**: 로그인 유지용 리프레시 토큰 저장 테이블
 
