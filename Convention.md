@@ -335,10 +335,126 @@ git pull origin develop
 
 ### Frontend [Next.js]
 
+1. **개발 환경에서 확인**
+   - 로컬에서 최종 변경사항 테스트 완료
+   - PR 리뷰 및 승인 후 `develop` 브랜치에 머지
+
+2. **배포 서버 접속**
+   ```bash
+   ssh dev@<instance-ip>
+   ```
+
+3. **소스코드 최신화**
+   ```bash
+   cd /home/looper/frontend
+   git pull origin develop
+   ```
+
+4. **의존성 설치 및 빌드**
+   ```bash
+   npm install
+   npm run build
+   ```
+
+5. **상태 확인**
+   ```bash
+   # 빌드 결과 확인
+   ls -la .next/
+   
+   # 정적 파일 정상 생성 확인
+   ls -la public/
+   ```
+
+6. **배포 완료 확인**
+   - 브라우저에서 서비스 페이지 접속하여 동작 확인
+   - 개발자 도구로 네트워크 요청 및 리소스 로딩 확인
+
 ### Backend [SpringBoot]
+
+1. **개발 환경에서 확인**
+   - 로컬에서 통합 테스트 완료
+   - PR 리뷰 및 승인 후 `develop` 브랜치에 머지
+
+2. **배포 서버 접속**
+   ```bash
+   ssh dev@<instance-ip>
+   ```
+
+3. **소스코드 최신화**
+   ```bash
+   cd /home/looper/backend
+   git pull origin develop
+   ```
+
+4. **서비스 중지 및 빌드**
+   ```bash
+   # 현재 실행 중인 서비스 중지
+   sudo systemctl stop backend
+   
+   # Gradle 빌드 실행
+   ./gradlew clean build -x test
+   ```
+
+5. **서비스 재시작**
+   ```bash
+   sudo systemctl start backend
+   
+   # 로그 확인
+   sudo journalctl -u backend -f
+   ```
+
+6. **배포 완료 확인**
+   ```bash
+   # 상태 확인
+   sudo systemctl status backend
+   
+   # API 엔드포인트 테스트
+   curl -I http://localhost:8080/api/health
+   ```
 
 ### AI [FastAPI]
 
+1. **개발 환경에서 확인**
+   - 로컬에서 추론 성능 및 정확도 테스트 완료
+   - PR 리뷰 및 승인 후 `develop` 브랜치에 머지
+
+2. **배포 서버 접속**
+   ```bash
+   ssh dev@<instance-ip>
+   ```
+
+3. **소스코드 최신화**
+   ```bash
+   cd /home/looper/ai
+   git pull origin develop
+   ```
+
+4. **서비스 재시작**
+   ```bash
+   # 현재 실행 중인 FastAPI 서비스 중지
+   sudo systemctl stop ai-server
+   
+   # 서비스 재시작
+   sudo systemctl start ai-server
+   
+   # 로그 확인
+   sudo journalctl -u ai-server -f
+   ```
+
+5. **모델 상태 확인**
+   ```bash
+   # Ollama 프로세스 확인
+   ps aux | grep ollama
+   
+   # API 엔드포인트 동작 확인
+   curl -I http://localhost:8000/health
+   ```
+
+6. **추론 기능 테스트**
+   - 간단한 테스트 요청으로 추론 결과 확인
+   - 로그에서 오류 메시지 없는지 확인
+
+> **주의사항**: 모델 자체를 변경하는 경우 약 5-10분의 추가 시간이 소요될 수 있음
 
 ---
 🎯 이 문서는 지속 업데이트될 예정입니다. 새로운 컨벤션이나 정책이 추가될 경우 반드시 이 문서도 함께 수정해주세요!
