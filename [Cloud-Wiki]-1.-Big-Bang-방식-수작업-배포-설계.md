@@ -260,7 +260,7 @@ MVP 단계에서도 기본적인 보안을 유지하기 위한 설정
    - 개발자 도구로 네트워크 요청 및 리소스 로딩 확인
 
 > **소요 시간**: 약 3-5분 (npm install 및 빌드 시간 포함)  
-> **다운타임**: 거의 없음 (정적 파일 교체만 이루어짐)
+> **다운타임**: 약 1-2분 (Next.js 서버 프로세스 재시작 필요)
 
 ### BackEnd 수동 배포 절차
 
@@ -372,37 +372,39 @@ MVP 단계에서도 기본적인 보안을 유지하기 위한 설정
 | 단계 | 작업 내용 | 담당자 | 예상 소요 시간 | 확인 여부 |
 | --- | --- | --- | --- | --- |
 | **사전 준비** |
-| 1-1 | 작업 시간 공지 및 배포 계획 공유 | PM/배포 담당자 | 10분 | ☐ |
+| 1-1 | 작업 시간 공지 및 배포 계획 공유 | 각 파트 담당자 | 10분 | ☐ |
 | 1-2 | 개발 환경에서 최종 테스트 진행 | 각 파트 담당자 | 15-30분 | ☐ |
 | **배포 시작** |
-| 2-1 | SSH 접속 확인 (`ssh dev@<instance-ip>`) | 배포 담당자 | 1분 | ☐ |
-| 2-2 | 서버 리소스 상태 확인 (`htop`, `df -h`) | 배포 담당자 | 2분 | ☐ |
+| 2-1 | SSH 접속 확인 (`ssh dev@<instance-ip>`) | Cloud 파트 담당자 | 1분 | ☐ |
+| 2-2 | 서버 리소스 상태 확인 (`htop`, `df -h`) | Cloud 파트 담당자 | 2분 | ☐ |
 | **코드 업데이트** |
-| 3-1 | 프론트엔드 코드 업데이트 (`cd /home/looper/frontend && git pull origin develop`) | 프론트엔드 담당자 | 1-2분 | ☐ |
-| 3-2 | 백엔드 코드 업데이트 (`cd /home/looper/backend && git pull origin develop`) | 백엔드 담당자 | 1-2분 | ☐ |
-| 3-3 | AI 서버 코드 업데이트 (`cd /home/looper/ai && git pull origin develop`) | AI 담당자 | 1-2분 | ☐ |
+| 3-1 | 프론트엔드 코드 업데이트 (`cd /home/looper/frontend && git pull origin develop`) | Cloud 파트 담당자 | 1-2분 | ☐ |
+| 3-2 | 백엔드 코드 업데이트 (`cd /home/looper/backend && git pull origin develop`) | Cloud 파트 담당자 | 1-2분 | ☐ |
+| 3-3 | AI 서버 코드 업데이트 (`cd /home/looper/ai && git pull origin develop`) | Cloud 파트 담당자 | 1-2분 | ☐ |
 | **서비스 재시작** |
-| 4-1 | 백엔드 빌드 및 재시작 (`./gradlew build && systemctl restart backend`) | 백엔드 담당자 | 5-7분 | ☐ |
-| 4-2 | 백엔드 로그 확인 (`journalctl -u backend -f`) | 백엔드 담당자 | 2분 | ☐ |
-| 4-3 | 프론트엔드 빌드 (`npm install && npm run build`) | 프론트엔드 담당자 | 3-5분 | ☐ |
-| 4-4 | AI 서버 재시작 (`systemctl restart ai-server`) | AI 담당자 | 1-2분 | ☐ |
-| 4-5 | AI 서버 로그 확인 (`journalctl -u ai-server -f`) | AI 담당자 | 2분 | ☐ |
+| 4-1 | 백엔드 빌드 및 재시작 (`./gradlew build && systemctl restart backend`) | Cloud 파트 담당자 | 5-7분 | ☐ |
+| 4-2 | 백엔드 로그 확인 (`journalctl -u backend -f`) | Cloud 파트 담당자 | 2분 | ☐ |
+| 4-3 | 프론트엔드 빌드 (`npm install && npm run build`) | Cloud 파트 담당자 | 3-5분 | ☐ |
+| 4-4 | AI 서버 재시작 (`systemctl restart ai-server`) | Cloud 파트 담당자 | 1-2분 | ☐ |
+| 4-5 | AI 서버 로그 확인 (`journalctl -u ai-server -f`) | Cloud 파트 담당자 | 2분 | ☐ |
 | **서비스 검증** |
-| 5-1 | 백엔드 API 엔드포인트 테스트 (`curl http://localhost:8080/api/health`) | 백엔드 담당자 | 2분 | ☐ |
-| 5-2 | 프론트엔드 페이지 접속 테스트 (브라우저로 직접 확인) | 프론트엔드 담당자 | 2분 | ☐ |
-| 5-3 | AI 서버 응답 테스트 (`curl http://localhost:8000/health`) | AI 담당자 | 2분 | ☐ |
-| 5-4 | DB 연결 및 상태 확인 (`psql -c "SELECT 1"`) | 백엔드 담당자 | 1분 | ☐ |
+| 5-1 | 백엔드 API 엔드포인트 테스트 (`curl http://localhost:8080/api/health`) | Cloud 파트 담당자 | 2분 | ☐ |
+| 5-2 | 프론트엔드 페이지 접속 테스트 (브라우저로 직접 확인) | Cloud 파트 담당자 | 2분 | ☐ |
+| 5-3 | AI 서버 응답 테스트 (`curl http://localhost:8000/health`) | Cloud 파트 담당자 | 2분 | ☐ |
+| 5-4 | DB 연결 및 상태 확인 (`psql -c "SELECT 1"`) | Cloud 파트 담당자 | 1분 | ☐ |
 | **주요 기능 QA** |
 | 6-1 | 사용자 로그인/로그아웃 테스트 | QA 담당자 | 3분 | ☐ |
 | 6-2 | 일정 생성 및 조회 기능 테스트 | QA 담당자 | 3분 | ☐ |
 | 6-3 | 회의록 분석 및 AI 추출 기능 테스트 | QA 담당자 | 5분 | ☐ |
 | **배포 완료** |
-| 7-1 | 전체 시스템 상태 최종 점검 | 배포 담당자 | 3분 | ☐ |
-| 7-2 | 배포 완료 보고 및 결과 공유 | PM/배포 담당자 | 5분 | ☐ |
-| 7-3 | 이슈 발생 시 롤백 계획 확인 | 배포 담당자 | 2분 | ☐ |
+| 7-1 | 전체 시스템 상태 최종 점검 | Cloud 파트 담당자 | 3분 | ☐ |
+| 7-2 | 배포 완료 보고 및 결과 공유 | Cloud 파트 담당자 | 5분 | ☐ |
+| 7-3 | 이슈 발생 시 롤백 계획 확인 | Cloud 파트 담당자 | 2분 | ☐ |
 
-> **총 예상 소요 시간**: 약 60-90분 (동시 작업 시 30-40분)  
+> **배포 프로세스 전체 예상 소요 시간**: 약 60-90분 (동시 작업 시 30-40분)
 > **서비스 다운타임**: 약 5-10분 (백엔드 재시작 시간 포함)
+
+> 💡 **참고**: 기본적으로 Cloud 파트 담당자가 배포를 담당하지만, 만일을 대비하여 '파트별 수동 배포 절차' 문서를 보고 각 파트분들도 배포 숙지를 부탁드립니다.
 
 <br>
 
