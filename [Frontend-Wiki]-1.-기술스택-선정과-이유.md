@@ -100,7 +100,7 @@
 
 ### ✅ `WebPack + Turbopack`
 
-### WebPack v5 (프로덕션 전용)
+### WebPack (프로덕션 전용)
 
 > **선택한 이유**
 
