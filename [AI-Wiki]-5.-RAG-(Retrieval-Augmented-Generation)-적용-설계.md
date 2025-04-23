@@ -4,15 +4,8 @@
 
 ## 1.  전체 데이터 흐름도
 
-```mermaid
-flowchart TD
-    A[사용자 질의 입력] --> B[쿼리 임베딩 (KoSimCSE)]
-    B --> C[벡터 DB 검색 (Wiki 기반)]
-    C --> D[관련 문단 추출]
-    D --> E[LLM 프롬프트 구성]
-    E --> F[LLM 응답 생성 (GPT 기반)]
-    F --> G[사용자에게 응답 전달]
-```
+![RAG (1)](https://github.com/user-attachments/assets/e93a1713-46da-401e-b516-14cfc908592d)
+
 
 ---
 
