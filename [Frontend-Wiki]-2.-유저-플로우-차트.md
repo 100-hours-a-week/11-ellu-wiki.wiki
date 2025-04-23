@@ -4,7 +4,7 @@ Draw.io를 통해 유저 플로우 차트를 작성합니다.
 
 [자세한 보기는 Draw.io에서 확인가능](https://drive.google.com/file/d/1q7RV2f-U1L4zA6Hso26VZrrBRr5wet_e/view?usp=sharing)
 
-<br/>
+---
 
 ![Looper_userFlowchart drawio](https://github.com/user-attachments/assets/eb468a44-6873-41eb-9d0f-5a0e81cede0b)
 
