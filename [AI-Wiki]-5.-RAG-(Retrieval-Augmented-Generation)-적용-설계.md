@@ -23,7 +23,7 @@
 
 * KoSimCSE-roberta-multitask : 
 
-- 한국어 전용 SimCSE 기반으로 **문장 의미 유사도** 표현에 강함
+한국어 전용 SimCSE 기반으로 **문장 의미 유사도** 표현에 강함
 모델 크기(110M)가 작고 추론 속도 빠름
 한국어 STS, NLI 데이터로 학습되어 **실제 프로젝트 문장 흐름 파악에 적합**
 공개된 오픈소스로 **클라우드 환경에서도 경량화 운영 가능**
@@ -34,6 +34,19 @@
 프로젝트 Wiki의 **문장 흐름이나 상황 맥락을 반영한 검색** 가능
 KoSimCSE와의 호환성이 뛰어나며 벡터 DB (Chroma, FAISS 등)에서 쉽게 적용 가능
 
+#### 예시 쿼리
+
+```
+# 1. Dense vector 검색 (KoSimCSE)
+dense_results = dense_index.search(query_embedding)
+
+# 2. Sparse keyword 검색 (BM25)
+sparse_results = bm25_index.search(query_text)
+
+# 3. Score 조합 (예: 0.6 * dense + 0.4 * sparse)
+final_results = combine_rankings(dense_results, sparse_results)
+
+```
 ---
 
 ###  검증 계획
