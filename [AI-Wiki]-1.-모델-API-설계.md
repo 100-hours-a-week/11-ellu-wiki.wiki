@@ -1,14 +1,27 @@
+
 ## 1. 엔드포인트 목록 및 기능
 
-### 1)  `POST /ai/projects/wiki`
+### 1-1)  `POST /ai/projects/wiki`
 
 - 기능 설명
     
     사용자가 업로드한 **wiki 정보** 수신
     
 - 세부 내용
-    - 입력 값: `wiki`, `project_id`
+    - 입력 값: `project_id` , `type`, `content`, `update_at`
     - 출력 값: “wiki_saved” 응답 메세지
+    - **성공 시**: `200` 응답 메세지
+    - **오류 시**: `400`(입력값 오류), `500`(서버 내부 오류)
+
+### 1-2)  `POST /ai/projects/wiki`
+
+- 기능 설명
+    
+    수정된 wiki 정보 수신
+    
+- 세부 내용
+    - 입력 값: `project_id` , `type`, `content`, `update_at`
+    - 출력 값: “update_wiki_saved” 응답 메세지
     - **성공 시**: `200` 응답 메세지
     - **오류 시**: `400`(입력값 오류), `500`(서버 내부 오류)
 
@@ -53,27 +66,82 @@
 
 ## 2. API 입력 및 출력 형식 명세서
 
-### 1)  `POST /ai/projects/wiki`
+### 1-2)  `POST /ai/projects/wiki`
 
 ### Request Body
 
 ```json
 {
-	"wiki": "프로젝트명 Looper 프로젝트 개요--, 개발 동기---",
-	"project_id": "1"
+  "project_id": 1,
+  "type": "wiki", 
+  "content": "프로젝트명 Looper 프로젝트 개요--, 개발 동기---",
+  "updated_at": "2025-04-21T14:12:00"
 }
 ```
 
 | 필드명 | 타입 | 필수 여부 | 설명 |
 | --- | --- | --- | --- |
-| wiki | String | 필수 | 사용자가 입력한 wiki 내용 |
 | project_id | Int | 필수 | 프로젝트 아이디 |
+| type | String | 필수 | 콘텐츠 타입 정의 |
+| content | String | 필수 | 사용자가 입력한 wiki 내용 |
+| update_at | String | 필수 | wiki를 입력한 datetime |
 
 ### Response (성공, 200 예시)
 
 ```json
 {
     "message" : "wiki_saved",
+    "data" : null
+}
+```
+
+| 필드명 | 타입 | 설명 |
+| --- | --- | --- |
+| message | String | 저장 완료 시스템 메세지 |
+
+- **400 응답 예시**
+
+```json
+{
+  "message": "invalid_request",
+  "data": null
+}
+```
+
+- **500 응답 예시**
+
+```json
+{
+  "message": "internal_server_error",
+  "data": null
+}
+```
+
+### 1-2)  `POST /ai/projects/wiki`
+
+### Request Body
+
+```json
+{
+  "project_id": 1,
+  "type": "wiki", 
+  "content": "프로젝트명 Looper 프로젝트 개요--, 개발 동기---",
+  "updated_at": "2025-04-23T14:12:00"
+}
+```
+
+| 필드명 | 타입 | 필수 여부 | 설명 |
+| --- | --- | --- | --- |
+| project_id | Int | 필수 | 프로젝트 아이디 |
+| type | String | 필수 | 콘텐츠 타입 정의 |
+| content | String | 필수 | 사용자가 입력한 wiki 내용 |
+| update_at | String | 필수 | wiki를 입력한 datetime |
+
+### Response (성공, 200 예시)
+
+```json
+{
+    "message" : "update_wiki_saved",
     "data" : null
 }
 ```
@@ -115,10 +183,10 @@
 
 | 필드명 | 타입 | 필수 여부 | 설명 |
 | --- | --- | --- | --- |
-| meeting_note | string | 필수 | 회의록 텍스트 전반 (예: 스크럼 회의 내용) |
-| nickname | string | 필수 | 유저 혹은 임시 식별자 |
-| project_id | int | 필수 | 프로젝트나 문서를 식별하기 위한 ID |
-| position | string | 필수 | 유저의 포지션 |
+| meeting_note | String | 필수 | 회의록 텍스트 전반 (예: 스크럼 회의 내용) |
+| nickname | String | 필수 | 유저 혹은 임시 식별자 |
+| project_id | Int | 필수 | 프로젝트나 문서를 식별하기 위한 ID |
+| position | String | 필수 | 유저의 포지션 |
 
 ### Response (성공, 200 예시)
 
@@ -135,9 +203,9 @@
 
 | 필드명 | 타입 | 설명 |
 | --- | --- | --- |
-| message | string | 응답 메시지 |
-| keywords | array | 모델이 추출한 주요 키워드 배열 |
-| position | array | 유저의 포지션 |
+| message | String | 응답 메시지 |
+| keywords | Array | 모델이 추출한 주요 키워드 배열 |
+| position | Array | 유저의 포지션 |
 
 - **400 응답 예시**
 
@@ -178,8 +246,8 @@
 | 필드명 | 타입 | 필수 여부 | 설명 |
 | --- | --- | --- | --- |
 | project_id | Int | 필수 | 프로젝트 아이디 |
-| keywords | array | 필수 | 추출된 키워드 목록 (이전 `/ai/notes` 단계에서 받은 키워드) |
-| position | array | 필수 | 유저의 포지션 |
+| keywords | Array | 필수 | 추출된 키워드 목록 (이전 `/ai/notes` 단계에서 받은 키워드) |
+| position | Array | 필수 | 유저의 포지션 |
 | callback_url | String | 필수 | AI서버에서 Backend서버로 push하기 위한 콜벡 url 주소 |
 
 ### Response (성공, 200 예시)
@@ -276,8 +344,8 @@
 
 ## 3. 서비스 전체 구조에서의 역할과 연동 관계
 
-1. 사용자가 프론트엔드를 통해 프로젝트 생성 시 프로젝트의 정보가 담긴 **위키(wiki)** 입력 → 백엔드가 해당 내용을 `ai/projects/wiki` 엔드포인트로 프로젝트 아이디와 함께 전송 → AI서버에서 **위키 요약을 수행하고 VDB에 저장**
-2. 사용자가 프론트엔드를 통해 **스크럼 회의(meeting_note)** 입력 → 백엔드가 해당 내용을 `/ai/notes` 엔드포인트로 사용자 닉네임, 포지션, 프로젝트 아이디와 함께 전송 → 모델 API는 **텍스트 분석**을 수행하고, 주요 **키워드를 추출**한 뒤 백엔드에 응답 → 백엔드는 받은 키워드를 저장
+1. 사용자가 프론트엔드를 통해 프로젝트 생성 시 프로젝트의 정보가 담긴 **위키(wiki)** 입력 및 수정 → 백엔드가 해당 내용을 `ai/projects/wiki` 엔드포인트로 프로젝트 아이디, 날짜, 콘텐츠 타입 함께 전송 → AI서버에서 **위키 요약을 수행하고 VDB에 저장**
+2. 사용자가 프론트엔드를 통해 회의록 입력 → 백엔드가 해당 내용을 `/ai/notes` 엔드포인트로 사용자 닉네임, 포지션, 프로젝트 아이디와 함께 전송 → 모델 API는 **텍스트 분석**을 수행하고, 주요 **키워드를 추출**한 뒤 백엔드에 응답 → 백엔드는 받은 키워드를 저장
 3. 상세 태스크를 생성을 위해, 백엔드는 `/ai/notes/tasks` 엔드포인트로 추출된 키워드, 프로젝트 아이디, 포지션, 콜백 URL과 함께 비동기 요청 → AI는 키워드별 세부 태스크 한 건 생성  `/api/v1/task-stream/{project_id}` 엔드포인트로 개별 push 진행
 4. 백엔드는  태스크 수신 즉시 DB에 저장 및 캘린더와 연동하여 최종 일정을 자동으로 생성하고, 프론트엔드에서 시각화하여 제공
 
