@@ -20,7 +20,7 @@ Looper 프로젝트는 <u>**회의록 기반 일정 생성이라는 목표를 �
 
 ## 2-1. 서비스 아키텍쳐
 
-![](https://github.com/100-hours-a-week/11-ellu-wiki/blob/main/images/architecture_diagram.png)
+![](https://github.com/100-hours-a-week/11-ellu-wiki/blob/main/images/architecture_diagram_mvp.png)
 
 ### 각 컴포넌트(프론트, 백, AI, DB) 배치와 통신 구조
 
