@@ -19,7 +19,7 @@
 | `feature/*` | 개발자 로컬 | 수동 | - | 로컬 테스트 |
 | `develop` | 개발 환경 | 자동 | PR 승인 후 자동 배포 | 단위 테스트, 통합 테스트 |
 | `staging` | 스테이징 환경 | 자동 | PR 승인 후 자동 배포 | E2E 테스트, QA 검증 |
-| `main` | 운영 환경 | 반자동 | 승인 후 자동 배포 | 스모크 테스트, 카나리 검증 |
+| `main` | 운영 환경 | 반자동 | 승인 후 자동 배포 | 스모크 테스트 |
 | `hotfix/*` | 운영 환경 | 반자동 | 긴급 승인 후 자동 배포 | 핵심 기능 테스트 |
 
 ### 환경별 배포 관리
@@ -47,7 +47,7 @@
 
 ### Blue-Green 배포 선택 이유
 
-Blue-Green 배포 전략은 새 버전(Green)과 현재 운영 버전(Blue)을 동시에 구성하고, 트래픽을 전환하는 방식 
+Blue-Green 배포 전략은 새 버전(Green)과 현재 운영 버전(Blue)을 동시에 구성하고, 트래픽을 전환하는 방식입니다.
 
 **장점**
 
@@ -57,7 +57,7 @@ Blue-Green 배포 전략은 새 버전(Green)과 현재 운영 버전(Blue)을 �
 4. **단순한 구조**: Canary 배포에 비해 구현 복잡도가 낮음
 5. **환경 분리**: 운영/신규 환경이 완전히 분리되어 안전성 확보
 
-특히 Next.js, Spring Boot, FastAPI 기반의 세 서비스가 하나의 GCP 인스턴스에서 운영되는 환경에서는 다음과 같은 이유로 Blue-Green 배포가 적합:
+특히 Next.js, Spring Boot, FastAPI 기반의 세 서비스가 하나의 GCP 인스턴스에서 운영되는 환경에서는 다음과 같은 이유로 Blue-Green 배포가 적합합니다:
 
 - **단일 인스턴스 활용**: 제한된 리소스에서도 효율적으로 배포 가능
 - **빠른 전환**: 모놀리식 구조에서는 신속한 전체 서비스 전환이 가능
@@ -66,41 +66,39 @@ Blue-Green 배포 전략은 새 버전(Green)과 현재 운영 버전(Blue)을 �
 
 ### Blue-Green 배포 구현 방식
 
- GCP Load Balancer를 활용한 Blue-Green 배포 구현
+NGINX를 활용한 Blue-Green 배포 구현
 
-### 두 개의 인스턴스 그룹 구성
+### 두 개의 서비스 디렉토리 구성
 
-- **Blue 인스턴스 그룹**: 현재 운영 환경  
-- **Green 인스턴스 그룹**: 신규 배포 환경
+- **Blue 서비스 세트**: 현재 운영 환경 (`/app/blue/`)  
+- **Green 서비스 세트**: 신규 배포 환경 (`/app/green/`)
 
 ---
 
-### 로드 밸런서 구성
+### NGINX 설정 구성
 
-- **HTTP(S) 로드 밸런서 사용**
-- **URL 맵을 통해 트래픽 분배 관리**
-- **백엔드 서비스를 통해 인스턴스 그룹 연결**
+- **단일 NGINX 인스턴스**를 통해 트래픽 라우팅 관리
+- **심볼릭 링크 전환**을 통한 무중단 배포 구현
+- **업스트림 설정**을 통해 서비스 포트 관리
 
 ### Blue-Green 전환 방식
 
 1. Blue 환경이 현재 운영 중일 때, Green 환경에 새 버전 배포  
-2. Green 환경에서 테스트 완료 후, 로드 밸런서 설정 변경으로 트래픽 전환  
-3. 문제 발생 시 로드 밸런서 설정을 다시 Blue로 변경하여 즉시 롤백  
-
-
+2. Green 환경에서 테스트 완료 후, NGINX 설정 업데이트 및 리로드를 통해 트래픽 전환  
+3. 문제 발생 시 원래 NGINX 설정으로 복원하여 즉시 롤백  
 
 ### 배포 인프라 구성
 
 ```mermaid
 graph LR
   User[사용자]
-  LB[GCP Load Balancer]
-  Blue[Blue 인스턴스 그룹]
-  Green[Green 인스턴스 그룹]
+  NGINX[NGINX 웹 서버]
+  Blue[Blue 서비스 그룹]
+  Green[Green 서비스 그룹]
 
-  User --> LB
-  LB --> Blue
-  LB --> Green
+  User --> NGINX
+  NGINX --> Blue
+  NGINX --> Green
 
   Blue --> BlueFE[Next.js 서비스]
   Blue --> BlueBE[Spring Boot 서비스]
@@ -109,7 +107,87 @@ graph LR
   Green --> GreenFE[Next.js 서비스]
   Green --> GreenBE[Spring Boot 서비스]
   Green --> GreenAI[FastAPI 서비스]
-  ```
+```
+
+### NGINX 블루-그린 설정 예시
+
+```nginx
+# upstream 정의 - Blue 환경
+upstream frontend_blue {
+    server 127.0.0.1:3001;
+}
+
+upstream backend_blue {
+    server 127.0.0.1:8081;
+}
+
+upstream inference_blue {
+    server 127.0.0.1:8001;
+}
+
+# upstream 정의 - Green 환경
+upstream frontend_green {
+    server 127.0.0.1:3002;
+}
+
+upstream backend_green {
+    server 127.0.0.1:8082;
+}
+
+upstream inference_green {
+    server 127.0.0.1:8002;
+}
+
+# 현재 활성 환경 설정 (심볼릭 링크로 관리)
+upstream frontend_active {
+    server 127.0.0.1:3001;  # 초기값은 Blue
+}
+
+upstream backend_active {
+    server 127.0.0.1:8081;  # 초기값은 Blue
+}
+
+upstream inference_active {
+    server 127.0.0.1:8001;  # 초기값은 Blue
+}
+
+server {
+    listen 80;
+    server_name looper.my;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name looper.my;
+
+    ssl_certificate /etc/letsencrypt/live/looper.my/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/looper.my/privkey.pem;
+    
+    # 프론트엔드 서비스 라우팅
+    location / {
+        proxy_pass http://frontend_active;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+    
+    # 백엔드 API 라우팅
+    location /api/ {
+        proxy_pass http://backend_active;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+    
+    # AI 서비스 라우팅
+    location /ai/ {
+        proxy_pass http://inference_active;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_read_timeout 300s;  # AI 요청은 타임아웃 연장
+    }
+}
+```
+
 ### Blue-Green 디렉토리 구조 
 
 ```mermaid
@@ -130,7 +208,7 @@ graph TD
   E --> E1[deploy.sh]
   E --> E2[switch.sh]
   E --> E3[rollback.sh]
-  ```
+```
 
 ### Canary 배포와의 비교
 
@@ -143,7 +221,7 @@ graph TD
 | 롤백 속도 | 빠름 (즉시 전환) | 빠름 (점진적 롤백) |
 | 적합한 상황 | 단일 인스턴스, 모놀리식 구조 | 대규모 분산 시스템, MSA |
 
-현재 프로젝트 상황(단일 인스턴스, 세 개의 서비스)에서는 구현 복잡도가 낮고 롤백이 빠른 Blue-Green 배포가 더 적합
+현재 프로젝트 상황(단일 인스턴스, 세 개의 서비스)에서는 구현 복잡도가 낮고 롤백이 빠른 Blue-Green 배포가 더 적합합니다.
 
 ## 3. CD 파이프라인 설계
 
@@ -168,7 +246,7 @@ graph TD
     L -->|승인| M[Green 환경 구성]
     M --> N[Green 환경 배포]
     N --> O[스모크 테스트]
-    O -->|성공| P[트래픽 전환]
+    O -->|성공| P[NGINX 트래픽 전환]
     P --> Q[안정성 모니터링]
     Q -->|이상 감지| R[롤백]
     Q -->|정상| S[배포 완료]
@@ -200,8 +278,8 @@ graph TD
   * 통합 기능 동작 확인
 
 5. **전환 단계**
-  * GCP 로드밸런서 설정 업데이트 (트래픽 전환)
-  * 인스턴스 내 심볼릭 링크 업데이트 (current → blue/green)
+  * NGINX 설정 업데이트 (업스트림 전환)
+  * NGINX 리로드를 통한 무중단 전환
   * 전환 후 에러율 및 응답시간 모니터링
 
 6. **사후 관리 단계**
@@ -406,13 +484,7 @@ jobs:
       - name: Switch traffic to new environment
         if: env.VERIFY_STATUS == 'success'
         run: |
-          # GCP Load Balancer 백엔드 업데이트하여 트래픽 전환
-          gcloud compute backend-services update-backend ${{ secrets.BACKEND_SERVICE_NAME }} \
-            --instance-group=${{ env.INACTIVE_ENV }}-instance-group \
-            --instance-group-zone=${{ secrets.GCP_ZONE }} \
-            --global
-          
-          # 인스턴스에서도 현재 활성 환경 심볼릭 링크 업데이트
+          # NGINX 설정 업데이트 및 리로드
           gcloud compute ssh ${{ secrets.PROD_INSTANCE_NAME }} \
             --zone=${{ secrets.GCP_ZONE }} \
             --command="cd /app && ./scripts/switch.sh ${{ env.INACTIVE_ENV }}"
@@ -446,13 +518,7 @@ jobs:
             OLD_ENV="blue"
           fi
           
-          # 로드 밸런서 롤백
-          gcloud compute backend-services update-backend ${{ secrets.BACKEND_SERVICE_NAME }} \
-            --instance-group=$OLD_ENV-instance-group \
-            --instance-group-zone=${{ secrets.GCP_ZONE }} \
-            --global
-          
-          # 인스턴스 내부 롤백
+          # NGINX 롤백
           gcloud compute ssh ${{ secrets.PROD_INSTANCE_NAME }} \
             --zone=${{ secrets.GCP_ZONE }} \
             --command="cd /app && ./scripts/rollback.sh"
@@ -473,104 +539,6 @@ jobs:
             ${{ secrets.SLACK_WEBHOOK_URL }}
 ```
 
-### Blue-Green 배포 스크립트 (deploy_green.sh)
-
-```bash
-#!/bin/bash
-set -e
-
-# 매개변수로 받은 환경(blue 또는 green)에 배포
-ENV=$1
-
-if [ "$ENV" != "blue" ] && [ "$ENV" != "green" ]; then
-  echo "Usage: $0 [blue|green]"
-  exit 1
-fi
-
-echo "Deploying to $ENV environment..."
-
-# 환경 변수 설정
-source /app/config/env.sh
-
-# Next.js 서비스 시작
-cd /app/$ENV/frontend
-npm install --production
-pm2 start npm --name "frontend-$ENV" -- run start -- -p 300${ENV == "blue" ? 1 : 2}
-
-# Spring Boot 서비스 시작
-cd /app/$ENV/backend
-nohup java -jar -Dserver.port=808${ENV == "blue" ? 1 : 2} \
-  -Dspring.profiles.active=production \
-  build/libs/*.jar > /app/logs/backend-$ENV.log 2>&1 &
-
-# FastAPI 서비스 시작
-cd /app/$ENV/inference
-python -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-nohup uvicorn app.main:app --host 0.0.0.0 --port 800${ENV == "blue" ? 1 : 2} \
-  > /app/logs/inference-$ENV.log 2>&1 &
-
-echo "Deployment to $ENV environment completed"
-```
-
-### 블루-그린 전환 스크립트 (switch_to_green.sh)
-
-```bash
-#!/bin/bash
-set -e
-
-# 매개변수로 받은 환경(blue 또는 green)으로 전환
-NEW_ENV=$1
-
-if [ "$NEW_ENV" != "blue" ] && [ "$NEW_ENV" != "green" ]; then
-  echo "Usage: $0 [blue|green]"
-  exit 1
-fi
-
-echo "Switching to $NEW_ENV environment..."
-
-# 심볼릭 링크 업데이트
-rm -f /app/current
-ln -s /app/$NEW_ENV /app/current
-
-# 서비스 상태 확인
-pm2 status | grep "frontend-$NEW_ENV"
-ps aux | grep "java.*808${NEW_ENV == 'blue' ? 1 : 2}" | grep -v grep
-ps aux | grep "uvicorn.*800${NEW_ENV == 'blue' ? 1 : 2}" | grep -v grep
-
-echo "Environment switched to $NEW_ENV"
-echo "$(date): Switched to $NEW_ENV" >> /app/logs/deployment_history.log
-```
-
-### 롤백 스크립트 (rollback_to_blue.sh)
-
-```bash
-#!/bin/bash
-set -e
-
-echo "ROLLBACK INITIATED"
-
-# 현재 활성 환경 확인
-CURRENT_ENV=$(readlink /app/current | xargs basename)
-
-# 이전 환경 결정
-if [ "$CURRENT_ENV" == "blue" ]; then
-  OLD_ENV="green"
-else
-  OLD_ENV="blue"
-fi
-
-echo "Rolling back from $CURRENT_ENV to $OLD_ENV..."
-
-# 심볼릭 링크 업데이트
-rm -f /app/current
-ln -s /app/$OLD_ENV /app/current
-
-echo "Rollback completed to $OLD_ENV"
-echo "$(date): ROLLBACK to $OLD_ENV" >> /app/logs/rollback_history.log
-```
-
 ### 확인 스크립트 (verify.sh)
 ```bash
 #!/bin/bash
@@ -585,9 +553,15 @@ if [ "$ENV" != "blue" ] && [ "$ENV" != "green" ]; then
 fi
 
 # 포트 설정
-FRONTEND_PORT=300${ENV == "blue" ? 1 : 2}
-BACKEND_PORT=808${ENV == "blue" ? 1 : 2}
-INFERENCE_PORT=800${ENV == "blue" ? 1 : 2}
+if [ "$ENV" == "blue" ]; then
+  FRONTEND_PORT=3001
+  BACKEND_PORT=8081
+  INFERENCE_PORT=8001
+else  # green
+  FRONTEND_PORT=3002
+  BACKEND_PORT=8082
+  INFERENCE_PORT=8002
+fi
 
 # 각 서비스 확인
 echo "Verifying frontend..."
@@ -636,7 +610,7 @@ CI/CD 파이프라인에서 사용하는 민감한 정보는 GitHub Secrets에 �
 | `PROD_DOMAIN` | 운영 도메인 | 운영 파이프라인 |
 | `DB_USER` | 데이터베이스 사용자 | 운영 파이프라인 |
 | `DB_PASSWORD` | 데이터베이스 비밀번호 | 운영 파이프라인 |
-| `DISCORD_WEBHOOK_URL` | Discord 알림 웹훅 | 모든 파이프라인 |
+| `SLACK_WEBHOOK_URL` | Slack 알림 웹훅 | 모든 파이프라인 |
 
 #### 환경별 설정 관리 (.env 파일)
 
@@ -689,32 +663,36 @@ resource "google_compute_firewall" "allow_http" {
 }
 ```
 
-
 ### 모니터링 및 알림
 
-- 배포 성공/실패 시 Discord 알림 전송
+- 배포 성공/실패 시 Slack 알림 전송
 - 주요 보안 이벤트 알림 설정
 - Error Budget 기반 배포 중단 기준 설정
 
 ```yaml
-# Discord 알림 예시
-- name: Notify Discord on Deployment
+# Slack 알림 예시
+- name: Notify Slack on Deployment
   if: always()
-  uses: sarisia/actions-status-discord@v1
+  uses: rtCamp/action-slack-notify@v2
   with:
-    webhook: ${{ secrets.DISCORD_WEBHOOK_URL }}
+    webhook: ${{ secrets.SLACK_WEBHOOK_URL }}
     title: "Deployment ${{ job.status }}"
     description: "Version ${{ env.VERSION }} deployment ${{ job.status }}"
-    color: ${{ job.status == 'success' && '0x43B581' || '0xF04747' }}
+    color: ${{ job.status == 'success' && '#36a64f' || '#dc3545' }}
     username: "Deployment Bot"
-    avatar_url: "https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png"
 ```
 
 ## 6. CD 파이프라인 운영 및 관리
 
 ### 배포 모니터링 및 관찰성
 
-- **Cloud Monitoring** 활용
+- **NGINX 로그 및 상태 모니터링**
+  * 액세스 로그 분석을 통한 트래픽 패턴 모니터링
+  * 오류 로그를 통한 문제 식별 및 대응
+  * NGINX 상태 페이지 활성화로 실시간 연결 정보 확인
+  * `ngxtop` 또는 `goaccess`를 활용한 로그 실시간 분석
+
+- **서비스 모니터링**
   * 인스턴스 CPU, 메모리, 디스크 사용량 모니터링
   * 사용자 정의 UpTime 체크로 각 서비스 엔드포인트 가용성 추적
   * 서비스별 맞춤 대시보드 구성 (frontend/backend/inference)
@@ -733,10 +711,181 @@ resource "google_compute_firewall" "allow_http" {
 
 1. **자동 롤백 실패 시 절차**
    - 팀 리더 및 클라우드 당담자에게 긴급 알림
-   - 수동 롤백 명령 실행
+   - 수동 롤백 명령 실행: `ssh user@instance "cd /app && ./scripts/emergency_rollback.sh"`
    - 사후 분석 및 개선 방안 도출
 
 2. **배포 동결(Freeze) 기준**
    - 주요 이벤트/프로모션 기간
    - 심각한 장애 발생 후 안정화 기간
    - 업무 시간 외 배포 제한 (특별한 경우 제외)
+
+3. **긴급 NGINX 복구 절차**
+   - NGINX 설정 오류 시 백업 설정으로 복원: `cp /etc/nginx/conf.d/upstreams.conf.bak /etc/nginx/conf.d/upstreams.conf`
+   - 심각한 오류 시 응급 설정 적용: `cp /etc/nginx/conf.d/emergency.conf /etc/nginx/conf.d/upstreams.conf`
+   - NGINX 재시작: `systemctl restart nginx`
+   - 또는 설정이 유효한 경우 무중단 리로드: `systemctl reload nginx`
+
+## 7. 배포 관련 스크립트
+
+### Blue-Green 배포 스크립트 (deploy.sh)
+
+```bash
+#!/bin/bash
+set -e
+
+# 매개변수로 받은 환경(blue 또는 green)에 배포
+ENV=$1
+
+if [ "$ENV" != "blue" ] && [ "$ENV" != "green" ]; then
+  echo "Usage: $0 [blue|green]"
+  exit 1
+fi
+
+echo "Deploying to $ENV environment..."
+
+# 환경 변수 설정
+source /app/config/env.sh
+
+# Next.js 서비스 시작
+cd /app/$ENV/frontend
+npm install --production
+pm2 start npm --name "frontend-$ENV" -- run start -- -p 300${ENV == "blue" ? 1 : 2}
+
+# Spring Boot 서비스 시작
+cd /app/$ENV/backend
+nohup java -jar -Dserver.port=808${ENV == "blue" ? 1 : 2} \
+  -Dspring.profiles.active=production \
+  build/libs/*.jar > /app/logs/backend-$ENV.log 2>&1 &
+
+# FastAPI 서비스 시작
+cd /app/$ENV/inference
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+nohup uvicorn app.main:app --host 0.0.0.0 --port 800${ENV == "blue" ? 1 : 2} \
+  > /app/logs/inference-$ENV.log 2>&1 &
+
+echo "Deployment to $ENV environment completed"
+```
+
+### NGINX 설정 업데이트 스크립트 (switch.sh)
+
+```bash
+#!/bin/bash
+set -e
+
+# 매개변수로 받은 환경(blue 또는 green)으로 전환
+NEW_ENV=$1
+
+if [ "$NEW_ENV" != "blue" ] && [ "$NEW_ENV" != "green" ]; then
+  echo "Usage: $0 [blue|green]"
+  exit 1
+fi
+
+echo "Switching to $NEW_ENV environment..."
+
+# 현재 활성 환경 확인
+CURRENT_ENV=$(readlink /app/current | xargs basename)
+
+# 포트 결정
+if [ "$NEW_ENV" == "blue" ]; then
+  FRONTEND_PORT=3001
+  BACKEND_PORT=8081
+  INFERENCE_PORT=8001
+else
+  FRONTEND_PORT=3002
+  BACKEND_PORT=8082
+  INFERENCE_PORT=8002
+fi
+
+# NGINX 설정 업데이트
+cat > /etc/nginx/conf.d/upstreams.conf << EOF
+# 현재 활성 환경 - $NEW_ENV
+upstream frontend_active {
+    server 127.0.0.1:${FRONTEND_PORT};
+}
+
+upstream backend_active {
+    server 127.0.0.1:${BACKEND_PORT};
+}
+
+upstream inference_active {
+    server 127.0.0.1:${INFERENCE_PORT};
+}
+EOF
+
+# NGINX 설정 검증
+nginx -t
+
+# NGINX 리로드 (무중단)
+systemctl reload nginx
+
+# 심볼릭 링크 업데이트
+rm -f /app/current
+ln -s /app/$NEW_ENV /app/current
+
+# 서비스 상태 확인
+echo "Verifying services..."
+curl -s http://localhost:${FRONTEND_PORT}/api/health
+curl -s http://localhost:${BACKEND_PORT}/actuator/health
+curl -s http://localhost:${INFERENCE_PORT}/health
+
+echo "Environment switched to $NEW_ENV"
+echo "$(date): Switched to $NEW_ENV" >> /app/logs/deployment_history.log
+```
+
+### 롤백 스크립트 (rollback.sh)
+
+```bash
+#!/bin/bash
+set -e
+
+echo "ROLLBACK INITIATED"
+
+# 현재 활성 환경 확인
+CURRENT_ENV=$(readlink /app/current | xargs basename)
+
+# 이전 환경 결정
+if [ "$CURRENT_ENV" == "blue" ]; then
+  OLD_ENV="green"
+  FRONTEND_PORT=3002
+  BACKEND_PORT=8082
+  INFERENCE_PORT=8002
+else
+  OLD_ENV="blue"
+  FRONTEND_PORT=3001
+  BACKEND_PORT=8081
+  INFERENCE_PORT=8001
+fi
+
+echo "Rolling back from $CURRENT_ENV to $OLD_ENV..."
+
+# NGINX 설정 롤백
+cat > /etc/nginx/conf.d/upstreams.conf << EOF
+# 롤백 환경 - $OLD_ENV
+upstream frontend_active {
+    server 127.0.0.1:${FRONTEND_PORT};
+}
+
+upstream backend_active {
+    server 127.0.0.1:${BACKEND_PORT};
+}
+
+upstream inference_active {
+    server 127.0.0.1:${INFERENCE_PORT};
+}
+EOF
+
+# NGINX 설정 검증
+nginx -t
+
+# NGINX 리로드 (무중단)
+systemctl reload nginx
+
+# 심볼릭 링크 업데이트
+rm -f /app/current
+ln -s /app/$OLD_ENV /app/current
+
+echo "Rollback completed to $OLD_ENV"
+echo "$(date): ROLLBACK to $OLD_ENV" >> /app/logs/deployment_history.log
+```
