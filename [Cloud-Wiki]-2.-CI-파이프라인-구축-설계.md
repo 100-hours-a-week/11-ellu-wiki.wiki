@@ -1,11 +1,7 @@
-
 # CI 파이프라인 구축 설계
 
 >CI 파이프라인을 통해 기존의 수작업 중심 개발/배포 방식을 벗어나, 보다 안전하고 일관된 자동화 개발 흐름을 확보할 수 있음. 특히, 보안 및 배포 무결성 확보 측면에서 취약점 스캐닝은 운영 환경을 보호하는 핵심 요소로 작용 할 수 있고, 테스트 자동화는 코드 품질을 체계적으로 관리할 수 있는 기반을 제공할 수 있을것으로 예상
 
-
-
- 
 ## 1. CI 도구 및 설계 
 
 ![](https://github.com/100-hours-a-week/11-ellu-wiki/blob/main/images/ci_cli.png)
@@ -28,7 +24,7 @@ Git 기반 분산 버전 관리 시스템을 호스팅하는 곳으로, 소스�
 
 ### b. GitHub Actions
 
-  GitHub에 통합된 CI/CD 플랫폼으로, 별도 리소스 없이 다양한 OS의 Runner에서 코드 변경 시 자동으로 테스트·빌드·배포를 수행할 수 있음
+GitHub에 통합된 CI/CD 플랫폼으로, 별도 리소스 없이 다양한 OS의 Runner에서 코드 변경 시 자동으로 테스트·빌드·배포를 수행할 수 있음
 
 ### ✅ 주요 기능 및 장점
 - GitHub 내 통합된 CI 플랫폼으로 간편 설정
@@ -86,7 +82,7 @@ Google Cloud Platform CLI툴로 GCP에 존재하는 컴퓨팅 자원을 관리�
 - SSH 터널링을 통한 프라이빗 네트워크 접근
 - IAM 인증 기반 안전한 접근 보장
 - 스크립트화가 가능하여 CI/CD에서 유용
-
+- Blue-Green 배포와 같은 복잡한 배포 전략 지원 가능
 
 | 항목       | 설명                                      |
 |------------|-------------------------------------------|
@@ -107,24 +103,16 @@ Google Cloud Platform CLI툴로 GCP에 존재하는 컴퓨팅 자원을 관리�
 | `IMAGE_TAG` | 이미지 태그 (Git SHA 또는 버전) | `v1.2.3`, `${GITHUB_SHA::7}` |
 | `GITHUB_TOKEN` | GitHub API 및 레지스트리 접근용 토큰 | GitHub Actions에서 자동 제공됨 |
 
-#### AWS (frontend, backend 리포지토리)
-| 변수/시크릿 | 설명 | 비고 |
-|------------|------|------|
-| `AWS_ACCESS_KEY_ID` | AWS 액세스 키 ID | GitHub Secrets에 저장 |
-| `AWS_SECRET_ACCESS_KEY` | AWS 시크릿 액세스 키 | GitHub Secrets에 저장 |
-| `AWS_REGION` | AWS 리전 | `ap-northeast-2` (서울) |
-| `ECR_REPOSITORY` | ECR 저장소 이름 | `frontend-repo`, `backend-repo` |
-| `ECR_REGISTRY` | ECR 레지스트리 URL | `${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com` |
-
-#### GCP (AI 추론 모델 리포지토리)
+#### GCP (프로젝트 전체)
 | 변수/시크릿 | 설명 | 비고 |
 |------------|------|------|
 | `GCP_SA_KEY` | GCP 서비스 계정 키 (JSON) | GitHub Secrets에 저장 |
-| `GCP_PROJECT_ID` | GCP 프로젝트 ID | `ai-inference-project-123` |
+| `GCP_PROJECT_ID` | GCP 프로젝트 ID | `looper-service-123` |
+| `GCP_ZONE` | GCP 영역 | `asia-northeast3-a` (서울) |
 | `GCP_REGION` | GCP 리전 | `asia-northeast3` (서울) |
-| `GCP_REGISTRY` | Artifact Registry 위치 | `${GCP_REGION}-docker.pkg.dev` |
-| `GCP_REPOSITORY` | Artifact Registry 레포지토리 | `ai-models` |
-| `GCP_SERVICE_NAME` | Cloud Run 서비스 이름 | `inference-api` |
+| `PROD_INSTANCE_NAME` | GCP 프로덕션 서버 인스턴스 이름 | `looper-prod-1` |
+| `STAGING_INSTANCE_NAME` | GCP 스테이징 서버 인스턴스 이름 | `looper-staging-1` |
+| `DEV_INSTANCE_NAME` | GCP 개발 서버 인스턴스 이름 | `looper-dev-1` |
 
 #### 선택적 시크릿 (보안 강화)
 | 시크릿 | 설명 | 필요 시점 |
@@ -132,6 +120,7 @@ Google Cloud Platform CLI툴로 GCP에 존재하는 컴퓨팅 자원을 관리�
 | `COSIGN_PASSWORD` | Cosign 키 비밀번호 | Cosign 키 기반 서명 사용 시 |
 | `SLACK_WEBHOOK_URL` | Slack 알림용 웹훅 URL | Slack 알림 사용 시 |
 | `DISCORD_WEBHOOK_URL` | Discord 알림용 웹훅 URL | Discord 알림 사용 시 |
+
 ## 3. Github 협업 워크플로우 표준 개발 프로세스
 
 1. **이슈 생성**
@@ -238,7 +227,7 @@ Google Cloud Platform CLI툴로 GCP에 존재하는 컴퓨팅 자원을 관리�
 
 ## 6. Github 협업 워크플로우 다이어그램
 
-``` mermaid
+```mermaid
 graph TD
     A[새 작업 시작] --> B[1.이슈 생성]
     B --> C[템플릿 선택: 기능/버그/리팩토링/유지보수]
@@ -280,6 +269,7 @@ graph TD
     FF --> GG[develop과 staging에 체리픽]
     GG --> R
 ```
+
 ## 7. Grype 취약점 관리 정책
 
 ### 심각도 분류
@@ -303,7 +293,7 @@ graph TD
   - GitHub Actions Artifacts로 전체 보고서 저장
 
 3. **알림 전송**
-  - 디스코드 웹훅을 통해 취약점 결과 자동 전송
+  - 디스코드/Slack 웹훅을 통해 취약점 결과 자동 전송
   - Critical/High 취약점 발견 시 즉시 알림
   - 주간 취약점 요약 보고서 정기 전송
 
@@ -324,8 +314,16 @@ graph TD
 
 ```yaml
 # 예시 ci.yml
+name: CI Pipeline
 
-build:
+on:
+  push:
+    branches: [ develop, staging, main ]
+  pull_request:
+    branches: [ develop, staging, main ]
+
+jobs:
+  build:
     name: Build and Test
     runs-on: ubuntu-22.04
     permissions:
@@ -334,16 +332,19 @@ build:
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
+        
       - name: Set up JDK
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
           cache: gradle
+          
       - name: Build, unit tests and integration tests
         run: |
           chmod +x gradlew
           ./gradlew build
+          
       - name: Code vulnerability scanning
         uses: anchore/scan-action@v3
         id: scan
@@ -351,55 +352,111 @@ build:
           path: "${{ github.workspace }}"
           fail-build: false
           severity-cutoff: high
+          
       - name: Upload vulnerability report
         uses: github/codeql-action/upload-sarif@v3
         if: success() || failure()
         with:
           sarif_file: ${{ steps.scan.outputs.sarif }}
-      - name: Setup tools
-        uses: alexellis/setup-arkade@v3
+          
+      - name: Create build artifact
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/staging' || github.ref == 'refs/heads/main')
+        run: |
+          mkdir -p dist
+          cp -r build/libs/* dist/
+          zip -r build-artifact.zip dist
 
-        package:
-
-    
+      - name: Upload build artifact
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/staging' || github.ref == 'refs/heads/main')
+        uses: actions/upload-artifact@v3
+        with:
+          name: build-artifact
+          path: build-artifact.zip
+          retention-days: 5
 ```
 
 ### Package/Publish 스테이지
 ```yaml
-# 예시 ci.yml
-name: Package and Publish
-    if: ${{ github.ref == 'refs/heads/main' }}
+# ci.yml 계속
+  package:
+    name: Package and Publish
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-22.04
     permissions:
-        contents: read
+      contents: read
     steps:
-        - name: Checkout source code
+      - name: Checkout source code
         uses: actions/checkout@v4
 
-        - name: Set up Google Cloud CLI
+      - name: Download build artifact
+        uses: actions/download-artifact@v3
+        with:
+          name: build-artifact
+          
+      - name: Extract build artifact
+        run: unzip build-artifact.zip
+        
+      - name: Set up Google Cloud CLI
         uses: google-github-actions/auth@v2
         with:
-            credentials_json: ${{ secrets.GCP_SA_KEY }}
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
 
-        - name: Configure gcloud
+      - name: Configure gcloud
         run: |
-            gcloud config set project ${{ secrets.GCP_PROJECT_ID }}
-            gcloud config set compute/region ${{ secrets.GCP_REGION }}
+          gcloud config set project ${{ secrets.GCP_PROJECT_ID }}
+          gcloud config set compute/region ${{ secrets.GCP_REGION }}
+          gcloud config set compute/zone ${{ secrets.GCP_ZONE }}
 
-        - name: Zip source code
-        run: zip -r app.zip .
-
-        - name: Copy source code to GCE instance
+      - name: Prepare deployment package
         run: |
-            gcloud compute scp app.zip \
-            ${{ env.GCE_INSTANCE_NAME }}:~/app.zip \
+          # 백엔드 빌드
+          cd backend
+          ./gradlew build
+          zip -r backend-build.zip build/libs/*.jar src/main/resources
+          
+          # 프론트엔드 빌드
+          cd ../frontend
+          npm ci
+          npm run build
+          zip -r frontend-build.zip .next public package.json next.config.js
+          
+          # AI 추론 서비스 빌드
+          cd ../inference
+          pip install -r requirements.txt
+          zip -r inference-build.zip app models requirements.txt
+          
+          # 최종 배포 패키지 준비
+          mkdir -p ../deploy-package
+          mv backend-build.zip ../deploy-package/
+          mv frontend-build.zip ../deploy-package/
+          mv inference-build.zip ../deploy-package/
+          cd ..
+          zip -r app.zip deploy-package
+
+      - name: Copy source code to GCE instance
+        run: |
+          gcloud compute scp app.zip \
+            ${{ secrets.PROD_INSTANCE_NAME }}:/tmp/ \
             --zone=${{ secrets.GCP_ZONE }}
 
-        - name: SSH into GCE and deploy
+      - name: SSH into GCE and prepare for deployment
         run: |
-            gcloud compute ssh ${{ env.GCE_INSTANCE_NAME }} \
+          gcloud compute ssh ${{ secrets.PROD_INSTANCE_NAME }} \
             --zone=${{ secrets.GCP_ZONE }} \
-            --command="unzip -o ~/app.zip -d ~/app && cd ~/app && ./deploy.sh"
+            --command="mkdir -p /tmp/deploy && unzip -o /tmp/app.zip -d /tmp/deploy"
+            
+      # 참고: 이 단계에서는 실제 배포는 하지 않습니다.
+      # CD 파이프라인에서 Blue-Green 배포 전략을 활용해 배포합니다.
+      
+      - name: Notify on completion
+        if: always()
+        uses: rtCamp/action-slack-notify@v2
+        env:
+          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK_URL }}
+          SLACK_TITLE: "CI Pipeline Completed"
+          SLACK_MESSAGE: "Main branch build artifact is ready for deployment"
+          SLACK_COLOR: ${{ job.status == 'success' && 'good' || 'danger' }}
 ```
 
 
@@ -417,3 +474,24 @@ name: Package and Publish
 | 테스트 누락율 | 높음 | 0% (PR마다 테스트 강제 실행) |
 | 취약점 발견 시점 | 운영 중 발견 | 빌드 단계에서 사전 차단 |
 | 오류 회귀율 | 높음 | 테스트/정적분석 자동화로 감소 |
+
+## 10. 다음 단계: CD 파이프라인 구축을 위한 준비
+
+CI 파이프라인 구축을 완료한 후, 다음 단계로 CD(Continuous Deployment) 파이프라인을 구축하여 지속적 배포를 구현할 계획입니다. CD 파이프라인에서는 다음과 같은 주요 기능을 구현할 예정입니다:
+
+1. **Blue-Green 배포 전략 도입**: 
+   - 무중단 배포를 위해 Blue/Green 환경을 번갈아가며 사용
+   - NGINX를 활용한 트래픽 라우팅 자동화
+   - 롤백 메커니즘 구현으로 배포 실패 시 신속 대응
+
+2. **배포 자동화**:
+   - 브랜치별 배포 환경 자동 연결 (develop → 개발 환경, staging → 스테이징 환경, main → 운영 환경)
+   - 배포 승인 워크플로우 구현
+   - 배포 후 자동 검증 단계 추가
+
+3. **모니터링 및 알림 강화**:
+   - 배포 후 서비스 상태 자동 모니터링
+   - 에러율 증가 시 자동 알림 및 롤백
+   - 배포 이력 및 변경사항 추적 시스템 구축
+
+CI 파이프라인은 코드 변경의 품질과 무결성을 보장하는 첫 단계이며, CD 파이프라인을 통해 이러한 검증된 변경사항을 자동으로 운영 환경까지 안전하게 배포하는 완전한 DevOps 워크플로우를 구축할 계획입니다.
