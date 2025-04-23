@@ -17,10 +17,17 @@
 |----------------|--------------------------------------------|
 | 문서 원본      | 사용자 개인 Wiki 문서                      |
 | 벡터 DB        | PostgreSQL PGVector            |
-| 임베딩 모델    | KoSimCSE-roberta-multitask                 |
-| 검색 방식      | Cosine Similarity 기반 dense vector search |
+| 임베딩 모델    | KoSimCSE-roberta-multitask (임시)       |
+| 검색 방식      | Cosine Similarity 기반 dense vector search (임시)|
 | LLM 모델       | Gemma3 4B, QWEN2.5 3B |
 
+* KoSimCSE-roberta-multitask : 
+
+- 한국어 전용 SimCSE 기반으로 **문장 의미 유사도** 표현에 강함<br>- 모델 크기(110M)가 작고 추론 속도 빠름<br>- 한국어 STS, NLI 데이터로 학습되어 **실제 프로젝트 문장 흐름 파악에 적합**<br>- 공개된 오픈소스로 **클라우드 환경에서도 경량화 운영 가능**
+
+* Cosine Similarity 기반 dense vector search : 
+
+**문맥 중심의 의미 검색**에 적합 (질문과 문서 표현이 다르더라도 관련 문장 매칭 가능)<br>- 프로젝트 Wiki의 **문장 흐름이나 상황 맥락을 반영한 검색** 가능<br>- KoSimCSE와의 호환성이 뛰어나며 벡터 DB (Chroma, FAISS 등)에서 쉽게 적용 가능
 ---
 
 ###  검증 계획
