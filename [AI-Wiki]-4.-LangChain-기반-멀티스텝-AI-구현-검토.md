@@ -24,7 +24,7 @@ Looper는 회의록에서 실제 수행 가능한 ToDo를 자동 생성하는 AI
 #### 목적: 회의록 분류 및 요약 방식 분기
 #### 구성: 
 - classify_node: 
-- wiki일 경우 -> LLM(wiki요약)
+- wiki일 경우 --> LLM(wiki요약)
 ```mermaid
 flowchart TD
 A[__start__] --> B
