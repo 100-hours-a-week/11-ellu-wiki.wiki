@@ -46,7 +46,7 @@ Kubernetes 클러스터 디플로이먼트 툴
 
 ### 클라우드 인프라 아키텍쳐
 
-![클러스터 아키텍쳐 다이어그램](https://github.com/100-hours-a-week/11-ellu-wiki/blob/main/images/system-architecture-diagram.png)
+![클러스터 아키텍쳐 다이어그램](https://github.com/100-hours-a-week/11-ellu-wiki/blob/main/images/system_architecture_diagram.png)
 
 **선택된 EC2 인스턴스 사양**
 
