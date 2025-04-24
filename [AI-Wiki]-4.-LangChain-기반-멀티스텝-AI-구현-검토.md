@@ -47,7 +47,7 @@ flowchart TD
 wiki를 통한 흐름파악}
     B --> C[LangChain + Tavily 
 -> 유사 문서 검색]
-    C --> D[wiki 바탕 Task 상세 작성]
+    C --> D[wiki 내용 바탕 상세 Task 작성]
     D --> E[정확한 답변]
 
     E -->|No| C
@@ -118,10 +118,27 @@ from langchain.tools.tavily_search import TavilySearchResults
 # tavily api 정의
 search = TavilySearchResults(k=3)
 
-wiki context = {[벡터화된 위키 내용1], [벡터화된 위키 내용2], ..} 
+# retriever 설정
+retriever = vectorstore.as_retriever(search_type="similarity", k=3)
 
-# prompte template 
-template  = ... (중략)
+# prompt 구성
+prompt = PromptTemplate(
+    input_variables=["task_input", "wiki_context"],
+    template="""
+사용자가 작성한 할 일(task_input)을 읽고,
+wiki_context를 참고해서 더 구체적이고 단계적인 투두 리스트를 만들어줘.
+
+사용자 요청:
+{task_input}
+
+참고 문서(wiki 기반):
+{wiki_context}
+
+형식은 아래처럼:
+- task_title: ...
+- detail: ["1단계 작업", "2단계 작업", ...]
+"""
+)
 
 # output parser
 parser =  ... (중략)
@@ -129,7 +146,13 @@ parser =  ... (중략)
 # LLM rapper 
 llm = ...(중략)
 
-chain = {"input": RunnablePassthrough(), "context": lambda x: wiki_context} | prompt | llm | parser
+chain = {
+    "task_input": RunnablePassthrough(),
+    "wiki_context": lambda x: retriever.invoke(x["task_input"])
+} | prompt | llm | parser
+
+
+result = chain.invoke({"task_input": "API 문서 작성하고 테스트코드 만들기"})
 
 ``` 
 
