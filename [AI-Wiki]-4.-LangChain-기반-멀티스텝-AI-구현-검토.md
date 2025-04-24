@@ -43,7 +43,7 @@ graph TD
 #### 설계 구조: 
 ```mermaid
 flowchart TD
-    A[Start] --> B{task분석 + 
+    A[Start] --> B{입력 task분석 + 
 wiki를 통한 흐름파악}
     B --> C[LangChain + Tavily 
 -> 유사 문서 검색]
