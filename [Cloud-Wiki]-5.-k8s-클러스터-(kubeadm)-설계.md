@@ -93,8 +93,10 @@ Kubernetes 클러스터 디플로이먼트 툴
 | 리소스 제한 (메모리) | 1Gi | 1.5Gi | 4Gi |
 
 ### 모니터링 및 로깅 네임스페이스 구성요소
-![모니티렁 및 로깅 스택 구성도 다이어그램](https://github.com/100-hours-a-week/11-ellu-wiki/blob/main/images/k8s_logging_workload.png)
+
 **모니터링 스택**
+
+![모니티렁 스택 구성도 다이어그램](https://github.com/100-hours-a-week/11-ellu-wiki/blob/main/images/k8s_monitoring_workload.png)
 
 | 구성 요소 | Prometheus | Grafana | Alertmanager |
 |-----------|------------|---------|--------------|
@@ -106,6 +108,8 @@ Kubernetes 클러스터 디플로이먼트 툴
 | ConfigMap | - | 대시보드 | - |
 
 **로깅 스택**
+
+![로깅 스택 구성도 다이어그램](https://github.com/100-hours-a-week/11-ellu-wiki/blob/main/images/k8s_logging_workload.png)
 
 | 구성 요소 | Loki Backend | Loki Read | Loki Write | Loki ChunksCache | Loki Gateway | Promtail |
 |-----------|-------------|-----------|------------|------------------|--------------|----------|
