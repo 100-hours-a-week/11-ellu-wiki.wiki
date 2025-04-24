@@ -114,21 +114,23 @@ chain = prompt | llm | parser
 
 ### Tavily API 
 ```python 
+### task_input을 be로부터 받아온 상태
 from langchain.tools.tavily_search import TavilySearchResults
 # tavily api 정의
 search = TavilySearchResults(k=3)
 
 # retriever 설정
-retriever = vectorstore.as_retriever(search_type="similarity", k=3)
+retriever = vectorstore.as_retriever()
+wiki_context = retriever.invoke("task_input")
 
 # prompt 구성
 prompt = PromptTemplate(
     input_variables=["task_input", "wiki_context"],
     template="""
-사용자가 작성한 할 일(task_input)을 읽고,
+할 일(task_input)을 읽고,
 wiki_context를 참고해서 더 구체적이고 단계적인 투두 리스트를 만들어줘.
 
-사용자 요청:
+할 일:
 {task_input}
 
 참고 문서(wiki 기반):
