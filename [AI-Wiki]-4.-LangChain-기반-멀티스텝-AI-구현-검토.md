@@ -76,6 +76,7 @@ wiki를 통한 흐름파악}
 # 실제 구현한 코드의 일부 
 (프롬프트 구성 또는 LangChain 체인 정의 부분 등) 또는 의사코드.
 
+
 ### PromptTemplate + OutputParse
 ```python
 import torch
@@ -101,7 +102,7 @@ JSON 예시 형식:
     input_variables=["input"]
 )
 
-
+# parser 정의
 parser = StructuredOutputParser.from_response_schemas([
     ResponseSchema(name="task_title", description="작업의 제목 "),
     ResponseSchema(name="detail", description="작업에 포함된 세부 단계 리스트형태로 예: ['API 엔드포인트 설계', 'Swagger 문서 작성']")
@@ -111,4 +112,23 @@ chain = prompt | llm | parser
 
 ```
 
+### Tavily API 
+```python 
+from langchain.tools.tavily_search import TavilySearchResults
+# tavily api 정의
+search = TavilySearchResults(k=3)
+
+# wiki context = {[벡터화된 위키 내용1], [벡터화된 위키 내용2], ..} 
+
+
+# prompte template 
+template  = ... (중략)
+# output parser
+parser =  ... (중략)
+# LLM rapper 
+llm = ...(중략)
+
+chain = {"input": RunnablePassthrough(), "context": lambda x: wiki_context} | prompt | llm | parser
+
+``` 
 # 서비스를 위해 멀티스텝 체인을 도입한 경우, **그에 따른 장점** (예: 답변 정확도 향상, 복잡한 작업 자동화 등)과 **서비스 기능과의 연관성**에 대한 설명.
