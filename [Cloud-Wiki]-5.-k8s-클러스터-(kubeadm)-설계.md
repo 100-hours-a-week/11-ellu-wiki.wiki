@@ -242,7 +242,7 @@ sudo systemctl start kubelet
  sudo cp -i /etc/kubernetes/admin.conf "$HOME"/.kube/config
  sudo chown "$(id -u)":"$(id -g)" "$HOME"/.kube/config
 
- # Network Plugin = calico
+ # Calico 네트워크 플러그인 설치
  kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.26.0/manifests/calico.yaml
 ```
 
