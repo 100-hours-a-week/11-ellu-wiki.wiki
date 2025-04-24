@@ -28,7 +28,7 @@
 한국어 STS, NLI 데이터로 학습되어 **실제 프로젝트 문장 흐름 파악에 적합**
 공개된 오픈소스로 **클라우드 환경에서도 경량화 운영 가능**
 
-* Cosine Similarity 기반 dense vector search : 
+* Cosine Similarity 기반 pytorch_cos_sim : 
 
 **문맥 중심의 의미 검색**에 적합 (질문과 문서 표현이 다르더라도 관련 문장 매칭 가능) 
 프로젝트 Wiki의 **문장 흐름이나 상황 맥락을 반영한 검색** 가능
