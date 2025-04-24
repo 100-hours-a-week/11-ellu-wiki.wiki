@@ -63,3 +63,5 @@ final_results = combine_rankings(dense_results, sparse_results)
 - **개인화 강화**: 진행 상태에 맞춘 응답으로 **실질적 도움 제공**
 - **최신 정보 반영**: 지속적으로 업데이트되는 Wiki 내용 기반
 - **업무 도구 추천의 실용성 향상**: 단계별 최적화된 도구 제안 가능
+
+
