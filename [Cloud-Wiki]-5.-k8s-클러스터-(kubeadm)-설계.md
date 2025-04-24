@@ -57,11 +57,6 @@ Kubernetes 클러스터 디플로이먼트 툴
 | **총 비용** | | 3 | | | | | **$275-325** |
 
 **인스턴스 특징**
-
-- **m7g 시리즈**: AWS Graviton3 프로세서 기반 (ARM 아키텍처)
-- **비용 효율성**: x86 기반 인스턴스 대비 약 20-30% 비용 절감
-- **성능**: 이전 세대 대비 향상된 성능 제공
-- **에너지 효율성**: 낮은 전력 소비로 친환경적
 - 
 ### k8s 노드 구성
 ![클러스터 아키텍쳐 다이어그램](https://github.com/100-hours-a-week/11-ellu-wiki/blob/main/images/k8s-architecture-diagram.png)
