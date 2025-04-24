@@ -37,14 +37,64 @@ KoSimCSE와의 호환성이 뛰어나며 벡터 DB (Chroma, FAISS 등)에서 쉽
 #### 예시 쿼리
 
 ```
-# 1. Dense vector 검색 (KoSimCSE)
-dense_results = dense_index.search(query_embedding)
+import numpy as np
+from model.utils import pytorch_cos_sim
+from data.dataloader import convert_to_tensor, example_model_setting
 
-# 2. Sparse keyword 검색 (BM25)
-sparse_results = bm25_index.search(query_text)
 
-# 3. Score 조합 (예: 0.6 * dense + 0.4 * sparse)
-final_results = combine_rankings(dense_results, sparse_results)
+def main():
+    model_ckpt = './output/nli_checkpoint.pt'
+    model, transform, device = example_model_setting(model_ckpt)
+
+    # Corpus with example sentences
+    corpus = ['한 남자가 음식을 먹는다.',
+              '한 남자가 빵 한 조각을 먹는다.',
+              '그 여자가 아이를 돌본다.',
+              '한 남자가 말을 탄다.',
+              '한 여자가 바이올린을 연주한다.',
+              '두 남자가 수레를 숲 속으로 밀었다.',
+              '한 남자가 담으로 싸인 땅에서 백마를 타고 있다.',
+              '원숭이 한 마리가 드럼을 연주한다.',
+              '치타 한 마리가 먹이 뒤에서 달리고 있다.']
+
+    inputs_corpus = convert_to_tensor(corpus, transform)
+
+    corpus_embeddings = model.encode(inputs_corpus, device)
+
+    # Query sentences:
+    queries = ['한 남자가 파스타를 먹는다.',
+               '고릴라 의상을 입은 누군가가 드럼을 연주하고 있다.',
+               '치타가 들판을 가로 질러 먹이를 쫓는다.']
+
+    # Find the closest 5 sentences of the corpus for each query sentence based on cosine similarity
+    top_k = 5
+    for query in queries:
+        query_embedding = model.encode(convert_to_tensor([query], transform), device)
+        cos_scores = pytorch_cos_sim(query_embedding, corpus_embeddings)[0]
+        cos_scores = cos_scores.cpu().detach().numpy()
+
+        top_results = np.argpartition(-cos_scores, range(top_k))[0:top_k]
+
+        print("\n\n======================\n\n")
+        print("Query:", query)
+        print("\nTop 5 most similar sentences in corpus:")
+
+        for idx in top_results[0:top_k]:
+            print(corpus[idx].strip(), "(Score: %.4f)" % (cos_scores[idx]))
+
+
+```
+
+```
+Query: 한 남자가 파스타를 먹는다.
+
+Top 5 most similar sentences in corpus:
+한 남자가 음식을 먹는다. (Score: 0.6146)
+한 남자가 빵 한 조각을 먹는다. (Score: 0.4922)
+한 남자가 말을 탄다. (Score: 0.0797)
+한 남자가 담으로 싸인 땅에서 백마를 타고 있다. (Score: 0.0183)
+한 여자가 바이올린을 연주한다. (Score: 0.0041)
+
 
 ```
 ---
