@@ -63,12 +63,15 @@ wiki를 통한 흐름파악}
 
 # 체인 내에서 사용된 도구나 외부 리소스(예: 위키백과 검색, 계산기 API 등)가 있다면 무엇을 어떻게 활용했는지 명시.
 
-| 구성요소    |    활용 방식     | 
+|    구성요소    |    활용 방식     | 
 |------------|------------|
-| LangGraph | 상태 기반 분기 처리 (`회의록 종류 -> 요약 분기`) |
-| LangChain | 연속 추론, 프롬프트 기반 응답 생성, 외부 API 연결 |
-| pgVector(VectorDB) | wiki 관련 문서 저장 |
-| Tavily API | wiki 기반 문서 내용 검색 |
+| **LangGraph** | 상태 기반 분기 처리 (`회의록 종류 -> 요약 분기`) |
+| **LangChain** | 연속 추론, 프롬프트 기반 응답 생성, 외부 API 연결 |
+| **pgVector(VectorDB)** | wiki 관련 문서 저장 |
+| **Tavily API** | wiki 기반 문서 내용 검색 |
+| **PromptTemplate + OutputParser** | Task를 JSON 형식으로 정제 |
+
+
 
 # 실제 구현한 코드의 일부 (프롬프트 구성 또는 LangChain 체인 정의 부분 등) 또는 의사코드.
 
