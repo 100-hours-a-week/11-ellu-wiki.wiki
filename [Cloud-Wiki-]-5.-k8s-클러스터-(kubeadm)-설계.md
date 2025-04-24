@@ -73,7 +73,7 @@ Kubernetes 클러스터 디플로이먼트 툴
 | HPA | ✓ | ✓ | ✓ |
 | ReplicaSet | ✓ | ✓ | ✓ |
 | Pod | Next.js | SpringBoot| FastAPI |
-| Replicas| 2~4 | 2~6 | 2~12 |
+| Replicas| 2 | 2~4 | 2~6 |
 | 리소스 요청 (CPU/메모리) | 500m/512Mi | 1000m/1Gi | 1000m/2Gi |
 | 리소스 제한 (메모리) | 1Gi | 1.5Gi | 4Gi |
 
