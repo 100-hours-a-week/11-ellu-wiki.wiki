@@ -118,8 +118,7 @@ from langchain.tools.tavily_search import TavilySearchResults
 # tavily api 정의
 search = TavilySearchResults(k=3)
 
-# wiki context = {[벡터화된 위키 내용1], [벡터화된 위키 내용2], ..} 
-
+wiki context = {[벡터화된 위키 내용1], [벡터화된 위키 내용2], ..} 
 
 # prompte template 
 template  = ... (중략)
@@ -133,4 +132,30 @@ llm = ...(중략)
 chain = {"input": RunnablePassthrough(), "context": lambda x: wiki_context} | prompt | llm | parser
 
 ``` 
+
+### pgVector(VectorDB) 
+```
+pip install pgvector psycopg2-binary sqlalchemy langchain
+```
+
+```sql
+-- pgvector 확장 설치
+CREATE EXTENSION IF NOT EXISTS vector;
+
+-- 벡터 테이블 생성 예시
+CREATE TABLE wiki_embeddings (
+    id SERIAL PRIMARY KEY,
+    content TEXT,
+    embedding VECTOR(N)  -- 임베딩 차원 N
+);
+```
+
+이후 검색
+```python 
+retriever = vectorstore.as_retriever(search_kwargs={"k": 3})
+docs = retriever.get_relevant_documents("Swagger 기반으로 API 작성 어떻게 하죠?")
+print([doc.page_content for doc in docs])
+```
+
+
 # 서비스를 위해 멀티스텝 체인을 도입한 경우, **그에 따른 장점** (예: 답변 정확도 향상, 복잡한 작업 자동화 등)과 **서비스 기능과의 연관성**에 대한 설명.
