@@ -22,9 +22,7 @@ Looper는 회의록에서 실제 수행 가능한 ToDo를 자동 생성하는 AI
 (체인의 각 단계와 작동 방식 설명)
 ### 1. Langraph기반 요약 체인
 #### 목적: 회의록 분류 및 요약 방식 분기
-#### 구성: 
-- classify_node: 
-- wiki일 경우 --> LLM(wiki요약)
+#### 설계 구조: 
 
 ```mermaid
 graph TD
@@ -40,7 +38,7 @@ graph TD
 
 ### 2. LangChain기반 개인화 task 추론 체인
 #### 목적: 
-#### 구성: 
+#### 설계 구조: 
 ```mermaid
 graph TD
     A["__start__"] --> B["task분석 및 위키 입력을 통한 흐름파악"]
