@@ -32,7 +32,9 @@ graph TD
     C --> E[__end__]
     D --> f[__end__]
 ```
-
+- `classify_node`: 회의록에 "wiki" 언급 여부 확인
+- `is_wiki`일 경우: wiki요약 수행 -> **VectorDB에 저장**
+- `is_meeting_note`일 경우: 회의 요약 및 task 생성
 
 **해당 과정은 분기 기반 처리에 적합한 LangGraph로 구현됨 (시각적으로 `_start_ -> classify_node -> 요약` 흐름**
 
@@ -40,14 +42,17 @@ graph TD
 #### 목적: 
 #### 설계 구조: 
 ```mermaid
-graph TD
-    A["__start__"] --> B["task분석 및 위키 입력을 통한 흐름파악"]
-    B --> C["Vector DB 검색 (wiki 유사 문서)"]
-    C --> D["LangChain 체인 (프롬프트 구성 + Task 추론)"]
-    D --> E["Tavily API 호출 (요약된 할 일 정제)"]
-    E --> F["__end__"]
-    
+flowchart TD
+    A[Start] --> B{프로젝트 wiki 여부}
+    B -->|Yes| C[LangChain + Tavily -> 유사 문서 검색]
+    C --> D[wiki 바탕 Task 상세 작성]
+    D --> E[정확한 답변]
+
+    E -->|No| C
+    E --> F[End]
+
 ```
+
 
 ## 체인 내에서 사용된 도구나 외부 리소스(예: 위키백과 검색, 계산기 API 등)가 있다면 무엇을 어떻게 활용했는지 명시.
 
