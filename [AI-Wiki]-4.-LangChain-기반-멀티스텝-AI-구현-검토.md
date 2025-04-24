@@ -123,8 +123,10 @@ search = TavilySearchResults(k=3)
 
 # prompte template 
 template  = ... (중략)
+
 # output parser
 parser =  ... (중략)
+
 # LLM rapper 
 llm = ...(중략)
 
