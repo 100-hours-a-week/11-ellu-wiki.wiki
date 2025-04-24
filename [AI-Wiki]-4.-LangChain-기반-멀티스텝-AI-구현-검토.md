@@ -18,6 +18,24 @@ Looper는 회의록에서 실제 수행 가능한 ToDo를 자동 생성하는 AI
 
 이처럼 분기, 순차 추론, 외부 툴 연동이 필요한 구조에서는 LangGraph 및 LangChain 기반 체인 설계가 필수적이다.
 
-## 구조 설계
-1. Langraph기반 요약 체인
+## LangChain을 활용하여 설계힌 AI추론 흐름도
+(체인의 각 단계와 작동 방식 설명)
+### 1. Langraph기반 요약 체인
+#### 목적: 회의록 분류 및 요약 방식 분기
+#### 구성: 
+- classify_node: 
+- wiki일 경우 -> LLM(wiki요약)
+```mermaid
+flowchart TD
+A[__start__] --> B
+A[classify_node] -> |is_wiki|B[LLM(wiki 요약]
+A --> |is_meeting_node|C[LLM(회의록 요약)]
+```
+-> 해당 과정은 분기 기반 처리에 적합한 LangGraph로 구현됨.
+
 2. LangChain기반 개인화 task 추론 체인
+
+## 체인 내에서 사용된 도구나 외부 리소스(예: 위키백과 검색, 계산기 API 등)가 있다면 무엇을 어떻게 활용했는지 명시.
+
+## 실제 구현한 코드의 일부 (프롬프트 구성 또는 LangChain 체인 정의 부분 등) 또는 의사코드.
+## 서비스를 위해 멀티스텝 체인을 도입한 경우, **그에 따른 장점** (예: 답변 정확도 향상, 복잡한 작업 자동화 등)과 **서비스 기능과의 연관성**에 대한 설명.
