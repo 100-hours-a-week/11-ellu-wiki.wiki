@@ -28,12 +28,15 @@ Looper는 회의록에서 실제 수행 가능한 ToDo를 자동 생성하는 AI
 
 ```mermaid
 graph TD
-    A[classify_node] -->|is_wiki| B["LLM(wiki 요약)"]
-    A -->|is_meeting_note| C["LLM(회의록 요약)"]
+    A[__start__] --> B[classify_node]
+    B -->|is_wiki| C["LLM(wiki 요약)"]
+    B -->|is_meeting_note| D["LLM(회의록 요약)"]
+    C --> E[__end__]
+    D --> E
 ```
 
 
--> 해당 과정은 분기 기반 처리에 적합한 LangGraph로 구현됨.
+**해당 과정은 분기 기반 처리에 적합한 LangGraph로 구현됨 (시각적으로 `_start_ -> classify_node -> 요약` 흐름**
 
 2. LangChain기반 개인화 task 추론 체인
 
