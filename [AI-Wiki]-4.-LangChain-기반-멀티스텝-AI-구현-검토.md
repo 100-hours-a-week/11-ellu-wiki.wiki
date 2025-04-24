@@ -28,11 +28,11 @@ Looper는 회의록에서 실제 수행 가능한 ToDo를 자동 생성하는 AI
 
 ```mermaid
 graph TD
-    A[__start__] --> B[classify_node]
+    A["__start__"] --> B[classify_node]
     B -->|is_wiki| C["LLM(wiki 요약)"]
     B -->|is_meeting_note| D["LLM(회의록 요약)"]
     C --> E[__end__]
-    D --> E
+    D --> f[__end__]
 ```
 
 
