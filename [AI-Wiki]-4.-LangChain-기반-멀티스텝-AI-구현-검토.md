@@ -18,7 +18,7 @@ Looper는 회의록에서 실제 수행 가능한 ToDo를 자동 생성하는 AI
 
 이처럼 분기, 순차 추론, 외부 툴 연동이 필요한 구조에서는 LangGraph 및 LangChain 기반 체인 설계가 필수적이다.
 
-# LangChain을 활용하여 설계힌 AI추론 흐름도
+# LangChain을 활용하여 설계한 AI추론 흐름도
 (체인의 각 단계와 작동 방식 설명)
 ## 1. Langraph기반 요약 체인
 ### 목적: 회의록 분류 및 요약 방식 분기
@@ -73,6 +73,42 @@ wiki를 통한 흐름파악}
 
 
 
-# 실제 구현한 코드의 일부 (프롬프트 구성 또는 LangChain 체인 정의 부분 등) 또는 의사코드.
+# 실제 구현한 코드의 일부 
+(프롬프트 구성 또는 LangChain 체인 정의 부분 등) 또는 의사코드.
+
+### PromptTemplate + OutputParse
+```python
+import torch
+from transformers import AutoTokenizer, AutoModelForCausalLM, pipeline
+from langchain.prompts import PromptTemplate
+from langchain.output_parsers import ResponseSchema, StructuredOutputParser
+from langchain.llms import HuggingFacePipeline
+
+hf_pipeline = pipeline("text-generation", model=model, tokenizer=tokenizer, device=0, max_new_tokens=256, return_full_text=False)
+
+llm = HuggingFacePipeline(pipeline=hf_pipeline)
+
+# 프롬프트 템플릿 정의
+prompt = PromptTemplate(
+    template="""
+다음 문장을 읽고 아래 JSON 형식처럼 상세 작업 항목을 만들어줘.
+
+문장: {input}
+
+JSON 예시 형식:
+{{"task_title": "...", "detail": ["작업1", "작업2", "작업3"]}}
+""",
+    input_variables=["input"]
+)
+
+
+parser = StructuredOutputParser.from_response_schemas([
+    ResponseSchema(name="task_title", description="작업의 제목 "),
+    ResponseSchema(name="detail", description="작업에 포함된 세부 단계 리스트형태로 예: ['API 엔드포인트 설계', 'Swagger 문서 작성']")
+])
+
+chain = prompt | llm | parser
+
+```
 
 # 서비스를 위해 멀티스텝 체인을 도입한 경우, **그에 따른 장점** (예: 답변 정확도 향상, 복잡한 작업 자동화 등)과 **서비스 기능과의 연관성**에 대한 설명.
