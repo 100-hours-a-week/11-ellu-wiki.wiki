@@ -43,8 +43,9 @@ graph TD
 #### 설계 구조: 
 ```mermaid
 flowchart TD
-    A[Start] --> B{프로젝트 wiki 여부}
-    B -->|Yes| C[LangChain + Tavily -> 유사 문서 검색]
+    A[Start] --> B{task분석 + 
+wiki를 통한 흐름파악}
+    B --> C[LangChain + Tavily -> 유사 문서 검색]
     C --> D[wiki 바탕 Task 상세 작성]
     D --> E[정확한 답변]
 
