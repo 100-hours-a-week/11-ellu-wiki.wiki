@@ -120,7 +120,7 @@ from langchain.tools.tavily_search import TavilySearchResults
 search = TavilySearchResults(k=3)
 
 # retriever 설정
-retriever = vectorstore.as_retriever()
+retriever = vectorstore.as_retriever(search_type="similarity", k=3)
 wiki_context = retriever.invoke("task_input")
 
 # prompt 구성
