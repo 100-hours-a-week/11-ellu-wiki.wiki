@@ -110,8 +110,6 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
 ### 3-2. 서비스 구성 및 네트워크 연결
 
 ```yaml
-version: '3.8'
-
 services:
   frontend:
     build: ./frontend
@@ -319,9 +317,8 @@ graph TD
 ### 5-2. 컨테이너 레지스트리 선택 및 관리 전략
 
 #### Amazon ECR
-- `main`, `staging`, `prod` 이미지 저장소로 사용  
+- `staging`, `prod` 이미지 저장소로 사용  
 - Production 환경에 적합한 보안 및 안정성 제공  
-  - VPC 내부 통합으로 외부 노출 최소화  
   - IAM 기반 접근 제어  
   - AWS 서비스(ECS, CodeBuild 등)와의 연동 최적화  
   - 고정 인프라 구성으로 안정적인 운영 가능
@@ -333,10 +330,6 @@ graph TD
   - 퍼블릭 설정 가능 → 외부 테스트 및 디버깅에 용이  
   - 비용 부담 없이 반복 테스트 가능
 
-| 구분 | Registry | 사용 이유 |
-|------|----------|-----------|
-| ECR (main, staging) | 보안이 필요한 운영 환경 | - VPC 내부 통합, IAM 인증 <br> - 내부 AWS 서비스와 연동 최적화 <br> - 고정 인프라 기반의 안정성 |
-| GHCR (develop) | 빠른 개발/테스트 환경 | - GitHub Actions와의 연동 최적화 <br> - 퍼블릭 설정 가능 <br> - 저비용, 고속 반복 실행 가능 |
 
 ---
 
