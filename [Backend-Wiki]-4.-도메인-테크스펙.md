@@ -1541,3 +1541,154 @@ Kafka
 - 프로젝트 내에서 사용되는 특정 용어, 약어, 상태 값 등의 의미를 명확히 정의합니다.
 - 팀원 간의 오해를 줄이고 원활한 의사소통을 돕습니다.
 </aside>
+
+# Plan 테크 스펙
+
+## **배경 (Background)**
+
+version3에 구현할 기능으로, 챗봇과의 대화를 통해 공부/운동에 대한 맞춤형 장기 계획을 세울 수 있습니다. 이를 캘린더에 개인 스케줄에 반영할 수 있습니다.
+
+## **목표가 아닌 것 (Non-goals) (Optional)**
+
+<aside>
+
+**🤔 이 섹션은 왜 필요한가요?**
+
+- 프로젝트의 범위를 명확히 합니다. "이번에는 여기까지 한다"를 정의하여, 관련 있지만 이번 범위에 포함되지 않는 내용을 명시합니다.
+- 프로젝트가 불필요하게 커지는 것을 방지하고, 핵심 목표에 집중하도록 돕습니다.
+</aside>
+
+이전 대화 조회 기능은 계획하고 있지 않습니다.
+
+챗봇과의 대화 처리는 모두 AI(DB 저장, 응답 생성 등)에서 처리합니다. 
+
+## **설계 및 기술 자료 (Architecture and Technical Documentation)**
+
+<aside>
+
+**🤔 이 섹션은 왜 필요한가요?**
+
+- 프로젝트를 어떻게 구현할 것인지 구체적인 기술 계획을 담습니다.
+- API 명세, 데이터베이스 스키마(ERD), 시스템 구조, 사용 기술 등을 명시하여 개발자들이 참조할 수 있도록 합니다.
+- 기술적인 결정과 그 근거를 기록하여 추후 유지보수나 변경 시 참고 자료로 활용됩니다.
+</aside>
+
+## **데이터베이스 스키마 (ERD)**
+
+plan table
+
+![image (10)](https://github.com/user-attachments/assets/35f3f310-6b51-48ba-93f4-9b0d8f316e8f)
+
+
+DDL
+
+```sql
+-- Plan Table
+-- Stores plans created by members
+
+CREATE TABLE `plan` (
+    `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT 'Primary key, auto-incremented plan ID',
+    `member_id` BIGINT NOT NULL COMMENT 'Foreign key referencing the member who created the plan',
+    `title` VARCHAR(100) NOT NULL COMMENT 'Title of the plan',
+    `type` VARCHAR(20) NOT NULL COMMENT 'Type of plan (e.g., study, exercise, reading)',
+    `start_date` DATE NOT NULL COMMENT 'Plan start date',
+    `end_date` DATE NOT NULL COMMENT 'Plan end date',
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'Timestamp of plan creation',
+    `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT 'Timestamp of last update',
+    `deleted_at` TIMESTAMP NULL DEFAULT NULL COMMENT 'Soft delete timestamp',
+
+    -- Constraints
+    CONSTRAINT `PK_PLAN` PRIMARY KEY (`id`),
+    CONSTRAINT `FK_MEMBER_TO_PLAN` FOREIGN KEY (`member_id`) REFERENCES `member` (`id`)
+);
+
+-- Indexes
+-- deleted_at → to efficiently filter out soft-deleted plans
+CREATE INDEX `IDX_PLAN_DELETED_AT` ON `plan` (`deleted_at`);
+-- member_id → to quickly retrieve all plans belonging to a specific member
+CREATE INDEX `IDX_PLAN_MEMBER_ID` ON `plan` (`member_id`);
+```
+
+## API 명세 (API Specifications)  
+참고:[API 설계](https://www.notion.so/API-1d1177047bee80348377f9745ae24418?pvs=21)
+
+개인 스케줄과 동일하게 관리됩니다. 다만 `POST /user/schedules`, `PATCH /user/schedules/{id}`의 response에서 is_ai_recommended=true로 반환됩니다. 
+
+
+[[Schedule 테크 스펙](https://www.notion.so/Schedule-1de177047bee80268ecee8a301fcf30e?pvs=21)](https://www.notion.so/Schedule-1de177047bee80268ecee8a301fcf30e?pvs=21) 참고
+
+### `POST /user/chats` : 챗봇과의 대화 요청 전송
+
+- **권한**: JWT access token으로 사용자 인증
+
+구현 상세: 
+
+- **처리 로직:**
+    1. **Access Token 인증**
+    2. **요청값 유효성 검사**
+        - message 필수, 길이 제한 등
+    3. **AI 서버로 POST 요청 전송**
+        - `POST /ai/user/chats`
+        - 전달값: 사용자 ID, message
+    - **AI 서버로부터 응답 수신**
+        - bot_reply 텍스트 수신
+    1. **응답 반환**
+- 트랜잭션 처리:
+    
+    BE에서는 별도의 트랜잭션 처리가 필요 없음
+    
+    모든 저장 및 응답 생성은 AI 서버에서 수행되므로 BE는 단순 프록시 역할을 함
+    
+
+### `GET /user/chats` : 챗봇 대화 내용 조회
+
+- **권한**: JWT access token으로 사용자 인증
+
+구현 상세: 
+
+- **처리 로직:**
+    1. Access Token 인증
+    2. 사용자의 해당 프로젝트 접근 권한 확인
+    3. AI 서버에 GET 요청 전송
+        - 예: `GET /ai/user/chats`
+    4. AI 서버로부터 대화 목록 수신
+    5. 응답 형태로 가공하여 반환
+
+## **사용 기술 (Optional)**
+
+<aside>
+
+**🤔 이 섹션은 왜 필요한가요?**
+
+- 설계 및 기술자료에서 구현하는데 추가적으로 필요한 기술들을 명시합니다.
+</aside>
+
+## **이외 고려사항들 (Other Considerations) (Optional)**
+
+<aside>
+
+**🤔 이 섹션은 왜 필요한가요?**
+
+- 주요 설계 외에 추가적으로 고민했거나, 특별히 주의해야 할 점, 혹은 내린 결정의 배경 등을 기록합니다.
+- 성능, 보안, 확장성, 장애 대응 등 다양한 측면에서의 고려사항을 담을 수 있습니다.
+</aside>
+
+## **함께 논의하고 싶은 내용 (Open Questions) (Optional)**
+
+<aside>
+
+**🤔 이 섹션은 왜 필요한가요?**
+
+- 설계나 구현 과정에서 아직 결정되지 않았거나, 다른 팀/동료의 의견이 필요한 부분을 명시합니다.
+- 협업을 촉진하고, 기술적인 결정에 대한 합의를 이끌어내는 데 도움을 줍니다.
+</aside>
+
+## **용어 정의 (Glossary) (Optional)**
+
+<aside>
+
+**🤔 이 섹션은 왜 필요한가요?**
+
+- 프로젝트 내에서 사용되는 특정 용어, 약어, 상태 값 등의 의미를 명확히 정의합니다.
+- 팀원 간의 오해를 줄이고 원활한 의사소통을 돕습니다.
+</aside>
