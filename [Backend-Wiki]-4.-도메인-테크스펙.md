@@ -875,7 +875,7 @@ db 인덱싱을 사용하는 것을 고려했나요?
 - 협업을 촉진하고, 기술적인 결정에 대한 합의를 이끌어내는 데 도움을 줍니다.
 </aside>
 
-# **용어 정의 (Glossary) (Optional)**
+## **용어 정의 (Glossary) (Optional)**
 
 <aside>
 
@@ -886,3 +886,417 @@ db 인덱싱을 사용하는 것을 고려했나요?
 </aside>
 
 프로젝트 관리자 == 프로젝트 생성한 사람 == 프로젝트 스케줄 등록할 수 있는 사람 == 프로젝트 스케줄 수정, 삭제할 수 있는 사람
+
+
+# Project 테크 스펙
+## **배경 (Background)**
+
+version1:
+
+개인 프로젝트만 가능
+
+version2+: 
+
+프로젝트 생성 시 팀원 초대, 색상 지정
+
+프로젝트 생성 시 역할 지정: 각 멤버의 포지션(역할)을 지정하여 팀 내 책임과 역할을 명확히 합니다.
+
+## **목표가 아닌 것 (Non-goals) (Optional)**
+
+<aside>
+
+**🤔 이 섹션은 왜 필요한가요?**
+
+- 프로젝트의 범위를 명확히 합니다. "이번에는 여기까지 한다"를 정의하여, 관련 있지만 이번 범위에 포함되지 않는 내용을 명시합니다.
+- 프로젝트가 불필요하게 커지는 것을 방지하고, 핵심 목표에 집중하도록 돕습니다.
+</aside>
+
+## **설계 및 기술 자료 (Architecture and Technical Documentation)**
+
+<aside>
+
+**🤔 이 섹션은 왜 필요한가요?**
+
+- 프로젝트를 어떻게 구현할 것인지 구체적인 기술 계획을 담습니다.
+- API 명세, 데이터베이스 스키마(ERD), 시스템 구조, 사용 기술 등을 명시하여 개발자들이 참조할 수 있도록 합니다.
+- 기술적인 결정과 그 근거를 기록하여 추후 유지보수나 변경 시 참고 자료로 활용됩니다.
+</aside>
+
+## **데이터베이스 스키마 (ERD)**
+
+project table
+
+![image (7)](https://github.com/user-attachments/assets/19d55d3b-cd9c-4781-aa3d-b8d579ba67f1)
+
+DDL
+
+```java
+-- Project Table
+-- Stores projects created by members
+
+CREATE TABLE `project` (
+    `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT 'Primary key, auto-incremented project ID',
+    `member_id` BIGINT NOT NULL COMMENT 'Foreign key referencing the creator of the project',
+    `title` VARCHAR(15) NOT NULL COMMENT 'Project title',
+    `color` VARCHAR(15) NOT NULL COMMENT 'Color tag for project UI',
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'Timestamp of creation',
+    `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT 'Timestamp of last update',
+    `deleted_at` TIMESTAMP NULL DEFAULT NULL COMMENT 'Soft delete timestamp',
+
+    -- Constraints
+    CONSTRAINT `PK_PROJECT` PRIMARY KEY (`id`),
+    CONSTRAINT `FK_MEMBER_TO_PROJECT` FOREIGN KEY (`member_id`) REFERENCES `member` (`id`)
+);
+
+-- Indexes
+-- member_id → to quickly retrieve all projects created by a specific member
+CREATE INDEX `IDX_PROJECT_MEMBER_ID` ON `project` (`member_id`);
+-- deleted_at → to filter out soft-deleted projects
+CREATE INDEX `IDX_PROJECT_DELETED_AT` ON `project` (`deleted_at`);
+
+```
+
+project_member table
+
+![image (6)](https://github.com/user-attachments/assets/17fe6d3d-4f57-4a60-be5d-9af7e65eca4a)
+
+DDL
+
+```java
+-- Project Member Table
+-- Maps members to projects with their position and role
+
+CREATE TABLE `project_member` (
+    `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT 'Primary key, auto-incremented',
+    `project_id` BIGINT NOT NULL COMMENT 'Foreign key to the project',
+    `member_id` BIGINT NOT NULL COMMENT 'Foreign key to the member',
+    `position` VARCHAR(15) NOT NULL COMMENT 'Member’s position (e.g. developer, designer)',
+    `role` VARCHAR(15) NOT NULL COMMENT 'Defines if the member is a project admin',
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'Timestamp of creation',
+    `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT 'Timestamp of last update',
+    `deleted_at` TIMESTAMP NULL DEFAULT NULL COMMENT 'Soft delete timestamp',
+
+    -- Constraints
+    CONSTRAINT `PK_PROJECT_MEMBER` PRIMARY KEY (`id`),
+    CONSTRAINT `FK_PROJECT_TO_PROJECT_MEMBER` FOREIGN KEY (`project_id`) REFERENCES `project` (`id`),
+    CONSTRAINT `FK_MEMBER_TO_PROJECT_MEMBER` FOREIGN KEY (`member_id`) REFERENCES `member` (`id`)
+);
+
+-- Indexes
+-- member_id → to find all projects a user is part of
+CREATE INDEX `IDX_PROJECT_MEMBER_MEMBER_ID` ON `project_member` (`member_id`);
+-- position → useful if querying by member role/position within the project (e.g., filtering all "manager" roles)
+CREATE INDEX `IDX_PROJECT_MEMBER_POSITION` ON `project_member` (`position`);
+-- deleted_at → for filtering out soft-deleted memberships
+CREATE INDEX `IDX_PROJECT_MEMBER_DELETED_AT` ON `project_member` (`deleted_at`);
+
+```
+
+## API 명세 (API Specifications)  
+참고: [API 설계](https://www.notion.so/API-1d1177047bee80348377f9745ae24418?pvs=21)
+
+## 프로젝트 관련 엔드포인트
+
+### `POST /projects` : 새로운 프로젝트 생성
+
+**권한:** JWT access token으로 사용자 인증
+
+**구현 상세:**
+
+- **처리 로직:**
+    1. **Access Token 인증**
+        - 요청 헤더에서 `Authorization: Bearer {access_token}` 값을 추출하여 사용자 인증
+        - `@AuthenticationPrincipal` 또는 `SecurityContextHolder`에서 로그인한 사용자 정보 조회
+    2. **요청값 검증**
+        - `added_members` 배열과 로그인 사용자 포함 총 인원이 8명 이하인지 확인
+            
+            `added_members.size + 1 <= 8` 로 검사
+            
+            → 초과 시 `400 Bad Request`
+            
+        - **로그인 사용자는 요청에서 제외되어도 자동으로 추가됨**
+            
+            → 그러므로 `added_members`에는 없어도 됨.
+            
+            단, **2명 이상일 경우**엔 로그인 사용자도 `position`을 반드시 제공해야 함. → 누락되면`400 Bad Request`
+            
+        - 각 멤버의 `nickname`에 해당하는 사용자가 실제 존재하는지 확인 (`memberRepository.existsByNicknameAndDeletedAtIsNull`)
+            
+            → 존재하지 않으면 `400 Bad Request`
+            
+        - `added_members`가 빈 배열이 아니라면(전체 인원이 2명 이상이라면) 로그인 사용자의 position 도 필수값으로 검증해야 함.
+        - 멤버의 `position` 필드가 비어 있거나 null이면→ `400 Bad Request`
+    3. **프로젝트 생성**
+        - `projectRepository.save(...)`를 통해 프로젝트 엔티티 생성
+        - 색상(`color`), 역할(`position`) 등은 값이 주어졌을 때만 설정 (현재는 선택 필드)
+    4. **Project-Member 관계 저장**
+        - 생성자 포함, 모든 멤버를 `ProjectMember` 엔티티로 저장 (`projectMemberRepository.saveAll(...)`)
+        - 각 멤버별로 프로젝트 내 역할(position)도 함께 저장
+    5. **AI 서버에 Wiki 전송**
+        - BE 내부적으로 `aiService.saveProjectWiki(projectId, wikiDto)` 로
+            
+            `POST /ai/projects/wiki` 호출
+            
+        - wiki 저장 응답은 project 생성 응답에 포함하지 않고 단순 성공 여부만 체크함
+    6. **알림 전송** 
+        - 생성자를 제외한 초대된 멤버들에게 알림 전송 (`notificationService.sendProjectInvite(memberId, projectId)` 형태로)
+        - 알림 전송은 내부 Notification API 호출 → 추후 MQ 방식으로 구성
+    7. **응답 반환**
+        - 프로젝트가 정상 생성되면 `201 Created` + 메시지 `"project_created"` 반환
+
+**트랜잭션 처리:**
+
+- 프로젝트 생성, 멤버 저장, 알림 전송 등은 모두 하나의 트랜잭션으로 묶어서 처리
+    - 하나라도 실패하면 전체 롤백 (`@Transactional` 사용)
+- Wiki 저장은 AI 서버로의 네트워크 호출이므로 DB 트랜잭션과는 별도 처리 (네트워크 실패 시 전체 프로젝트 생성은 롤백되지 않음)
+
+### `GET /projects` : 로그인한 사용자가 속한 프로젝트 목록 조회
+
+**권한:** JWT access token으로 사용자 인증
+
+**구현 상세:**
+
+- **처리 로직:**
+    1. **Access Token 인증**
+        - `Authorization: Bearer {access_token}`에서 토큰 추출
+        - `@AuthenticationPrincipal` 또는 `SecurityContextHolder`를 통해 로그인한 사용자의 이메일 또는 식별자 조회
+    2. **사용자 조회**
+        - `memberRepository.findByEmailAndDeletedAtIsNull(email)`로 사용자 조회
+        - 존재하지 않거나 탈퇴된 사용자인 경우 → `403 Unauthorized`
+    3. **참여한 프로젝트 조회**
+        - `projectMemberRepository.findByMemberId(memberId)`를 통해 사용자가 참여한 프로젝트 목록 조회
+        - soft delete된 프로젝트 제외 (`project.deletedAt is null` 만 조회)
+    4. **프로젝트별 정보 구성**
+        - 각 프로젝트에 속한 멤버 리스트 조회 (프로필 이미지, 닉네임 포함)
+        - 로그인한 사용자를 포함한 전체 멤버 정보를 구성하여 응답 객체로 매핑
+    5. **응답 반환**
+        - 프로젝트 목록과 각 프로젝트별 멤버 리스트 포함
+        - 응답 형태: `200 OK`, message: `"project_list"`, data: 프로젝트 배열
+
+### `GET /projects/{project_id}`: 특정 프로젝트의 상세 정보 조회
+
+**권한:** JWT access token으로 사용자 인증, **프로젝트 작성자**만 조회 가능
+
+**구현 상세:**
+
+- **처리 로직:**
+    1. **Access Token 인증**
+        - 요청 헤더에서 `Authorization: Bearer {access_token}` 추출
+        - `@AuthenticationPrincipal` 또는 `SecurityContextHolder`를 사용해 로그인 사용자 정보 조회
+    2. **로그인 사용자 조회**
+        - `memberRepository.findByEmailAndDeletedAtIsNull(email)`로 사용자 조회
+        - 없으면 `403 Unauthorized`
+    3. **프로젝트 존재 여부 확인**
+        - `projectRepository.findByIdAndDeletedAtIsNull(projectId)`로 프로젝트 조회
+        - 없으면 `400 Bad Request`
+    4. **작성자 권한 검증**
+        - 조회된 프로젝트의 작성자(`project.createdBy`)와 로그인 사용자 ID 비교
+        - 불일치 시 403 Forbidden
+    5. **프로젝트 멤버 정보 조회**
+        - `projectMemberRepository.findByProjectId(projectId)`로 멤버 리스트 조회
+        - 각 멤버의 닉네임, 프로필 이미지, 포지션을 포함
+    6. wiki 정보 조회
+        - 내부 API (`GET /projects/{project_id}/wiki`) 호출하여 wiki 정보도 함께 가져와 응답 데이터에 포함
+    7. **응답 객체 구성, 반환**
+        - 프로젝트 제목, 프로젝트 멤버 리스트 포함한 DTO 생성
+        - `200 OK`  + 메시지 `"project_fetched"`와 함께 프로젝트 정보 목록 반환
+
+### `PATCH /projects/{project_id}`: 프로젝트 정보 수정
+
+**권한:** JWT access token으로 사용자 인증, **프로젝트 작성자만 수정 가능**
+
+**구현 상세:**
+
+- **처리 로직:**
+    1. **Access Token 인증**
+        - 요청 헤더에서 `Authorization: Bearer {access_token}` 추출
+        - `@AuthenticationPrincipal` 또는 `SecurityContextHolder`를 통해 로그인한 사용자 정보 조회
+    2. **로그인 사용자 및 프로젝트 조회**
+        - `memberRepository.findByEmailAndDeletedAtIsNull(email)` → 사용자 조회
+        - `projectRepository.findByIdAndDeletedAtIsNull(projectId)` → 프로젝트 존재 확인
+        - 로그인한 사용자가 해당 프로젝트의 작성자인지 확인 (project.member_id와 일치하는지 확인)
+            
+            → 아니면 `403 Forbidden`
+            
+    3. **요청값 유효성 검증**
+        - `title`이 비어있을 경우 → `400 Bad Request`
+        - `members` 총 인원이 8명을 초과할 경우 → `400 Bad Request`
+        - 모든 `member_id`가 유효한 사용자여야 함 → 존재하지 않으면 `400`
+        - 모든 멤버의 `position` 필드가 비어있으면 안 됨
+        - 로그인 사용자가 멤버 목록에 포함되어야 함
+        - 필요시 기존 멤버에서 제외된 인원은 `projectMember`에서 soft delete 처리
+    4. **프로젝트 정보 수정**
+        - `title`, `color`, `position` 등의 필드를 업데이트 후 `projectRepository.save(...)`
+    5. **멤버 업데이트 처리**
+        - 기존 `projectMember` 목록과 비교하여:
+            - 새로 추가된 멤버는 추가 저장
+            - 제거된 멤버는 soft delete 처리 또는 제외
+        - 로그인 사용자의 `position`도 함께 갱신
+    6. **Wiki 수정 요청**
+        - 요청 바디에 `wiki` 필드가 존재할 경우:
+            - 내부적으로 `aiService.updateProjectWiki(projectId, wikiDto)` 호출
+            - 실제 호출은 `PATCH /projects/{project_id}/wiki` 내부 API로 진행됨
+            - wiki 저장 성공 여부만 확인 (실패 시 rollback 또는 에러 처리 가능)
+    7. **응답 반환**
+        - 성공 시 `200 OK` + `"project_updated"` 메시지와 함께 수정된 프로젝트 정보 반환
+- **트랜잭션 처리:**
+    - 프로젝트 수정, 알림 전송 등은 모두 하나의 트랜잭션으로 묶어서 처리
+    - 하나라도 실패하면 전체 롤백 (`@Transactional` 사용)
+    - Wiki 수정은 AI 서버로의 네트워크 호출이므로 DB 트랜잭션과는 별도 처리 (네트워크 실패 시 전체 프로젝트 생성은 롤백되지 않음)
+
+### `DELETE /projects/{project_id}`: 프로젝트 삭제
+
+**권한:** JWT access token으로 사용자 인증, **프로젝트 생성자만 삭제 가능**
+
+**구현 상세:**
+
+- **처리 로직:**
+    1. **Access Token 인증**
+        - 요청 헤더에서 `Authorization: Bearer {access_token}` 값을 추출하여 사용자 인증
+        - `@AuthenticationPrincipal` 또는 `SecurityContextHolder`를 통해 로그인 사용자 정보 확인
+    2. **프로젝트 및 권한 검증**
+        - `projectRepository.findByIdAndDeletedAtIsNull(projectId)`로 프로젝트 존재 여부 확인
+        - 프로젝트 생성자와 현재 로그인 사용자가 일치하는지 확인
+        → 일치하지 않으면 `403 Forbidden`
+    3. **프로젝트 소프트 삭제 처리**
+        - 프로젝트의 `deletedAt` 필드를 현재 시간으로 설정하여 소프트 딜리트
+        - 관련된 `ProjectMember`, 일정 등 연관 데이터도 함께 처리 (필요 시 cascade or 별도 soft-delete 처리)
+    4. **알림 전송**
+        - 프로젝트 구성원 전체에게 **삭제 알림 전송 이벤트 발행**
+        - 메시지 큐 또는 내부 Notification API 사용 (`notificationService.sendProjectDeleted(...)` 등)
+    5. **응답 반환**
+        - 삭제 성공 시 `204 No Content` 응답 반환 (본문 없음)
+- **트랜잭션 처리:**
+    - 프로젝트 삭제, 알림 전송 등은 모두 하나의 트랜잭션으로 묶어서 처리, 하나라도 실패하면 전체 롤백 (`@Transactional` 사용)
+    
+
+<aside> 
+
+Wiki 관련 처리를 담당하는 backend에서 내부 api들 
+
+(`POST /projects/{project_id}/wiki`, `GET /projects/{project_id}/wiki`, `PATCH /projects/{project_id}/wiki`)
+
+</aside>
+
+### `POST /projects/{project_id}/wiki` : 프로젝트 Wiki 최초 생성
+
+**권한:** JWT access token으로 사용자 인증, **프로젝트 생성자만 가능**
+
+**구현 상세:**
+
+- **처리 로직:**
+    1. **Access Token 인증**
+        - `Authorization` 헤더에서 토큰 추출 → 사용자 인증
+        - `@AuthenticationPrincipal` 또는 `SecurityContextHolder` 사용해 사용자 정보 조회
+    2. **프로젝트 검증**
+        - `projectRepository.findByIdAndDeletedAtIsNull(...)` 호출하여 프로젝트 유효성 확인
+        - 생성자와 요청자 일치 여부 검증 → 불일치 시 `403 Forbidden`
+    3. **AI 서버에 Wiki 생성 요청**
+        - `aiService.createProjectWiki(projectId, wikiDto)` 호출
+        - 요청값 예시:
+            
+            ```json
+            {
+              "project_id": 1,
+              "content": "프로젝트 개요...",
+              "created_at": "2025-04-26T10:00:00"
+            }
+            ```
+            
+    4. **응답 처리**
+        - AI 서버 응답이 성공이면 `201 Created` 반환
+        - 실패 시 적절한 예외 처리 및 에러 응답
+
+### `GET /projects/{project_id}/wiki` : 프로젝트 Wiki 조회
+
+**권한:** JWT access token으로 사용자 인증, **프로젝트 생성자만 가능**
+
+**구현 상세:**
+
+- **처리 로직:**
+    1. **Access Token 인증 및 사용자 정보 조회**
+    2. **프로젝트 접근 권한 검증**
+        - 프로젝트 존재 및 생성자 여부 확인
+    3. **AI 서버에서 Wiki 조회**
+        - `aiService.getProjectWiki(projectId)` 호출
+        - 응답값 예시:
+            
+            ```json
+            {
+              "content": "프로젝트 개요...",
+              "created_at": "2025-04-26T10:00:00"
+            }
+            
+            ```
+            
+    4. **결과 반환**
+        - `200 OK` + wiki 데이터 반환
+
+### `PATCH /projects/{project_id}/wiki` : 프로젝트 Wiki 수정
+
+**권한:** JWT access token으로 사용자 인증, **프로젝트 생성자만 가능**
+
+**구현 상세:**
+
+- **처리 로직:**
+    1. **Access Token 인증 및 사용자 정보 조회**
+    2. **프로젝트 접근 권한 검증**
+    3. **AI 서버로 수정 요청 전달**
+        - `aiService.updateProjectWiki(projectId, wikiDto)` 호출
+        - 요청값 예시:
+            
+            ```json
+            {
+              "content": "수정된 위키 내용...",
+              "updated_at": "2025-04-26T11:00:00"
+            }
+            
+            ```
+            
+    4. **결과 처리**
+        - AI 서버 응답을 기반으로 `200 OK` 또는 예외 처리
+
+## **사용 기술 (Optional)**
+
+<aside>
+
+**🤔 이 섹션은 왜 필요한가요?**
+
+- 설계 및 기술자료에서 구현하는데 추가적으로 필요한 기술들을 명시합니다.
+</aside>
+
+## **이외 고려사항들 (Other Considerations) (Optional)**
+
+<aside>
+
+**🤔 이 섹션은 왜 필요한가요?**
+
+- 주요 설계 외에 추가적으로 고민했거나, 특별히 주의해야 할 점, 혹은 내린 결정의 배경 등을 기록합니다.
+- 성능, 보안, 확장성, 장애 대응 등 다양한 측면에서의 고려사항을 담을 수 있습니다.
+</aside>
+
+인덱스를 사용하는 것을 고려했나요?
+페이지네이션을 고려했나요?
+
+## **함께 논의하고 싶은 내용 (Open Questions) (Optional)**
+
+<aside>
+
+**🤔 이 섹션은 왜 필요한가요?**
+
+- 설계나 구현 과정에서 아직 결정되지 않았거나, 다른 팀/동료의 의견이 필요한 부분을 명시합니다.
+- 협업을 촉진하고, 기술적인 결정에 대한 합의를 이끌어내는 데 도움을 줍니다.
+</aside>
+
+wiki 저장 실패해도 프로젝트 생성은 성공으로 처리할지, 아니면 실패로 반환할지 정책에 따라 Optional 처리
+
+## **용어 정의 (Glossary) (Optional)**
+
+<aside>
+
+**🤔 이 섹션은 왜 필요한가요?**
+
+- 프로젝트 내에서 사용되는 특정 용어, 약어, 상태 값 등의 의미를 명확히 정의합니다.
+- 팀원 간의 오해를 줄이고 원활한 의사소통을 돕습니다.
+</aside>
+
