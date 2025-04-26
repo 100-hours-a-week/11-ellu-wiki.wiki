@@ -1300,3 +1300,244 @@ wiki 저장 실패해도 프로젝트 생성은 성공으로 처리할지, 아�
 - 팀원 간의 오해를 줄이고 원활한 의사소통을 돕습니다.
 </aside>
 
+# Notification 테크 스펙
+## **배경 (Background)**
+
+알림 기능은 version2+부터 추가될 기능입니다.
+
+사용 사례: 프로젝트 초대(및 수락/거절), 프로젝트 스케줄 추가/변경/삭제
+
+## **목표가 아닌 것 (Non-goals) (Optional)**
+
+<aside>
+
+**🤔 이 섹션은 왜 필요한가요?**
+
+- 프로젝트의 범위를 명확히 합니다. "이번에는 여기까지 한다"를 정의하여, 관련 있지만 이번 범위에 포함되지 않는 내용을 명시합니다.
+- 프로젝트가 불필요하게 커지는 것을 방지하고, 핵심 목표에 집중하도록 돕습니다.
+</aside>
+
+현재는 푸시 알림을 구현할 계획은 없습니다.
+
+## **설계 및 기술 자료 (Architecture and Technical Documentation)**
+
+<aside>
+
+**🤔 이 섹션은 왜 필요한가요?**
+
+- 프로젝트를 어떻게 구현할 것인지 구체적인 기술 계획을 담습니다.
+- API 명세, 데이터베이스 스키마(ERD), 시스템 구조, 사용 기술 등을 명시하여 개발자들이 참조할 수 있도록 합니다.
+- 기술적인 결정과 그 근거를 기록하여 추후 유지보수나 변경 시 참고 자료로 활용됩니다.
+</aside>
+
+## **데이터베이스 스키마 (ERD)**
+
+notification table
+
+![image (8)](https://github.com/user-attachments/assets/72a1a347-aa81-4d54-8b57-389e647f916a)
+
+
+DDL
+
+```sql
+-- Notification Table
+-- Stores notifications sent to users
+
+CREATE TABLE `notification` (
+    `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT 'Primary key, auto-incremented notification ID',
+    `sender_id` BIGINT NOT NULL COMMENT 'Foreign key referencing the sender of the notification',
+    `receiver_id` BIGINT NOT NULL COMMENT 'Foreign key referencing the receiver of the notification',
+    `project_id` BIGINT NOT NULL COMMENT 'Foreign key referencing the project',
+    `template_id` BIGINT NOT NULL COMMENT 'Foreign key referencing the notification template',
+    `type` VARCHAR(20) NOT NULL COMMENT 'Notification type (e.g., PROJECT_INVITE, PROJECT_REMOVED)',
+    `payload` JSON NULL COMMENT 'Additional information required for the notification (e.g., time, title)',
+    `is_processed` BOOLEAN NULL COMMENT 'Indicates if the notification has been processed (NULL for non-invite notifications)',
+    `invite_status` VARCHAR(20) NULL COMMENT 'Status of the invitation if applicable (e.g., PENDING, ACCEPTED, REJECTED)',
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'Timestamp of creation',
+    `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT 'Timestamp of last update',
+    `deleted_at` TIMESTAMP NULL DEFAULT NULL COMMENT 'Soft delete timestamp',
+
+    -- Constraints
+    CONSTRAINT `PK_NOTIFICATION` PRIMARY KEY (`id`),
+    CONSTRAINT `FK_MEMBER_TO_NOTIFICATION_1` FOREIGN KEY (`sender_id`) REFERENCES `member` (`id`),
+    CONSTRAINT `FK_MEMBER_TO_NOTIFICATION_2` FOREIGN KEY (`receiver_id`) REFERENCES `member` (`id`),
+    CONSTRAINT `FK_PROJECT_TO_NOTIFICATION` FOREIGN KEY (`project_id`) REFERENCES `project` (`id`),
+    CONSTRAINT `FK_NOTIFICATION_TEMPLATE_TO_NOTIFICATION` FOREIGN KEY (`template_id`) REFERENCES `notification_template` (`id`)
+);
+
+-- Indexes
+-- type → to efficiently query notifications based on type (e.g., invite, schedule)
+CREATE INDEX `IDX_NOTIFICATION_TYPE` ON `notification` (`type`);
+-- deleted_at → for filtering out soft-deleted notifications
+CREATE INDEX `IDX_NOTIFICATION_DELETED_AT` ON `notification` (`deleted_at`);
+-- is_processed → to track if notifications have been processed
+CREATE INDEX `IDX_NOTIFICATION_IS_PROCESSED` ON `notification` (`is_processed`);
+-- invite_status → to filter notifications related to invitation status
+CREATE INDEX `IDX_NOTIFICATION_INVITE_STATUS` ON `notification` (`invite_status`);
+
+```
+
+notification_template table
+
+![image (9)](https://github.com/user-attachments/assets/1ac65d8b-ecaa-4fa5-aec6-e96047f54484)
+
+
+DDL
+
+```sql
+-- Notification Template Table
+-- Stores predefined notification templates
+
+CREATE TABLE `notification_template` (
+    `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT 'Primary key, auto-incremented template ID',
+    `template` TEXT NOT NULL COMMENT 'The template content, e.g., "{start_time}부터 예정된 {title}이 삭제되었습니다."',
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'Timestamp of template creation',
+
+    -- Constraints
+    CONSTRAINT `PK_NOTIFICATION_TEMPLATE` PRIMARY KEY (`id`)
+);
+
+-- Indexes
+-- created_at → to efficiently query templates based on their creation date
+CREATE INDEX `IDX_NOTIFICATION_TEMPLATE_CREATED_AT` ON `notification_template` (`created_at`);
+-- template → if you frequently search by the template text
+CREATE INDEX `IDX_NOTIFICATION_TEMPLATE_TEMPLATE` ON `notification_template` (`template`);
+```
+
+## API 명세 (API Specifications)  
+참고: [API 설계](https://www.notion.so/API-1d1177047bee80348377f9745ae24418?pvs=21)
+
+### `GET /notifications`: 사용자의 알림 목록을 조회
+
+**권한:** JWT access token으로 사용자 인증
+
+**구현 상세:**
+
+- **처리 로직:**
+    1. **Access Token 인증**
+        - 요청 헤더에서 `Authorization: Bearer {access_token}` 값을 추출하여 사용자 인증
+        - `@AuthenticationPrincipal` 또는 `SecurityContextHolder`에서 로그인한 사용자 정보 조회
+        - 사용자가 인증되지 않았거나 알림에 접근할 권한이 없는 경우 → `403 Forbidden`
+    2. **알림 목록 조회**
+        - `notificationRepository.findByUserIdAndDeletedAtIsNull(userId)`를 호출하여 해당 사용자에게 전송된 알림 목록 조회
+        - `is_processed`가 `false`인 알림만 조회
+        - 조회된 알림에서 하루 이상 지난 초대 알림은 제외 (매일 새벽 2시에 삭제 작업 수행)
+    3. **알림 응답**
+        - 알림 목록을 `200 OK`로 반환
+        - 예시 응답:
+            
+            ```json
+            {
+              "message": "notifications_fetched",
+              "data": [
+                {
+                  "notification_id": 101,
+                  "project_id": 12,
+                  "sender_nickname": "elon",
+                  "message": "Looper 프로젝트에 초대되었습니다.",
+                  "is_processed": false,
+                  "invite_status": "pending",
+                  "created_at": "2025-04-08T10:24:00"
+                },
+                {
+                  "notification_id": 102,
+                  "project_id": 13,
+                  "sender_nickname": "bob",
+                  "message": "2025년 4월 1일에 예정되었던 Networking Day가 취소되었습니다.",
+                  "created_at": "2025-04-07T18:10:00"
+                }
+              ]
+            }
+            
+            ```
+            
+    4. **삭제 처리**
+        - 초대 알림이 아니고 하루 이상 지난 알림은 삭제 처리 (매일 새벽 2시에 자동 삭제)
+    5. **예외 처리**
+        - `400 Bad Request`: 잘못된 요청 형식 (잘못된 파라미터 등)
+
+### `PATCH /notifications/{notification_id}`: 알림 처리 상태를 업데이트
+
+**권한:** JWT access token으로 사용자 인증
+
+**구현 상세:**
+
+- **처리 로직:**
+    1. **Access Token 인증**
+        - 요청 헤더에서 `Authorization: Bearer {access_token}` 값을 추출하여 사용자 인증
+        - `@AuthenticationPrincipal` 또는 `SecurityContextHolder`에서 로그인한 사용자 정보 조회
+    2. **알림 존재 여부 확인**
+        - `notificationRepository.findById(notificationId)`를 호출하여 알림이 존재하는지 확인
+        - 존재하지 않으면 `400 Bad Request` 또는 `404 Not Found` 반환
+    3. **알림 상태 업데이트**
+        - 알림 상태(`is_processed`)를 `true`로 업데이트하여 해당 알림이 처리되었음을 표시
+        - 예시:
+            
+            ```json
+            {
+              "notification_id": 12,
+              "project_id": 12,
+              "sender_nickname": "elon",
+              "message": "'OO프로젝트'에 초대되었습니다.",
+              "is_processed": true,
+              "invite_status": "pending",
+              "created_at": "2025-04-09T12:00:00"
+            }
+            
+            ```
+            
+        - `notificationRepository.save(notification)`를 통해 상태 변경을 저장
+    4. **응답 반환**
+        - 상태 업데이트 후 `200 OK`로 응답
+        - 알림의 최종 상태를 반환
+    5. **예외 처리**
+        - `400 Bad Request`: 잘못된 알림 ID 요청
+        - `403 Forbidden`: 사용자가 인증되지 않았거나 알림을 처리할 권한이 없는 경우
+
+### 트랜잭션 관리
+
+- **알림 조회 및 상태 업데이트 시 트랜잭션 관리:**
+    - 알림을 조회하거나 처리 상태를 업데이트하는 로직은 **단일 트랜잭션** 내에서 처리되어야 합니다.
+    - 예를 들어, 알림 상태를 변경하는 `PATCH` 요청 시, `notificationRepository.save(notification)` 호출 전에 트랜잭션이 활성화되어야 하며, 오류가 발생하면 전체 트랜잭션이 롤백됩니다.
+    - Spring의 `@Transactional` 어노테이션을 사용하여 트랜잭션을 처리합니다.
+
+## **사용 기술 (Optional)**
+
+<aside>
+
+**🤔 이 섹션은 왜 필요한가요?**
+
+- 설계 및 기술자료에서 구현하는데 추가적으로 필요한 기술들을 명시합니다.
+</aside>
+
+Kafka
+
+## **이외 고려사항들 (Other Considerations) (Optional)**
+
+<aside>
+
+**🤔 이 섹션은 왜 필요한가요?**
+
+- 주요 설계 외에 추가적으로 고민했거나, 특별히 주의해야 할 점, 혹은 내린 결정의 배경 등을 기록합니다.
+- 성능, 보안, 확장성, 장애 대응 등 다양한 측면에서의 고려사항을 담을 수 있습니다.
+</aside>
+
+## **함께 논의하고 싶은 내용 (Open Questions) (Optional)**
+
+<aside>
+
+**🤔 이 섹션은 왜 필요한가요?**
+
+- 설계나 구현 과정에서 아직 결정되지 않았거나, 다른 팀/동료의 의견이 필요한 부분을 명시합니다.
+- 협업을 촉진하고, 기술적인 결정에 대한 합의를 이끌어내는 데 도움을 줍니다.
+</aside>
+
+## **용어 정의 (Glossary) (Optional)**
+
+<aside>
+
+**🤔 이 섹션은 왜 필요한가요?**
+
+- 프로젝트 내에서 사용되는 특정 용어, 약어, 상태 값 등의 의미를 명확히 정의합니다.
+- 팀원 간의 오해를 줄이고 원활한 의사소통을 돕습니다.
+</aside>
