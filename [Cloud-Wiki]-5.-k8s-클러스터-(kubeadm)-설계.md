@@ -337,14 +337,14 @@ helm repo update
 
 **Prometheus Helm 차트 Pull**
 ```bash
-helm pull prometheus-community/kube-prometheus-stack --version $prometheus_operator_version --untar
+helm pull prometheus-community/kube-prometheus-stack --version $prometheus_operator_version
 ```
 **Grafana(Loki, Promtail) Helm 차트 Pull**
 ```bash
-helm pull grafana/loki --version $loki_version --untar
+helm pull grafana/loki --version $loki_version
 ```
 ```bash
-helm pull grafana/promtail --version $promtail_version --untar
+helm pull grafana/promtail --version $promtail_version
 ```
 
 **차트 Install**
