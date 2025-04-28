@@ -63,12 +63,13 @@
 - Cloud Revision/Logs: GCP 통합 로깅
 
 ### 데이터 흐름 (Grafana(Loki Promtail)/Prometheus)
+
 ```mermaid
 flowchart LR
     App[애플리케이션 파드] -->|ServiceMonitor| Prom[Prometheus]
     Logs[컨테이너 로그] -->|수집| PT[Promtail]
     PT -->|푸시 API| Loki[Loki]
-    Loki -->|장기 저장| Storage Bucket[스토리지 버킷]
+    Loki -->|장기 저장| StorageBucket[스토리지 버킷]
     Prom -->|메트릭 데이터| Graf[Grafana]
     Loki -->|로그 데이터| Graf
     Prom -->|알림 규칙| AM[Alertmanager]
