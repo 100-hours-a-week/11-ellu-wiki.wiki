@@ -16,7 +16,7 @@
 
 ## 배포 아키텍처
 
-![AI 모델 아키텍쳐 다이어그램](https://github.com/100-hours-a-week/11-ellu-wiki/blob/main/images/model_architecture_diagram.png)
+![AI 모델 아키텍쳐 다이어그램](https://github.com/100-hours-a-week/11-ellu-wiki/blob/main/images/model-architecture-diagram.png)
 
 ### 프로덕션 환경 (서울 리전)
 - **GKE 클러스터 (looper-model-prod)**
