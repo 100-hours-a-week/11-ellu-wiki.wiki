@@ -64,6 +64,38 @@
 - **네트워크 모델**: AWS VPC CNI
 - **보안 그룹**: EKS 클러스터용, 노드그룹용, 인그레스용 별도 구성
 
+#### 사용 EKS add-on
+1. **VPC CNI**
+   - AWS VPC 네이티브 네트워킹 제공
+   - 파드 IP 주소를 VPC CIDR에서 할당하여 AWS 네트워크 기능 활용
+   - 보안 그룹 통합 및 네트워크 정책 적용 가능
+
+2. **CoreDNS**
+   - 클러스터 내 DNS 서비스 제공
+   - 서비스 디스커버리 및 파드 간 통신 지원
+   - 사용자 정의 DNS 구성 적용 가능
+
+3. **kube-proxy**
+   - 클러스터 내 네트워크 프록시 및 로드 밸런싱 제공
+   - 서비스 IP 주소에 대한 트래픽 라우팅 관리
+   - 네트워크 정책 및 서비스 디스커버리 지원
+
+4. **Metrics Server**
+   - 클러스터 내 리소스 사용량 지표 수집
+   - HPA(Horizontal Pod Autoscaler) 작동을 위한 필수 구성 요소
+   - `kubectl top nodes`, `kubectl top pods` 명령어 지원
+
+5. **External DNS**
+   - Kubernetes 서비스 및 인그레스 리소스에 대한 외부 DNS 레코드 자동 관리
+   - Route53과 통합하여 서비스 노출 자동화
+   - 동적으로 변경되는 서비스에 대한 DNS 엔트리 유지 관리
+
+6. **EBS CSI Driver**
+   - Amazon EBS 볼륨의 수명 주기 관리 자동화
+   - 기존 Kubeadm 구성과 달리 물리적으로 독립된 EBS 볼륨 생성 가능
+   - 각 PVC마다 별도의 EBS 볼륨 생성하여 데이터 격리 및 성능 최적화
+   - gp3 타입 스토리지 기본 지원으로 비용 효율적인 스토리지 관리
+
 >그 외 인스턴스 타입 및 워크로드는 kubeadm 클러스터와 동일
 
 https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BCloud-Wiki%5D-5.-k8s-%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0-(kubeadm)-%EC%84%A4%EA%B3%84
@@ -78,29 +110,58 @@ https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BCloud-Wiki%5D-5.-k8s-%E
 4. 마이크로서비스 간 통신은 서비스를 통해 관리
 5. 외부 의존성(RDS, GCP 등)은 별도 보안 그룹 및 Transit Gateway를 통해 연결
 
+```mermaid
 graph LR
-    User((사용자)) --> WAF[AWS WAF]
+    User((사용자)) --> R53[Route 53]
+    R53 --> CF[CloudFront]
+    CF --> WAF[AWS WAF]
     WAF --> ALB[AWS ALB]
     ALB --> IC[Ingress Controller]
     
-    subgraph "EKS Cluster"
+    subgraph "AWS EKS Cluster"
         IC --> FES[Frontend Service]
         IC --> BES[Backend Service]
-        IC --> AIS[AI Model Service]
         
         FES --> FEP[Frontend Pods]
         BES --> BEP[Backend Pods]
-        AIS --> AIP[AI Model Pods]
         
-        BEP --> AIP
+        EKS[EKS Control Plane]
+        
+        subgraph "Monitoring Stack"
+            PROM[Prometheus]
+            GRAF[Grafana]
+            LOKI[Loki]
+            PT[Promtail]
+            
+            PROM --> GRAF
+            LOKI --> GRAF
+            PT --> LOKI
+        end
+        
+        PT -.-> FEP
+        PT -.-> BEP
+        FEP -.-> PROM
+        BEP -.-> PROM
     end
     
-    subgraph "External Dependencies"
-        BEP --> SG1[보안 그룹] --> RDS[(AWS RDS)]
-        AIP --> SG2[보안 그룹] --> TGW[Transit Gateway] --> GCP[GCP Services]
+    subgraph "GCP"
+        CR[Cloud Run] --> AIP[AI Model Service]
     end
     
-    style EKS Cluster fill:#f5f5f5,stroke:#333,stroke-width:1px
-    style External Dependencies fill:#f0f0ff,stroke:#333,stroke-width:1px
+    BEP --> SG2[보안 그룹] --> TGW[Transit Gateway] --> CR
+    BEP --> SG1[보안 그룹] --> RDS[(AWS RDS)]
+    LOKI --> SG1 --> S3[(S3 Bucket)]
+    
+    Admin((관리자)) --> OVPN[OpenVPN]
+    OVPN --> TGW
+    TGW --> EKS
+    
+    GRAF --> Admin
+    
+    style AWS EKS Cluster fill:#f5f5f5,stroke:#333,stroke-width:1px
+    style GCP fill:skyblue,stroke:#333,stroke-width:2px
+    style GCP color:black
+    style Monitoring Stack fill:#ffefef,stroke:#333,stroke-width:1px
+```
 
 ### 최종 아키텍처
