@@ -39,7 +39,7 @@
   <li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BCloud-Wiki%5D-3.-CD-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%B6%95-%EC%84%A4%EA%B3%84"> CD 파이프라인 설계 </li>
   <li><a href = "https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BCloud-Wiki%5D-4.-Docker-%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%ED%99%94-%EB%B0%B0%ED%8F%AC"> Docker 컨테이너화 설계 </li>
   <li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BCloud-Wiki%5D-5.-k8s-%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0-(kubeadm)-%EC%84%A4%EA%B3%84"> k8s 클러스터 설계 </li>
-  <li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BCloud-Wiki%5D-6.-EKS-%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0-%EC%84%A4%EA%B3%84"> EKS 클러스터 설계 </li>
+  <li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BCloud-Wiki%5D-6.-AWS-EKS-%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0-%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98"> EKS 클러스터 설계 </li>
 
 </ul>
 
