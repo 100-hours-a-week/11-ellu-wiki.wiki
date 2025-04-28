@@ -182,13 +182,6 @@ sequenceDiagram
 
 ## 5. 장기적 확장성과 영향
 
-- **Google Calendar**: Looper의 핵심 일정 기능과 직접 연결됨 → **강력 추천**
-- **GitHub**: 회의록/위키 버전 관리 및 협업 효율성 향상 → **추천**
-- **File System MCP**: 개인 데이터 기반 태스크 분석 기능 확장을 위한 기반 → **중장기적으로 유용**
-
-📌 따라서, **우선 적용 대상**은 다음과 같음:
-1. **Google Calendar**
-2. **GitHub**
-3. **File System**
-
-이들 MCP 연동은 유지보수 효율, 확장성, 통합 관리 측면에서 Looper 서비스에 장기적으로 큰 이점을 제공할 수 있음.
+- **Google Calendar**: Looper의 핵심 일정 기능과 직접 연결됨
+- **GitHub**: 회의록/위키 버전 관리 및 협업 효율성 향상
+- **File System MCP**: 개인 데이터 기반 태스크 분석 기능 확장을 위한 기반
