@@ -163,3 +163,7 @@ graph LR
 ```
 
 ### 최종 아키텍처
+
+![클러스터 아키텍쳐 다이어그램](https://github.com/100-hours-a-week/11-ellu-wiki/blob/main/images/looper-architecture-final.png)
+
+![AI 컴포넌트 아키텍쳐 다이어그램](https://github.com/100-hours-a-week/11-ellu-wiki/blob/main/images/model-architecture-diagram.png)
