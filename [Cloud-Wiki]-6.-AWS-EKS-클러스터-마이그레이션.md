@@ -1,4 +1,4 @@
-# Kubernetes (AWS EKS) 기반 배포 자동화 설계
+# Kubernetes (AWS EKS) 클러스터 설계
 
 ## 목차
 
