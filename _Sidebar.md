@@ -23,6 +23,7 @@
   <li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BAI-Wiki%5D-4.-LangChain-%EA%B8%B0%EB%B0%98-%EB%A9%80%ED%8B%B0%EC%8A%A4%ED%85%9D-AI-%EA%B5%AC%ED%98%84-%EA%B2%80%ED%86%A0">LangChain기반 멀티스텝 AI 구현</a></li>
   <li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BAI-Wiki%5D-5.-RAG-(Retrieval-Augmented-Generation)-%EC%A0%81%EC%9A%A9-%EC%84%A4%EA%B3%84">RAG 적용 설계</a></li>
   <li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BAI-Wiki%5D-6.-MCP-(%EB%AA%A8%EB%8D%B8-%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8-%ED%94%84%EB%A1%9C%ED%86%A0%EC%BD%9C)-%ED%99%9C%EC%9A%A9-%EC%84%A4%EA%B3%84">MCP 활용 설계</a></li>
+  <li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BAI-Wiki%5D-7.-Infra design-(%EB%AA%A8%EB%8D%B8-%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8-%ED%94%84%EB%A1%9C%ED%86%A0%EC%BD%9C)-%ED%99%9C%EC%9A%A9-%EC%84%A4%EA%B3%84">서비스 인프라 확장성과 모니터링 설계</a></li>
 
 </ul>
 
