@@ -4,7 +4,7 @@
 
 ## 인프라 구성 개요
 - AWS 클라우드를 기반으로 Development/Stage 환경과 Production 환경을 각각 독립 구성.
-- **GCP (Google Cloud Platform)**는 대용량 LLM 처리 (LangChain + Fine-tuned LLM) 및 pgvector 기반 벡터 DB를 위한 별도 클라우드 인프라를 구성.
+- GCP (Google Cloud Platform)는 대용량 LLM 처리 (LangChain + Fine-tuned LLM) 및 pgvector 기반 벡터 DB를 위한 별도 클라우드 인프라를 구성.
 
 ## 세부 구성 요소 설명
 ### 네트워크 및 VPC 구조
