@@ -73,12 +73,9 @@ Monitoring | AWS CloudWatch 및 EKS, ArgoCD, Github Actions 기반 모니터링 
 - **LangChain/Graph 구조 최적화**
     - 체인 노드 간 데이터 전달 방식(메모리 공유/컨텍스트 캐시)을 최적화하여 end-to-end 처리 시간을 단축
     - 복수 회의록 또는 멀티프로젝트 환경에서 동시에 RAG 검색이 가능한 **멀티컨텍스트 지원** 검토
----
 
 
 # 4. 최종 종합 결론: 팀의 AI 모델 서빙 아키텍처 타당성 및 적절성 평가
-
----
 
 ## 1. 모듈화된 AI 추론 파이프라인으로 복잡성 관리와 유지보수성 확보
 
@@ -88,8 +85,6 @@ Monitoring | AWS CloudWatch 및 EKS, ArgoCD, Github Actions 기반 모니터링 
 
 >  **결론:** 추론 흐름 복잡성과 기능 진화를 고려한 구조로 설계됐다.
 
----
-
 ## 2. LangGraph 및 LangChain 기반 멀티스텝 체인 도입으로 AI 응답 품질 극대화
 
 - 단순 모델 호출이 아닌 회의록 분석 → 문맥 기반 검색 → 역할 기반 세부 항목 생성이라는 다단계 추론 체인을 구성했다.
@@ -97,8 +92,6 @@ Monitoring | AWS CloudWatch 및 EKS, ArgoCD, Github Actions 기반 모니터링 
 - 외부 knowledge source(RAG 기반 wiki 검색)와 연동하여 최신 정보 반영과 문맥 적합성도 강화했다.
 
 >  **결론:** 단순화된 AI가 아닌, 서비스 목적에 최적화된 지능형 추론을 실현했다.
-
----
 
 ## 3. GKE + Cloud Run 이중 인프라 전략으로 비용 효율성과 확장성 동시 확보
 
@@ -108,8 +101,6 @@ Monitoring | AWS CloudWatch 및 EKS, ArgoCD, Github Actions 기반 모니터링 
 
 >  **결론:** 서비스 성장 단계에 맞춘 현실적이고 탄력적인 인프라 구성을 설계했다.
 
----
-
 ## 4. 철저한 모니터링 및 신뢰성 확보 체계 구축
 
 - Prometheus + Grafana + Loki를 통해 모델 추론 시간, GPU 사용량, 오류율 등 핵심 지표를 실시간 모니터링할 수 있도록 구성했다.
@@ -118,7 +109,6 @@ Monitoring | AWS CloudWatch 및 EKS, ArgoCD, Github Actions 기반 모니터링 
 
 >  **결론:** 서비스 신뢰성과 운영 효율성을 뒷받침하는 체계를 사전에 구축했다.
 
----
 
 ## 5. RAG 기반 개인화 추론으로 서비스 차별성 강화
 
@@ -127,4 +117,3 @@ Monitoring | AWS CloudWatch 및 EKS, ArgoCD, Github Actions 기반 모니터링 
 
 >  **결론:** 일반적 요약 AI와 차별화된, 개인 맞춤형 생산성 향상 서비스를 지향하고 있다.
 
----
