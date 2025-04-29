@@ -394,7 +394,7 @@ chmod 700 get_helm.sh
 ./get_helm.sh
 ```
 
-**EBS CSI 드라이버 설치 및 드라이버 생성**
+**EBS CSI 드라이버 설치 및 클래스 생성**
 ```bash
 kubectl apply -k "github.com/kubernetes-sigs/aws-ebs-csi-driver/deploy/kubernetes/overlays/stable/?ref=release-1.42"
 
