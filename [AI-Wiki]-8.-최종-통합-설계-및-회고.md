@@ -2,33 +2,15 @@
 <img width="909" alt="루퍼_전체구조" src="https://github.com/user-attachments/assets/6e33eab4-646c-4243-bc9a-8d4619017e22" />
 
 
-<h2 data-start="109" data-end="124" class="">1. 인프라 구성 개요</h2>
-<ul data-start="126" data-end="317">
-<li data-start="126" data-end="201" class="">
-<p data-start="128" data-end="201" class=""><strong data-start="128" data-end="140">AWS 클라우드</strong>를 기반으로 <strong data-start="147" data-end="168">Development/Stage</strong> 환경과 <strong data-start="173" data-end="187">Production</strong> 환경을 각각 독립 구성.</p>
-</li>
-<li data-start="202" data-end="317" class="">
-<p data-start="204" data-end="317" class="">**GCP (Google Cloud Platform)**는 대용량 LLM 처리 (LangChain + Fine-tuned LLM) 및 pgvector 기반 벡터 DB를 위한 별도 클라우드 인프라를 구성.</p>
-</li>
-</ul>
-<hr data-start="319" data-end="322" class="">
-<h2 data-start="324" data-end="341" class="">2. 세부 구성 요소 설명</h2>
-<h3 data-start="343" data-end="385" class="">[AWS - Development/Stage / Production]</h3>
-<div class="group pointer-events-none relative flex justify-center *:pointer-events-auto"><span class="pointer-events-none absolute start-full top-4 z-10 hidden h-full w-fit ps-2 md:block" data-state="closed"><button class="hover:bg-token-main-surface-secondary text-token-text-secondary pointer-events-auto rounded-lg px-1 py-1 opacity-0 transition-opacity duration-200 group-focus-within:opacity-100 group-hover:opacity-100"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-md-heavy"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg></button></span><div class="tableContainer horzScrollShadows relative">
-구성 요소 | 설명
--- | --
-VPC (Virtual Private Cloud) | 개발/운영 환경 각각 별도 VPC 분리.
-Public Subnet | ALB(Elastic Load Balancer), OpenVPN 서버 배치.
-Private Subnet | Application 서버 (Next.js + Spring Boot) 및 Database 서버(PostgreSQL) 배치.
-ALB (Elastic Load Balancer) | Public 트래픽을 각 서버로 로드밸런싱.
-Auto Scaling Group | Next.js, Spring Boot 서버를 오토스케일링 관리.
-PostgreSQL | 개발/운영 모두 독립된 데이터베이스 사용.Production은 Primary/Replica 복제 구조 채택.
-OpenVPN Access Server | Private Subnet 접근을 위한 VPN 서버 구성.
-TGW (Transit Gateway) Route Table | 개발/운영/외부 인터넷 연결을 모두 통합 관리.
-Security Group | 네트워크 접근 제어 (ALB, EC2, Database 각각 별도 규칙).
-Monitoring | AWS CloudWatch 및 EKS, ArgoCD, Github Actions 기반 모니터링 및 배포 연동.
+## 인프라 구성 개요
+- AWS 클라우드를 기반으로 Development/Stage 환경과 Production 환경을 각각 독립 구성.
+- **GCP (Google Cloud Platform)**는 대용량 LLM 처리 (LangChain + Fine-tuned LLM) 및 pgvector 기반 벡터 DB를 위한 별도 클라우드 인프라를 구성.
 
-</div></div>
+## 세부 구성 요소 설명
+### AWS - Development/State/Production
+| 구성요소        | 설명 |
+|-------------|--------------|
+|VPC(Virtual 
 
 
 # 2. 프로젝트 수행에 대한 회고 및 평가
