@@ -8,9 +8,35 @@
 
 ## 세부 구성 요소 설명
 ### AWS - Development/State/Production
-| 구성요소        | 설명 |
-|-------------|--------------|
-|VPC(Virtual 
+
+| 구성 요소 | 설명 |
+|:---|:---|
+| VPC (Virtual Private Cloud) | 개발/운영 환경 각각 별도 VPC 분리. |
+| Public Subnet | ALB(Elastic Load Balancer), OpenVPN 서버 배치. |
+| Private Subnet | Application 서버 (Next.js + Spring Boot) 및 Database 서버(PostgreSQL) 배치. |
+| ALB (Elastic Load Balancer) | Public 트래픽을 각 서버로 로드밸런싱. |
+| Auto Scaling Group | Next.js, Spring Boot 서버를 오토스케일링 관리. |
+| PostgreSQL | 개발/운영 모두 독립된 데이터베이스 사용.<br>Production은 Primary/Replica 복제 구조 채택. |
+| OpenVPN Access Server | Private Subnet 접근을 위한 VPN 서버 구성. |
+| TGW (Transit Gateway) Route Table | 개발/운영/외부 인터넷 연결을 모두 통합 관리. |
+| Security Group | 네트워크 접근 제어 (ALB, EC2, Database 각각 별도 규칙). |
+| Monitoring | AWS CloudWatch 및 EKS, ArgoCD, Github Actions 기반 모니터링 및 배포 연동. |
+
+
+
+
+--
+
+
+
+--
+
+
+
+--
+
+
+ 
 
 
 <br><br>
