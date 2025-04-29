@@ -7,36 +7,66 @@
 - **GCP (Google Cloud Platform)**는 대용량 LLM 처리 (LangChain + Fine-tuned LLM) 및 pgvector 기반 벡터 DB를 위한 별도 클라우드 인프라를 구성.
 
 ## 세부 구성 요소 설명
-### AWS - Development/State/Production
+### 네트워크 및 VPC 구조
+| 구성                  | 설명 |
+|-----------------------|------|
+| VPC                   | 개발/운영 환경을 별도 VPC로 분리 |
+| Public Subnet         | ALB(Load Balancer), Bastion, OpenVPN 서버 배치 |
+| Private Subnet        | Application 서버(Spring Boot, Next.js) 및 DB 서버(PostgreSQL) 배치 |
+| TGW Route Table       | Development/Stage, Production, Internet Gateway로 라우팅 관리 |
+| OpenVPN Access Server | 개발 환경 접근을 위한 VPN 게이트웨이 |
 
-| 구성 요소 | 설명 |
-|:---|:---|
-| VPC (Virtual Private Cloud) | 개발/운영 환경 각각 별도 VPC 분리. |
-| Public Subnet | ALB(Elastic Load Balancer), OpenVPN 서버 배치. |
-| Private Subnet | Application 서버 (Next.js + Spring Boot) 및 Database 서버(PostgreSQL) 배치. |
-| ALB (Elastic Load Balancer) | Public 트래픽을 각 서버로 로드밸런싱. |
-| Auto Scaling Group | Next.js, Spring Boot 서버를 오토스케일링 관리. |
-| PostgreSQL | 개발/운영 모두 독립된 데이터베이스 사용.<br>Production은 Primary/Replica 복제 구조 채택. |
-| OpenVPN Access Server | Private Subnet 접근을 위한 VPN 서버 구성. |
-| TGW (Transit Gateway) Route Table | 개발/운영/외부 인터넷 연결을 모두 통합 관리. |
-| Security Group | 네트워크 접근 제어 (ALB, EC2, Database 각각 별도 규칙). |
-| Monitoring | AWS CloudWatch 및 EKS, ArgoCD, Github Actions 기반 모니터링 및 배포 연동. |
+### 서버 구성
+| 구성                   | 설명 |
+|------------------------|------|
+| ALB (Application Load Balancer) | 공용 트래픽 분산 |
+| Auto Scaling Group     | Spring Boot, Next.js 앱 서버를 자동 확장 |
+| Dockerized Spring Boot | 백엔드 서버 (API) |
+| Dockerized Next.js     | 프론트엔드 서버 (웹 UI) |
+| PostgreSQL (단일/Primary-Replica) | DB 서버 (운영환경에서는 Replica 추가 구성) |
+
+
+### 데이터베이스
+| 구성             | 설명 |
+|------------------|------|
+| Development/Stage | 단일 PostgreSQL 인스턴스 사용 |
+| Production       | Primary-Replica 구조로 고가용성 확보 |
+
+
+### 보안 구성
+| 구성           | 설명 |
+|----------------|------|
+| Security Group | 인바운드/아웃바운드 트래픽 제어 |
+| WAF (Web Application Firewall) | 웹 공격 방어 (ex: SQL Injection, XSS) |
+
+
+### CI/CD 파이프라인
+| 구성                  | 설명 |
+|-----------------------|------|
+| GitHub                | 코드 버전 관리 |
+| CI 도구(GitHub Actions) | Build, Test, Image 생성 및 AWS ECR 푸시 |
+| Container Security    | Grype, Cosign을 통한 보안 스캔 및 서명 |
+| CD 도구(ArgoCD)        | Kubernetes/EC2에 자동 배포 관리 |
+
+
+
+### AI모델 인프라 (GCP)
+| 구성                   | 설명 |
+|------------------------|------|
+| GCP VM (NVIDIA GPU)     | Fine-tuning 및 추론용 서버 (FastAPI + LangChain) |
+| PostgreSQL + pgVector   | 임베딩 저장용 DB (RAG 기반 검색용) |
+| Hugging Face 모델       | AI 모델 소스 관리 |
+| FastAPI                 | API 서빙 서버 |
+| LangChain               | LLM 응답 흐름 제어 |
+
+
+
 
 
 
 
 --
 
-
-
---
-
-
-
---
-
-
- 
 
 
 <br><br>
