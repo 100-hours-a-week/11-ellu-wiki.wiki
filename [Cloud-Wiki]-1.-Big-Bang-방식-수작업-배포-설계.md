@@ -45,6 +45,26 @@ Looper 프로젝트는 <u>**회의록 기반 일정 생성이라는 목표를 �
 
 ### 👀 CPU 인스턴스 스펙 선정 기준
 
+-  AI 쪽이 가장 많은 성능을 차지함.
+
+
+처리 유형 | CPU (vCPU) | RAM | 응답 시간 | 비고
+-- | -- | -- | -- | --
+회의록 요약 + 태스크 추출 (Gemma 4B) | 2~3 vCPU | 6~8GB | 2.5~6초 | 가장 무거움
+Wiki 요약 | 1~2 vCPU | 4GB | 1~3초 | 상대적으로 가벼움
+Vector Embedding + DB insert | 0.5 vCPU | 1~2GB | < 1초 | 단건 처리
+LangChain RAG | 1~2 vCPU | 3~4GB | 2~4초 | 외부 API 연동 (Tavily) 포함
+
+-> worker 4개 띄월 예정
+
+항목 | 권장 값
+-- | --
+VM | ✅ n2-standard-8 (8vCPU / 32GB RAM)
+FastAPI workers | ✅ --workers 4
+추론 burst 처리 가능량 | 동시 추론 34건, 초당 요청 11.5 처리 가능
+LangChain + Embedding 동시 처리 | 문제 없음 (비동기 처리 시 병렬성 높음)
+
+
 요소 | 설명
 -- | --
 추론 속도 향상 | Gemma 4B CPU-only 환경에서 vCPU 8개는 추론 시간 감소 효과 있음 (실제 4vCPU 대비 1.4~1.6배 빠름)
