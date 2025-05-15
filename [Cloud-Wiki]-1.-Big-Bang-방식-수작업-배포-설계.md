@@ -30,7 +30,7 @@ Looper 프로젝트는 <u>**회의록 기반 일정 생성이라는 목표를 �
 
 ### 각 컴포넌트(프론트, 백, AI, DB) 배치와 통신 구조
 
-모든 컴포넌트가 단일 VM(e2-highmem-4) 내에서 운영되므로 로컬 루프백(127.0.0.1) 인터페이스를 통해 지연 시간 없이 빠르게 통신하나, 단일 장애점(Single Point of Failure)이 존재함
+모든 컴포넌트가 단일 VM(g2-standard-4) 내에서 운영되므로 로컬 루프백(127.0.0.1) 인터페이스를 통해 지연 시간 없이 빠르게 통신하나, 단일 장애점(Single Point of Failure)이 존재함
 
 또한 GCP Cloud DNS를 통해 도메인 관리 및 네트워크 주소 변환을 처리하고 있음
 
@@ -40,23 +40,23 @@ Looper 프로젝트는 <u>**회의록 기반 일정 생성이라는 목표를 �
 
 | 항목 | 내용 | 이유 및 특이사항 |
 | --- | --- | --- |
-| 인스턴스 종류 | `n2-standard-8` (8 vCPU / 32 GB RAM)| 추론에 필요한 RAM 확보 (Gemma 4B 구동을 위한 여유), CPU 기반 배포로 비용 절감 |
+| 인스턴스 종류 | `g2-standard-4` (4 vCPU / 16 GB RAM), Nvidia L4 (24GB GPU Memory)| 모델 추론에 필요한 vRAM 확보 (AI 모델 구동을 위한 여유), 단일 인스턴스  기반 배포로 비용 절감 |
 | 위치 | 서울 리전 (asia-northeast3) | 사용자와 물리적 거리를 최소화하여 latency 감소 |
-| OS | Ubuntu 22.04 LTS | 안정성과 패키지 최신화 유지 |
+| OS | Ubuntu 24.04 LTS | 안정성과 패키지 최신화 유지 |
 | 포트 설정 | 22, 80, 443, 내부 포트 등 오픈 | SSH, HTTP(S), FastAPI, DB 접근용 |
 | 모델 저장 | `/root/.ollama/models` | ollama 캐시를 유지하여 재시작 시 로딩 시간 최소화 |
 | 백업 방식 | 없음 (1단계 기준) | 단일 서버라 위험성 내포. 이후 CloudSQL 백업 또는 snapshot 적용 예정 |
 
 > ❗️ 향후 AI 추론 부하 증가, 서비스 안정성 확보를 위해 VM을 "AI 전용 GPU VM"과 "웹 앱 전용 VM"으로 분리할 예정
 
-### CPU 인스턴스 스펙 선정 기준
+### GPU 인스턴스 스펙 선정 기준
 
 -  AI 모델 추론(FastAPI) 쪽이 가장 많은 성능을 차지함
 
 
 처리 유형 | CPU (vCPU) | RAM | 응답 시간 | 비고
 -- | -- | -- | -- | --
-회의록 요약 + 태스크 추출 (Gemma 4B) | 2~3 vCPU | 6~8GB | 2.5~6초 | 가장 무거움
+회의록 요약 + 태스크 추출 (naver-hyperclovax/HyperCLOVAX-SEED-Text-Instruct-1.5B) | 2~3 vCPU | 6~8GB | 2.5~6초 | 가장 무거움
 Wiki 요약 | 1~2 vCPU | 4GB | 1~3초 | 상대적으로 가벼움
 Vector Embedding + DB insert | 0.5 vCPU | 1~2GB | < 1초 | 단건 처리
 LangChain RAG | 1~2 vCPU | 3~4GB | 2~4초 | 외부 API 연동 (Tavily) 포함
@@ -64,19 +64,17 @@ LangChain RAG | 1~2 vCPU | 3~4GB | 2~4초 | 외부 API 연동 (Tavily) 포함
 
 항목 | 권장 값
 -- | --
-VM | ✅ n2-standard-8 (8vCPU / 32GB RAM)
-FastAPI workers | ✅ --workers 2
+VM | g2-standard-4 (8vCPU / 32GB RAM)
+FastAPI workers | --workers 1
 추론 burst 처리 가능량 | 동시 추론 34건, 초당 요청 11.5 처리 가능
 LangChain + Embedding 동시 처리 | 문제 없음 (비동기 처리 시 병렬성 높음)
 
 
 요소 | 설명
 -- | --
-추론 속도 향상 | Gemma 4B CPU-only 환경에서 vCPU 8개는 추론 시간 감소 효과 있음 (실제 4vCPU 대비 1.4~1.6배 빠름)
 메모리 여유 충분 | Java(Spring Boot) Heap + FastAPI 모델 In-Mem + Postgres 캐시까지 안정 운영
 초기 실사용자 150명 커버 | 동시 burst 처리에도 안정적 (FastAPI + 모델 로딩 격리 가능)
 향후 Docker/K8s 구성에도 유리 | RAM이 넉넉하므로 추후 멀티 컨테이너 구조로 분리하기 쉬움
-T4 GPU 확장 준비 OK | GPU 필요 시 n2-standard-8 + T4로 무중단 이전 가능 (같은 N2 시리즈 존에 배치됨)
 
 </div></div>
 
@@ -84,14 +82,12 @@ T4 GPU 확장 준비 OK | GPU 필요 시 n2-standard-8 + T4로 무중단 이전 
 
 ### [참고] 추후 마이그레이션 계획
 
-- 성능 한계(응답시간 7초 초과, 동시 요청 병목 등)에 도달하면 `n1-standard-4 + T4 GPU` 구성으로 이전 예정
-- 요구사항 변화로 더 큰 모델(Gemma 7B)이 필요할 경우 GPU 인스턴스로 마이그레이션
-- 혹은 사용량이 적고 비용을 더 줄이고자 할 경우, `CloudRun (GPU)` 환경으로 이전하여 모델 추론 서비스는 서버리스 구조로 변경하는 방안도 고려중입니다.
+- 성능 한계(응답시간 7초 초과, 동시 요청 병목 등)에 도달하면 멀티 인슨터스 구성으로 이전 예정
+- 요구사항 변화로 더 큰 모델이 필요할 경우 클라우드 런 환경으로 배치 잡을 위해 마이그레이션
 
 ### NGINX 웹 서버 구성
 
 - 버전: NGINX 1.18.0 (Ubuntu)
-- 배포 위치: VM 내부 `/etc/nginx/` 경로에 설정
 - 포트: 80, 443 (HTTP, HTTPS)
 - 프록시 설정: Next.js(3000), Spring Boot(8080), FastAPI(8000)으로 리버스 프록시
 - SSL 설정: Let's Encrypt 인증서 수동 갱신 구성
@@ -104,68 +100,34 @@ T4 GPU 확장 준비 OK | GPU 필요 시 n2-standard-8 + T4로 무중단 이전 
 ```nginx
 server {
     listen 80;
-    server_name looper.my www.looper.my;
-    
-    # HTTP를 HTTPS로 리다이렉트
-    location / {
-        return 301 https://$host$request_uri;
-    }
+    server_name looper.my;
+    # Redirect HTTP to HTTPS
+    return 301 https://$host$request_uri;
 }
-
 server {
     listen 443 ssl;
     server_name looper.my;
-
-    # SSL 인증서 설정
+    # SSL configuration
     ssl_certificate /etc/letsencrypt/live/looper.my/fullchain.pem;
     ssl_certificate_key /etc/letsencrypt/live/looper.my/privkey.pem;
-    
-    # 보안 헤더 설정
-    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
-    add_header X-Content-Type-Options nosniff;
-    add_header X-XSS-Protection "1; mode=block";
-    add_header X-Frame-Options SAMEORIGIN;
-    
-    # 정적 파일 캐싱 설정
-    location ~* \.(css|js|jpg|jpeg|png|gif|ico|svg|woff|woff2|ttf|eot)$ {
-        root /home/looper/frontend/.next;
-        expires 7d;
-        add_header Cache-Control "public, max-age=604800";
-    }
-    
-    # Next.js 프론트엔드 프록시
     location / {
-        proxy_pass http://127.0.0.1:3000;
+        proxy_pass http://localhost:3000;
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection 'upgrade';
+        proxy_set_header Connection "upgrade";
         proxy_set_header Host $host;
         proxy_cache_bypass $http_upgrade;
     }
-    
-    # Spring Boot 백엔드 API 프록시
     location /api/ {
-        proxy_pass http://127.0.0.1:8080;
+        proxy_pass http://localhost:8080/;
         proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
-    }
-    
-    # FastAPI AI 서비스 프록시
-    location /ai/ {
-        proxy_pass http://127.0.0.1:8000;
-        proxy_http_version 1.1;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_read_timeout 300s; # AI 처리 시간이 길어질 수 있으므로 타임아웃 연장
-    }
-    
-    # 상태 확인 엔드포인트
-    location /health {
-        return 200 'OK';
-        add_header Content-Type text/plain;
+        proxy_cache_bypass $http_upgrade;
     }
 }
 ```
@@ -290,7 +252,7 @@ Looper-VPC는 GCP 네트워크의 핵심 구성 요소로, 서비스의 격리�
 |--------|-----------|---------|-----------|
 | Next.js | 3000 | 127.0.0.1 | NGINX → 3000 |
 | Spring Boot | 8080 | 127.0.0.1 | NGINX → 8080 |
-| FastAPI | 8000 | 127.0.0.1 | NGINX → 8000 |
+| FastAPI | 8000 | 127.0.0.1 | 8080 → 8000 |
 | PostgreSQL | 5432 | 127.0.0.1 | 내부에서만 접근 가능 |
 
 ### 네트워크 보안 구성
