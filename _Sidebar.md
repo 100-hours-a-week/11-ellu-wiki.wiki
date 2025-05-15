@@ -27,7 +27,7 @@
   <li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BAI-Wiki%5D-7.-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%9D%B8%ED%94%84%EB%9D%BC-%ED%99%95%EC%9E%A5%EC%84%B1%EA%B3%BC-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%84%A4%EA%B3%84">서비스 인프라 확장성과 모니터링 설계</a></li>
   <li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BAI-Wiki%5D-8.-%EC%B5%9C%EC%A2%85-%ED%86%B5%ED%95%A9-%EC%84%A4%EA%B3%84-%EB%B0%8F-%ED%9A%8C%EA%B3%A0">최종 통합 설계 및 회고</a></li>
 
-<li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/">LLM 기반 일정 생성 모델 MVP 테스트 및 정확도 평가</a></li>
+<li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BAI-Wiki%5D-9.-LLM-%EA%B8%B0%EB%B0%98-%EC%9D%BC%EC%A0%95-%EC%83%9D%EC%84%B1-%EB%AA%A8%EB%8D%B8-MVP-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EB%B0%8F-%EC%A0%95%ED%99%95%EB%8F%84-%ED%8F%89%EA%B0%80">LLM 기반 일정 생성 모델 MVP 테스트 및 정확도 평가</a></li>
 
 
 
