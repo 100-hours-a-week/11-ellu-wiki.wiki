@@ -47,6 +47,8 @@
 
 ## 테스트 결과
 
+![](https://github.com/100-hours-a-week/11-ellu-wiki/blob/main/v1_k6_result/k6_report.png)
+
 ### 전체 지표
 - **총 요청 수**: 71,564
 - **실패한 요청 수**: 87 (0.12%)
@@ -78,6 +80,9 @@ looper-prod-server(asia-northeast3-a)의 CPU 사용률은 부하 프로필과 �
 - 가상 사용자 수가 증가함에 따라 점진적으로 증가
 - 최대 부하 동안 약 75%까지 증가
 - 감소 단계에서 빠르게 감소
+
+![](https://github.com/100-hours-a-week/11-ellu-wiki/blob/main/v1_k6_result/cpu_utilization.png)
+![](https://github.com/100-hours-a-week/11-ellu-wiki/blob/main/v1_k6_result/disk_iops.png)
 
 ## 분석
 
