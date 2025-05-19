@@ -18,7 +18,7 @@
 - **대상 서버**: 
   - 주소: `https://looper.my` API 엔드포인트
   - 리전: Asia Northeast 3 (서버 이름에서 확인)
-  - 인프라: GCP g2-standard-4 (vCPU 4, RAM 16GB)
+  - 인프라: GCP g2-standard-4 단일 인스턴스(vCPU 4, RAM 16GB)
 
 - **테스트 클라이언트**:
   - 하드웨어: MacBook Pro M2, 16GB RAM
