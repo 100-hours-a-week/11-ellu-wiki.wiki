@@ -15,8 +15,23 @@
 ## 테스트 구성
 
 ### 환경
-- 대상: `https://looper.my` API 엔드포인트
-- 리전: Asia Northeast 3 (서버 이름에서 확인)
+- **대상 서버**: 
+  - 주소: `https://looper.my` API 엔드포인트
+  - 리전: Asia Northeast 3 (서버 이름에서 확인)
+  - 인프라: GCP g2-standard-4 (vCPU 4, RAM 16GB)
+
+- **테스트 클라이언트**:
+  - 하드웨어: MacBook Pro M2, 16GB RAM
+  - 위치: Suwon, KR (SK broadband)
+  - IP: 211.244.225.166
+
+- **네트워크 조건**:
+  - 다운로드 속도: 230 Mbps
+  - 업로드 속도: 210 Mbps
+  - 지연 시간(트래픽 없음): 13 ms
+  - 지연 시간(트래픽 많음): 286 ms
+  - 데이터 설정: 다운로드 750MB, 업로드 160MB
+
 - 테스트 기간: 약 7.5분 (462초)
 
 ### 부하 프로필
