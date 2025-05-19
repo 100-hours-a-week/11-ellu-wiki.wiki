@@ -99,7 +99,10 @@ looper-prod-server(asia-northeast3-a)의 CPU 사용률은 부하 프로필과 �
 - 최대 부하 동안 약 75%까지 증가
 - 감소 단계에서 빠르게 감소
 
+**CPU 메트릭**
 ![](https://github.com/100-hours-a-week/11-ellu-wiki/blob/main/v1_k6_result/cpu_utilization.png)
+
+**디스크 iops 메트릭**
 ![](https://github.com/100-hours-a-week/11-ellu-wiki/blob/main/v1_k6_result/disk_iops.png)
 
 ## 분석
