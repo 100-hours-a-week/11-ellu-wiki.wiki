@@ -47,8 +47,23 @@
 
 ## 테스트 결과
 
-![](https://github.com/100-hours-a-week/11-ellu-wiki/blob/main/v1_k6_result/k6_report.png)
+[테스트 결과 보고서 바로가기](https://refined-github-html-preview.kidonng.workers.dev/100-hours-a-week/11-ellu-wiki/raw/refs/heads/main/v1_k6_result/summary.html)
 
+### 전체 지표
+- **총 요청 수**: 71,564
+- **실패한 요청 수**: 87 (0.12%)
+- **요청 빈도**: 초당 154.88 요청
+- **수신 데이터**: 13,586.45 MB (29.40 MB/s)
+- **전송 데이터**: 34.60 MB (0.07 MB/s)
+- **반복 횟수**: 5,686 (12.31/s)
+
+### 응답 시간
+| 지표 | 평균 | 최소 | 중앙값 | 최대 | 90 백분위수 | 95 백분위수 |
+|--------|---------|---------|--------|---------|----------------|---------------[Claude는 실수를 할 수 있습니다. 응답을 반드시 다시 확인해 주세요.](https://support.anthropic.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on) 3.7 Sonnetv2Looper API 부하테스트 보고서
+테스트 일자: 2025년 5월 19일
+개요
+Looper API(looper.my)의 성능을 다양한 사용자 부하 상황에서 평가하기 위한 부하테스트를 진행했습니다. 이 테스트는 프로필 액세스, 일정 생성/관리, 프로젝트 상호작용 등 일반적인 작업을 수행하는 최대 1,000명의 동시 사용자를 성공적으로 시뮬레이션했습니다.
+주요 결
 ### 전체 지표
 - **총 요청 수**: 71,564
 - **실패한 요청 수**: 87 (0.12%)
@@ -73,6 +88,9 @@
 | 주간 일정 조회 성공 | 6,059 | 35 |
 | 월간 일정 조회 성공 | 5,954 | 24 |
 | 연간 일정 조회 성공 | 5,790 | 28 |
+
+![](https://github.com/100-hours-a-week/11-ellu-wiki/blob/main/v1_k6_result/%08k6_report.png)
+
 
 ### CPU 사용률
 looper-prod-server(asia-northeast3-a)의 CPU 사용률은 부하 프로필과 밀접하게 연관된 패턴을 보임:
