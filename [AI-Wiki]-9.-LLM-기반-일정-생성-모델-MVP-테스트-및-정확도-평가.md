@@ -32,6 +32,7 @@
 
 ### 3. 결과 (Score)
 
+#### 4. AI Score
 | 항목 | 배점 | 득점 |
 |------|----:|----:|
 | Format / Schema | 20 | **20** |
@@ -41,6 +42,18 @@
 | Actionability | 15 | **10** |
 | Consistency | 10 | **6** |
 | **총합** | **100** | **78** |
+
+#### 4.  Human Score
+| 항목 | 배점 | 득점 |
+|------|----:|----:|
+| Format / Schema | 20 | **20** |
+| Position Mapping | 20 | **16** |
+| Granularity | 20 | **12** |
+| Duplication / Omission | 15 | **12** |
+| Actionability | 15 | **10** |
+| Consistency | 10 | **7** |
+| **총합** | **100** | **77** |
+
 
 ---
 ![image](https://github.com/user-attachments/assets/e7a8d193-e0b5-4214-93df-a7962b25b63e)
