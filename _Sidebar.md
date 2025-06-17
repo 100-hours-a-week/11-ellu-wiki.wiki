@@ -8,10 +8,12 @@
 
 # 🌱 Backend
 <ul>
-  <li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5B-Backend-Wiki-%5D-1.-ERD-%EC%84%A4%EA%B3%84">ERD 설계</a></li>
-  <li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5B-Backend-Wiki-%5D-2.-API-%EC%84%A4%EA%B3%84">API 설계</a></li>
-  <li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5B-Backend-Wiki-%5D-3.-%EA%B8%B0%EC%88%A0-%EA%B2%80%ED%86%A0-%EB%B0%8F-%EC%84%A0%EC%A0%95">기술 검토 및 선정</a></li>
+  <li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BBackend-Wiki%5D-4.-%EB%8F%84%EB%A9%94%EC%9D%B8-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99">ERD 설계</a></li>
+  <li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BBackend-Wiki%5D-2.-API-%EC%84%A4%EA%B3%84">API 설계</a></li>
+  <li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BBackend-Wiki%5D-3.-%EA%B8%B0%EC%88%A0-%EA%B2%80%ED%86%A0-%EB%B0%8F-%EC%84%A0%EC%A0%95">기술 검토 및 선정</a></li>
   <li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BBackend-Wiki%5D-4.-%EB%8F%84%EB%A9%94%EC%9D%B8-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99">도메인 테크스펙</a></li>
+  <li><a href="">Version2 기능, 기술 스택 정리</a></li>
+  <li><a href="">Version2의 kafka를 미들웨어로 사용하는 기능 내부 동작</a></li>
 </ul>
 
 
