@@ -33,7 +33,10 @@
 
 <li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BAI-Wiki%5D-10.-%EA%B2%80%EC%A6%9D%EB%85%B8%EB%93%9C">검증 노드</a></li>
 
-<li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BAI-Wiki%5D-12.-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94">유저 데이터 파이프라인 구축 및 Lora 파인튜닝</a></li>
+<li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BAI-Wiki%5D-11.-%EC%9C%A0%EC%A0%80-%EB%8D%B0%EC%9D%B4%ED%84%B0-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%B6%95-%EB%B0%8F-Lora-%ED%8C%8C%EC%9D%B8%ED%8A%9C%EB%8B%9D">유저 데이터 파이프라인 구축 및 Lora 파인튜닝</a></li>
+
+
+<li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BAI-Wiki%5D-12.-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94">성능 최적화 및 유지보수</a></li>
 
 
 </ul>
