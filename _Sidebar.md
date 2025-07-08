@@ -33,7 +33,7 @@
 
 <li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BAI-Wiki%5D-10.-%EA%B2%80%EC%A6%9D%EB%85%B8%EB%93%9C">검증 노드</a></li>
 
-<li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BAI-Wiki%5D-12.-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94">LLM 기반 일정 생성 모델 MVP 테스트 및 정확도 평가</a></li>
+<li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BAI-Wiki%5D-12.-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94">유저 데이터 파이프라인 구축 및 Lora 파인튜닝</a></li>
 
 
 </ul>
