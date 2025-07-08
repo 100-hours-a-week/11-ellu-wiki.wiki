@@ -1,9 +1,12 @@
 # [AI Wiki] 11. 유저 데이터 파이프라인 구축 및 LoRA 파인튜닝
 ## 📋 프로젝트 개요
 회의록 분석 시스템의 성능 향상을 위해 실제 유저 데이터를 활용한 LoRA 파인튜닝 파이프라인을 구축하였습니다. 유저 피드백 데이터와 합성 데이터를 결합하여 모델의 태스크 분해 정확도를 개선하였습니다.
+
 ## 🔄 데이터 파이프라인 구조
 ### 1. 데이터 수집 및 전처리
+
 회의록 입력 → LLM 응답 생성 → 유저 선택 → DB 저장 → 전처리 → 파인튜닝 데이터셋
+
 수집 데이터 구조:
 
 Input: 유저가 입력한 원본 회의록
@@ -24,9 +27,9 @@ project_id: INT     -- 프로젝트 식별자
 모델 선택: Gemma-3 4B
 
 
-베이스 모델: google/gemma-3-4b-it
-파인튜닝 방법: LoRA (Low-Rank Adaptation)
-타겟 레이어: Attention layers (q_proj, k_proj, v_proj, o_proj)
+* 베이스 모델: google/gemma-3-4b-it
+* 파인튜닝 방법: LoRA (Low-Rank Adaptation)
+* 타겟 레이어: Attention layers (q_proj, k_proj, v_proj, o_proj)
 
 ## 📊 성능 평가 결과
 
@@ -50,6 +53,6 @@ VRAM 사용량 | 4.5GB | 5.6GB | +1.1GB
 ```
 ### 2. 모델 비교 실험
 
-LoRA vs GRPO 성능 벤치마크
-하이브리드 접근법 탐색
-A/B 테스트를 통한 실사용 환경 검증
+* LoRA vs GRPO 성능 벤치마크
+* 하이브리드 접근법 탐색
+* A/B 테스트를 통한 실사용 환경 검증
