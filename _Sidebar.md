@@ -33,7 +33,7 @@
 
 <li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BAI-Wiki%5D-10.-%EA%B2%80%EC%A6%9D%EB%85%B8%EB%93%9C">검증 노드</a></li>
 
-<li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BAI-Wiki%5D-9.-LLM-%EA%B8%B0%EB%B0%98-%EC%9D%BC%EC%A0%95-%EC%83%9D%EC%84%B1-%EB%AA%A8%EB%8D%B8-MVP-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EB%B0%8F-%EC%A0%95%ED%99%95%EB%8F%84-%ED%8F%89%EA%B0%80">LLM 기반 일정 생성 모델 MVP 테스트 및 정확도 평가</a></li>
+<li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BAI-Wiki%5D-12.-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94">LLM 기반 일정 생성 모델 MVP 테스트 및 정확도 평가</a></li>
 
 
 </ul>
