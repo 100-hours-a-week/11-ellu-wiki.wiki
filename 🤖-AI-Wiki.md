@@ -1,4 +1,10 @@
-AI wiki main page
+본 Wiki는 Looper 서비스의 모델 서빙부터 인프라 확장까지, AI 기반 서비스의 전반적인 개발 및 운영 과정을 체계적으로 정리한 기술 문서입니다. 
+
+[📋 회의록 추출 AI repository 바로가기](https://github.com/100-hours-a-week/11-ellu-ai-summary-service)
+
+[💬 챗봇 AI repository 바로가기](https://github.com/100-hours-a-week/11-ellu-chatbot-ai)
+
+***
 
 ## ⚙️ 01. 모델 서빙 및 최적화 설계
 1. [모델 API 설계](https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BAI-Wiki%5D-1.-%EB%AA%A8%EB%8D%B8-API-%EC%84%A4%EA%B3%84)
@@ -18,7 +24,7 @@ AI wiki main page
 8. [최종 통합 설계 및 회고](https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BAI-Wiki%5D-8.-%EC%B5%9C%EC%A2%85-%ED%86%B5%ED%95%A9-%EC%84%A4%EA%B3%84-%EB%B0%8F-%ED%9A%8C%EA%B3%A0)
 
 ## 🔎 02. 주요 기능
-### 1) 📑 회의록 기반 task 생성
+### 1) 📋 회의록 기반 task 생성
 1. [LLM 기반 일정 생성 모델 MVP 테스트 및 정확도 평가](https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BAI-Wiki%5D-9.-LLM-%EA%B8%B0%EB%B0%98-%EC%9D%BC%EC%A0%95-%EC%83%9D%EC%84%B1-%EB%AA%A8%EB%8D%B8-MVP-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EB%B0%8F-%EC%A0%95%ED%99%95%EB%8F%84-%ED%8F%89%EA%B0%80)
 
 2. [검증 노드](https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BAI-Wiki%5D-10.-%EA%B2%80%EC%A6%9D%EB%85%B8%EB%93%9C)
