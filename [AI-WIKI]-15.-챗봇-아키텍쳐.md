@@ -400,7 +400,7 @@ Looper 챗봇은 단순한 질의응답을 넘어, **사용자 맞춤 일정 생
 
 ## **👀 랭스미스(LangSmith) 기반 챗봇 모니터링 구현**
 
-![image.png]images/ai_LangSmith_img.png
+![image.png](https://github.com/100-hours-a-week/11-ellu-wiki/blob/main/images/ai_LangSmith_img.png)
 
 ### **🧠 LangSmith가 무엇인가?**
 
