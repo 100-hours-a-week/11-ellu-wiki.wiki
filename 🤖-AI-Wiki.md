@@ -34,3 +34,4 @@
 4. [성능 최적화 및 유지보수](https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BAI-Wiki%5D-12.-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94)
 
 ### 2) 💬 챗봇
+1. [챗봇 아키텍쳐](https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BAI-WIKI%5D-15.-%EC%B1%97%EB%B4%87-%EC%95%84%ED%82%A4%ED%85%8D%EC%B3%90)
