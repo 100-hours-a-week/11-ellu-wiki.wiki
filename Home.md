@@ -109,5 +109,5 @@
 ## 하위 위키 보기
 - [Frontend Wiki 바로가기](https://github.com/100-hours-a-week/11-ellu-wiki/wiki/Frontend-Wiki)
 - [Backend Wiki 바로가기](https://github.com/100-hours-a-week/11-ellu-wiki/wiki/Backend-Wiki)
-- [AI Wiki 바로가기][(https://github.com/100-hours-a-week/11-ellu-wiki/wiki/AI-Wiki)](https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%F0%9F%A4%96-AI-Wiki)
+- [AI Wiki 바로가기](https://github.com/100-hours-a-week/11-ellu-wiki/wiki/AI-Wiki)](https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%F0%9F%A4%96-AI-Wiki)
 - [DevOps Wiki 바로가기](#)
