@@ -8,6 +8,7 @@
 
 # 🌱 Backend
 <ul>
+  <li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5B-Backend-Wiki-%5D-Looper-%EC%B5%9C%EC%A2%85-%EC%95%84%ED%82%A4%ED%85%8D%EC%B3%90-%EB%B0%8F-backend-%EA%B5%AC%ED%98%84-%EC%84%A4%EB%AA%85">최종 backend 아키텍쳐 및 구현에 대한 설명</li>
   <li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BBackend-Wiki%5D-4.-%EB%8F%84%EB%A9%94%EC%9D%B8-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99">ERD 설계</a></li>
   <li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BBackend-Wiki%5D-2.-API-%EC%84%A4%EA%B3%84">API 설계</a></li>
   <li><a href="https://github.com/100-hours-a-week/11-ellu-wiki/wiki/%5BBackend-Wiki%5D-3.-%EA%B8%B0%EC%88%A0-%EA%B2%80%ED%86%A0-%EB%B0%8F-%EC%84%A0%EC%A0%95">기술 검토 및 선정</a></li>
