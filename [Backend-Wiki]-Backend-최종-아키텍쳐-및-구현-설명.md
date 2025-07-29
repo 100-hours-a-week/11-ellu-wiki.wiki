@@ -1,6 +1,7 @@
 <p>By holly.kim </p>
 <h2>1. 아키텍쳐</h2>
-<img width="1000" alt="image" src="https://github.com/user-attachments/assets/0d46d94a-144c-448d-967b-4b96f0271e29" />
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/9908e894-0315-4f99-9b12-4003a4b96436" />
+
 
 <h2>2. 핵심 기능 유저 플로우</h2>
 <img width="1000" alt="image" src="https://github.com/user-attachments/assets/601c9689-c54d-48eb-b64a-a2cff0c9c5f8" />
